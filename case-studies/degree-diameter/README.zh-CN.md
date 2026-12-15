@@ -1,5 +1,13 @@
 # 度数—直径：超过公开纪录的构造
 
+[英文预印本（PDF）](paper/main.pdf) · [LaTeX 源码](paper/main.tex) · [后续十二张图与复现方法](followup/README.md) · [结果表（CSV）](followup/results.csv) · [English](README.md)
+
+**2026 年 12 月 8 日，Comellas 主表收录了我们九组参数的图。** 这些图的直径为三、四或六。以 (11,3) 为例，我们把 Delorme 在 1985 年给出的 715 点提高到 731 点。在 (13,3) 上，Comellas 后来又把我们的 991 点图扩展到 1,006 点。下文增量均以标注日期为准，后续更新见[公开主表](https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html)。
+
+预印本署名 **SII Math RSI team**，保留 11 月目录中的 44 组参数。附录 F 收录后续十二张图，包括上述九张及本地已核验的 [(11,4) 3,784 点图](followup/graphs/graph_11_4_3784.edges)。后者通过重接旧边，让两条争用新点最后一个连接位置的路线都能绕过新点。
+
+## 12 月 8 日收录的五张直径六图
+
 **五组直径为六的新参数。** MathRSI 在 11 月 28–29 日得到以下五张图。12 月 6 日复查 Comellas 公开主表，五项仍超过表中点数。五张最终图的直径均恰为六，每张都通过了独立验距、整图 Lean 编译和独立模块导入。[五组构造及逐项证据](evidence/diameter_six/README.md) · [构造程序与复现命令](reproduce/diameter_six/README.md) · [12 月逐边重放](evidence/diameter_six/replay-20261206.txt) · [English](README.md)
 
 | 最大度数 | 12 月 6 日主表 | 我们的顶点数 | 多出的点数 | 构造变化 |
@@ -27,7 +35,7 @@
 
 每项成果都对应一个明确时间点的公开纪录改进。后来出现更大的图，会推进纪录，也会与此前的成果一起保留在这条时间线上。[日期与来源](evidence/record_timeline.md)。
 
-## 最新 D5 纪录改进 · 成果记录于 2026-11-16
+## 11 月 D5 纪录改进 · 成果记录于 2026-11-16
 
 **公开表最后核对：2026-11-18。**
 
