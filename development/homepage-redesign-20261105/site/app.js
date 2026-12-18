@@ -16,6 +16,7 @@ const AJT_PAPER = REPO + 'case-studies/ajt/paper.pdf';
 const AJT_LEAN = GH + '/blob/main/case-studies/ajt/formal/README.md';
 const AJT_CASE = GH + '/blob/main/case-studies/ajt/README.md';
 const ECC_PAPER = REPO + 'plugins/ecc/archive/source/paper/main.pdf';
+const ECC_251_PAPER = REPO + 'papers/ecc-251-lower-bounds-20261218.pdf';
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -39,10 +40,13 @@ const CASES = [
     status: 'Uniform k ≥ 12 theorem in Lean · small k scoped per parameter',
     read: REPO + 'case-studies/property-b/index.html', plugin: GH + '/tree/main/plugins/propertyb',
     quant: () => `<div class="qrow">${[35,67,131,267,543,1112,2275,4664].map((v,i)=>`<span><b>${v}</b><i>k = ${i+5}</i></span>`).join('')}</div><p class="qnote">Lower bounds on m(k), plus a uniform gain for every k ≥ 12.</p>` },
-  { id: 'ecc', short: 'ECC', title: () => t >= ECC_V8_TIME ? 'From 4 to 13 exact code distances' : 'From three exact code distances to four',
-    status: () => t >= ECC_V8_TIME ? 'v8 · 2 working upper bounds pending source-owner acceptance' : 'Exact distances · 45/11 remains open',
-    read: () => t >= ECC_V8_TIME ? 'ecc-intervals.html' : ECC_PAPER, plugin: GH + '/tree/main/plugins/ecc',
-    quant: () => t >= ECC_V8_TIME ? `<div class="qrow"><span><b>18</b><i>new lower bounds</i></span><span><b>32</b><i>new upper-bound deductions</i></span><span><b>57</b><i>total intervals</i></span></div><p class="qnote">MathRSI settled three settings in v0 and one more by v2. In v8, it connected published exclusions to known codes and settled nine more in one round.</p>` : `<p class="q-closed">${t >= 3400 ? '4' : '3'} exact optimal distances</p><div class="qrow">${[['43,10','16'],['44,10','17'],['44,11','16'],...(t >= 3400 ? [['42,16','12']] : [])].map(([p,v])=>`<span><b>${v}</b><i>d₂(${p})</i></span>`).join('')}<span class="open"><b>16–17</b><i>d₂(45,11) · open</i></span></div><p class="qnote">For each code length n and dimension k, d₂(n,k) is the largest achievable minimum distance. “Exact” means a construction meets the upper bound. ${t >= 3400 ? 'The fourth value, d₂(42,16)=12, applies a published 2020 theorem.' : 'The original exclusion fixes the three values shown.'}</p>` },
+  { id: 'ecc', short: 'ECC', title: () => t >= ECC_V8_TIME ? '251 stronger binary codes & 13 exact distances' : 'From three exact code distances to four',
+    status: () => t >= ECC_V8_TIME ? 'v8 + 2026-12-18 report · 191 Tier-1 / 60 Tier-2 · 2 pending upper bounds' : 'Exact distances · 45/11 remains open',
+    read: () => t >= ECC_V8_TIME ? ECC_251_PAPER : ECC_PAPER,
+    readLabel: () => t >= ECC_V8_TIME ? '251-bound report (PDF) ↗' : null,
+    readLanguage: () => t >= ECC_V8_TIME ? 'EN' : null,
+    plugin: GH + '/tree/main/plugins/ecc',
+    quant: () => t >= ECC_V8_TIME ? `<div class="qrow"><span><b>251</b><i>improved lower bounds</i></span><span><b>32</b><i>new upper-bound deductions</i></span><span><b>13</b><i>settled optimal distances</i></span></div><p class="qnote">In v8, MathRSI took settled optimal distances from 4 to 13 (+ 2 pending) and shipped 18 constructive lower bounds. On 2026-12-18, graded Construction X, parity extensions, and shared-check puncturing expanded that constructive ledger to 251 improved bounds (72 ≤ n ≤ 240, 191 Tier-1 standalone / 60 Tier-2 Duplichan-conditional, +37 by +2 vs. Ext., 0/251 cyclic-attainable), subsuming all 18 v8 settings. <a href="ecc-intervals.html">v8 57-entry ledger ↗</a> · <a href="${ECC_PAPER}">Five-parameter paper (PDF) ↗</a></p>` : `<p class="q-closed">${t >= 3400 ? '4' : '3'} exact optimal distances</p><div class="qrow">${[['43,10','16'],['44,10','17'],['44,11','16'],...(t >= 3400 ? [['42,16','12']] : [])].map(([p,v])=>`<span><b>${v}</b><i>d₂(${p})</i></span>`).join('')}<span class="open"><b>16–17</b><i>d₂(45,11) · open</i></span></div><p class="qnote">For each code length n and dimension k, d₂(n,k) is the largest achievable minimum distance. “Exact” means a construction meets the upper bound. ${t >= 3400 ? 'The fourth value, d₂(42,16)=12, applies a published 2020 theorem.' : 'The original exclusion fixes the three values shown.'}</p>` },
   { id: 'dd', short: 'Degree–Diameter', title: 'Our best constructions by setting',
     status: () => t >= DD_TIME ? 'Four showcased settings · D5 end-to-end Lean open' : t >= 6750 ? 'New (10,4) result produced with MathRSI v2 + DD' : 'Three dated table comparisons from earlier research',
     read: () => t >= DD_TIME ? 'dd-latest.html' : 'dd-10-4.html', plugin: GH + '/tree/main/plugins/degree-diameter',
@@ -115,7 +119,8 @@ const MS = [
   {"c": "he", "v": 7, "intake": true, "k": "draft", "e": "drop", "t": HE_V7_TIME, "tag": "Same-input sector deficits", "text": "Working ES(7) ≤ 77 unchanged; ES(8) ≤ 294 versus Schroeder 319, ES(9) ≤ 1100 versus previous working 1148, ES(10) ≤ 3980. Bounded macOS finite replay passed; independent mathematical review pending, no Lean."},
   {"c": "ajt", "v": 8, "maintenance": true, "k": "result", "e": "grow", "tag": "All primes p ≥ 5 through dimension 13", "text": "For every prime p ≥ 5 and invertible n × n matrix A with n ≤ 13, there is a vector x with every coordinate of both x and Ax nonzero. TCSExam reported the five-element result through dimension 9. The paper now proves dimensions 10–13, with colleague contributions for 12 and 13. For p ≥ 7, Yu’s bound and later work already cover the range through dimension 13.", "t": AJT_V8_TIME},
   {"c": "ajt", "v": 8, "maintenance": true, "k": "evidence", "e": "grow", "tag": "Full Lean ≤ 12; conditional certificate at 13", "text": "The dimension-13 mathematical proof combines the written no-weight-seven lemma with a checked integer certificate. Lean verifies the certificate implication conditional on that lemma; it is not yet an end-to-end Lean proof for dimension 13.", "t": AJT_V8_TIME + 200},
-  {"c": "ajt", "v": 8, "maintenance": true, "k": "open", "e": "fade", "tag": "General F₅ dimension 14 remains open", "text": "Over F₅, dimension 13 has a mathematical proof and a checked integer certificate. Full Lean covers n ≤ 12; at n = 13 the Lean certificate step assumes the written no-weight-seven lemma. Affine matrices through 13 and symmetric matrices through 27 inherit this paper/conditional status. General dimension 14 remains open. Exact rational tables in dimensions 12 and 16 show the limits of the specified unmarked real-valued relaxation; they are not counterexamples to the AJT conjecture.", "t": AJT_V8_TIME + 400}
+  {"c": "ajt", "v": 8, "maintenance": true, "k": "open", "e": "fade", "tag": "General F₅ dimension 14 remains open", "text": "Over F₅, dimension 13 has a mathematical proof and a checked integer certificate. Full Lean covers n ≤ 12; at n = 13 the Lean certificate step assumes the written no-weight-seven lemma. Affine matrices through 13 and symmetric matrices through 27 inherit this paper/conditional status. General dimension 14 remains open. Exact rational tables in dimensions 12 and 16 show the limits of the specified unmarked real-valued relaxation; they are not counterexamples to the AJT conjecture.", "t": AJT_V8_TIME + 400},
+  {"c": "ecc", "v": 8, "maintenance": true, "k": "result", "e": "grow", "bound": "lower", "tag": "251 improved lower bounds (72 ≤ n ≤ 240)", "text": "2026-12-18 report: graded Construction X, parity extensions, and shared-check puncturing establish 251 improved lower bounds across 72 ≤ n ≤ 240, 16 ≤ k ≤ 113 (191 Tier-1 standalone including all 37 +2 jumps over the external baseline; 60 Tier-2 conditional on Duplichan’s cyclic database; 8 pending candidates excluded), with four fixed-interface optimality theorems (μ = 4, μ = 23, m = 17, m = 15) and a 0/251 cyclic non-attainability census. Subsumes the 18 v8 lower bounds (retaining 15 and raising [76,45], [77,46], [79,47] from 11 to 12). No Lean formalization for this 251-bound report.", "t": AJT_V8_TIME + 500}
 ];
 const isOutcome = m => m.k === 'result' || m.k === 'draft';
 const CALLOUTS = [
@@ -287,7 +292,7 @@ const VERS = [
     fullBase:['Carry constructive witnesses through transformations; deduplicate each setting by its strongest verified bound.', 'Independently test rarely triggered rejection branches, rather than relying on successful runs alone.', 'Propagate published upper exclusions with exact premises; separate established results from source-pending claims.', "v8 main follow-up · 2026-11-27: test exact counterexample tables at the first open dimension; if products preserve the obstruction, recover missing shared structure before extending the same relaxation."],
     plug:[['deep','ECC','ecc'],['deep','AJT · ECC methods','ajt'],['note','Other 5 domains retained']],
     pluginNote:"Seven research cases; AJT deepens the shared Base and ECC graph-code methods.",
-    sum:'MathRSI went from four settled code distances to thirteen. This round alone settled nine by matching known codes with tighter upper bounds. New constructions improved the lower bound at 18 other settings. Two further upper bounds await final acceptance. The v8 main follow-up adds AJT through dimension thirteen over every prime field p ≥ 5. Full Lean covers through twelve; the dimension-13 certificate step is conditional on the written no-weight-seven lemma. The 2026-12-02 paper incorporates the colleague’s 2026-12-01 package and credits their dimension-12 and dimension-13 supplements under SII MathRSI Team authorship. The fixed v8 release remains unchanged; v9+ is future work.' },
+    sum:'MathRSI went from four settled code distances to thirteen. This round alone settled nine by matching known codes with tighter upper bounds. New constructions improved the lower bound at 18 other settings. Two further upper bounds await final acceptance. Main follow-ups: the 2026-12-02 AJT preprint proves all prime fields p ≥ 5 through dimension 13 (full Lean ≤ 12; conditional integer certificate step at 13 assuming the written weight-7 lemma; colleague supplements for 12 and 13), and the 2026-12-18 ECC report establishes 251 improved binary-code lower bounds across 72 ≤ n ≤ 240 (191 Tier-1 standalone, 60 Tier-2 conditional, +37 by +2 vs. Ext., subsuming the 18 v8 lower bounds). The fixed v8 release remains unchanged; v9+ is future work.' },
   { tag:'v9+', state:'Future', name:'Next research, next evolution',
     base:[["Learn from the next problem", "", "Use new research successes and failures to identify the next concrete workflow improvement."]],
     fullBase:['Open continuation — next research cycle feeds the next workflow evolution'],
@@ -613,7 +618,7 @@ function paintTraceHint(id) {
   if (overview) { overview.classList.toggle('on', !focus); overview.setAttribute('aria-pressed', String(!focus)); }
   if (!hint) return;
   if (!id) hint.textContent = 'Choose a case to follow its results across versions.';
-  else if (id === 'ecc' && t >= ECC_V8_TIME) hint.textContent = 'ECC · From 4 to 13 exact distances. Nine more settled in v8. Select a block for lower or upper bounds.';
+  else if (id === 'ecc' && t >= ECC_V8_TIME) hint.textContent = 'ECC · 251 improved lower bounds (2026-12-18 report) + 13 settled optimal distances (v8). Select a block for details.';
   else if (id === 'he') hint.textContent = t >= HE_V7_TIME ? 'Happy Ending · ES(7) ≤ 77 unchanged; working ES(8) ≤ 294, ES(9) ≤ 1100, ES(10) ≤ 3980. Same-input deficits → v7.' : t >= HE_V6_TIME ? 'Happy Ending · fixed v6: m = 7–9 capacities, working ES(9) ≤ 1148; later sector deficits appear in v7.' : 'Happy Ending · ES(7) upper bound 78 → 77; the 25-point witness is separate.';
   else if (id === 'q6') hint.textContent = 'Ruskey–Savage · Q₆ → Q₇ ≥57 (v5) → ≥56 (fixed v6) → every matching (v6 main author working proof). Run: v3 local adaptation.';
   else if (id === 'e86') hint.textContent = 'Erdős 86 · v3 asymptotic Q₄ bound → v6 Q₇ 304 (≤ source), Q₈ 682–683 & Q∞ ≤ 0.5912405943. Run: v3 + coevolution.';
@@ -654,7 +659,7 @@ function renderPanel(sel) {
   if (key === panelKey) return; panelKey = key;
   if (!focus) {
     const V = VERS[sel];
-    panel.innerHTML = `<div><p class="p-eye">MathRSI harness · ${V.tag} · ${V.state}</p><h3>${V.name}</h3><p class="p-sum">${V.sum}</p>${sel === 4 ? eccMaintenance() : sel === 5 ? '<p class="p-links"><a href="q7.html">Q7 result & methods ↗</a> · <a href="dd-latest.html">DD latest results ↗</a></p>' : V.tag === 'v6' ? '<p class="p-links"><a href="erdos-86-latest.html">Erdős 86 results & methods ↗</a> · <a href="q7.html">Q7 result & methods ↗</a> · <a href="happy-ending-latest.html">Happy Ending results & methods ↗</a></p>' : V.tag === 'v8' ? `<p class="p-links"><a href="ecc-intervals.html">ECC intervals & methods ↗</a><a href="${ECC_PAPER}">Five-parameter paper ↗</a><a href="${AJT_PAPER}">AJT preprint ↗</a><a href="${AJT_LEAN}">Lean project ↗</a><a href="${GH}/pull/67">AJT workflow uptake (#67) ↗</a></p>` : V.tag === 'v7' ? '<p class="p-links"><a href="happy-ending-latest.html">Happy Ending results & methods ↗</a> · <a href="q7.html">Q7 result & methods ↗</a></p>' : ''}${V.tag === 'v8' ? ajtMaintenance() : ''}</div>
+    panel.innerHTML = `<div><p class="p-eye">MathRSI harness · ${V.tag} · ${V.state}</p><h3>${V.name}</h3><p class="p-sum">${V.sum}</p>${sel === 4 ? eccMaintenance() : sel === 5 ? '<p class="p-links"><a href="q7.html">Q7 result & methods ↗</a> · <a href="dd-latest.html">DD latest results ↗</a></p>' : V.tag === 'v6' ? '<p class="p-links"><a href="erdos-86-latest.html">Erdős 86 results & methods ↗</a> · <a href="q7.html">Q7 result & methods ↗</a> · <a href="happy-ending-latest.html">Happy Ending results & methods ↗</a></p>' : V.tag === 'v8' ? `<p class="p-links"><a href="${ECC_251_PAPER}">251-bound report (PDF) ↗</a><a href="ecc-intervals.html">ECC intervals & methods ↗</a><a href="${ECC_PAPER}">Five-parameter paper ↗</a><a href="${AJT_PAPER}">AJT preprint ↗</a><a href="${AJT_LEAN}">Lean project ↗</a><a href="${GH}/pull/67">AJT workflow uptake (#67) ↗</a></p>` : V.tag === 'v7' ? '<p class="p-links"><a href="happy-ending-latest.html">Happy Ending results & methods ↗</a> · <a href="q7.html">Q7 result & methods ↗</a></p>' : ''}${V.tag === 'v8' ? ajtMaintenance() : ''}</div>
       <div><p class="p-eye">Shared base &amp; workflow details in ${V.tag}</p>
       <ul class="p-vlist">${V.fullBase.map(item => `<li>${item}</li>`).join('')}</ul>
       <p class="p-foot">Choose a change label or colored result block to inspect its conclusions and proof evidence.</p></div>`;
@@ -662,8 +667,10 @@ function renderPanel(sel) {
   }
   const c = CASES[CI[focus]];
   const currentReader = (c.id === 'ecc' && t >= ECC_V8_TIME) || (c.id === 'q6' && t >= Q7_TIME) || (c.id === 'dd' && t >= DD_TIME) || (c.id === 'e86' && t >= E86_V6_TIME);
-  const readLabel = c.readLabel || (currentReader ? 'Result & methods ↗' : 'Read the proof ↗');
-  const readLanguage = c.readLanguage || (currentReader ? 'EN + 中文' : ['pb','ecc','dd'].includes(c.id) ? 'EN' : '中文');
+  const readLabelRaw = typeof c.readLabel === 'function' ? c.readLabel() : c.readLabel;
+  const readLanguageRaw = typeof c.readLanguage === 'function' ? c.readLanguage() : c.readLanguage;
+  const readLabel = readLabelRaw || (currentReader ? 'Result & methods ↗' : 'Read the proof ↗');
+  const readLanguage = readLanguageRaw || (currentReader ? 'EN + 中文' : ['pb','ecc','dd'].includes(c.id) ? 'EN' : '中文');
   const items = list.slice().sort((a, b) => a[0].v - b[0].v || a[0].t - b[0].t);
   panel.innerHTML = `<div style="--c:var(--${c.id})"><p class="p-eye"><span class="dot"></span>${CN[c.id]}</p><h3>${typeof c.title === 'function' ? c.title() : c.title}</h3>${c.quant()}
       <p class="p-status">${typeof c.status === 'function' ? c.status() : c.status}</p>${c.id === 'dd' ? ddPath() : ''}${c.id === 'ecc' && t < ECC_V8_TIME ? eccMaintenance() : ''}
@@ -832,7 +839,7 @@ function bind() {
   if (overview) overview.addEventListener('click', () => focusCase(null, null, true));
   document.addEventListener('click', e => {
     const tr = e.target.closest('.trace');
-    if (tr) { if (tr.dataset.case === 'ajt' && t < AJT_V8_TIME) goTo(LAST); focusCase(tr.dataset.case, null, true); $('#evolution').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; }
+    if (tr) { if ((tr.dataset.case === 'ajt' && t < AJT_V8_TIME) || (tr.dataset.case === 'ecc' && t < ECC_V8_TIME)) goTo(LAST); focusCase(tr.dataset.case, null, true); $('#evolution').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; }
     const b = e.target.closest('button[data-case]'); if (b) { focusCase(b.dataset.case); return; }
     const g = e.target.closest('[data-goto]'); if (g) { goTo(+g.dataset.goto); return; }
     if (e.target.closest('[data-close]')) focusCase(null, null, true);

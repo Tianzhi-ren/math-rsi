@@ -22,6 +22,7 @@ def main() -> int:
     ]
     files.extend([
         root / "case-studies/README.md",
+        root / "papers/README.md",
         root / "development/README.md",
         root / "figures/mathrsi/README.md",
         root / "figures/mathrsi/media/README.md",

@@ -106,23 +106,26 @@
     },
 
     ecc: {
-      resultLabel: 'Examples of a higher achievable distance and a lower upper bound',
-      resultCap: 'Compared with the 22 November 2026 code table.',
+      resultLabel: '251 improved binary-code lower bounds for 72 ≤ n ≤ 240 (191 Tier-1 standalone, 60 Tier-2 conditional; +37 by +2 over the external baseline) alongside 13 settled exact optimal distances from the v8 ledger.',
+      resultCap: '2026-12-18 report: 251 constructive lower bounds (72 ≤ n ≤ 240, 0/251 cyclic-attainable) + v8 ledger: 13 settled optima.',
       links: [
-        { label: 'All 57 entries ↗', href: 'ecc-intervals.html', sourceLanguage: 'EN + 中文' }
+        { label: '251-bound report (PDF) ↗', href: '../../../papers/ecc-251-lower-bounds-20261218.pdf', sourceLanguage: 'EN' },
+        { label: 'v8 57-entry ledger ↗', href: 'ecc-intervals.html', sourceLanguage: 'EN + 中文', sub: true }
       ],
       render() {
         return svgWrap(this.resultLabel, `
-          <rect class="rv-panel" x="14" y="12" width="352" height="107" rx="8"/>
-          <text class="rv-h" x="28" y="36">Achievable distance</text>
-          <text class="rv-meta" x="350" y="36" text-anchor="end">[72,43]</text>
-          <text x="28" y="78" font-size="30" font-weight="650" class="rv-accent">10 → 11</text>
-          <text class="rv-sub" x="28" y="103">Guaranteed correction: 4 → 5 bit flips</text>
-          <rect class="rv-panel" x="14" y="134" width="352" height="107" rx="8"/>
-          <text class="rv-h" x="28" y="158">Upper limit on distance</text>
-          <text class="rv-meta" x="350" y="158" text-anchor="end">[52,25]</text>
-          <text x="28" y="200" font-size="30" font-weight="650" fill="var(--ink)">13 → 12</text>
-          <text class="rv-sub" x="28" y="225">A code reaches 12. That settles the optimum.</text>`);
+          <rect class="rv-panel" x="14" y="12" width="352" height="113" rx="8"/>
+          <text class="rv-h" x="28" y="34">Constructive lower bounds</text>
+          <text class="rv-meta" x="350" y="34" text-anchor="end">72 ≤ n ≤ 240</text>
+          <text x="28" y="76" font-size="31" font-weight="700" class="rv-accent">251 bounds</text>
+          <text class="rv-sub" x="28" y="97">191 Tier-1 · 60 Tier-2 · +37 by +2 vs. Ext. (+60 vs. Grassl)</text>
+          <text class="rv-meta" x="28" y="114">[81,19,28] · [151,16,64] · [225,20,94] · 0/251 cyclic-attainable</text>
+          <rect class="rv-panel" x="14" y="136" width="352" height="108" rx="8"/>
+          <text class="rv-h" x="28" y="158">Settled optimal distances</text>
+          <text class="rv-meta" x="350" y="158" text-anchor="end">upper + lower</text>
+          <text x="28" y="198" font-size="29" font-weight="700" fill="var(--ink)">13 settled</text>
+          <text class="rv-sub" x="28" y="219">4 earlier + 9 in v8 (37 upper updates · 2 pending)</text>
+          <text class="rv-meta" x="28" y="235">e.g. d₂(43,10)=16 · d₂(44,10)=17 · d₂(52,25)=12</text>`);
       }
     },
 

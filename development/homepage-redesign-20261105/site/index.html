@@ -39,6 +39,7 @@
     <p class="sub rise">A self-improving agent harness for mathematical discovery and proof.</p>
     <p class="links rise">
       <a href="https://github.com/lisresearchgroup/math-rsi">GitHub ↗</a><span class="sep">·</span>
+      <a href="https://github.com/lisresearchgroup/math-rsi/tree/main/papers">Papers ↗</a><span class="sep">·</span>
       <a href="#news">News ↓</a><span class="sep">·</span>
       <a href="#results">Results ↓</a><span class="sep">·</span>
       <a href="#evolution">Evolution ↓</a><span class="sep">·</span>
@@ -49,7 +50,7 @@
 
   <section id="evolution" class="evo wrap" aria-labelledby="evo-h">
     <h2 id="evo-h" class="evo-title">MathRSI evolution: base workflow &amp; domain plugins</h2>
-    <p class="evo-deck">MathRSI v8 settled nine more optimal code distances. The 2026-12-02 Alon–Jaeger–Tarsi preprint extends the five-element-field result from dimension 9 to 13, incorporating a colleague’s dimension-12 and dimension-13 supplements.</p>
+    <p class="evo-deck">MathRSI v8 settled nine more optimal code distances. Follow-ups on main include the 2026-12-02 Alon–Jaeger–Tarsi preprint through dimension 13 over F₅ and the 2026-12-18 ECC report establishing 251 improved binary-code lower bounds (72 ≤ n ≤ 240).</p>
     <div class="fig-head">
       <div class="ctls">
         <button class="ctl primary" id="play" type="button"></button>
@@ -109,6 +110,8 @@
     <div>
       <p><span>November 2026 mathematical results</span> · <a href="november-2026.html" lang="en" data-no-i18n>English</a> / <a href="november-2026-zh.html" lang="zh-CN" data-no-i18n>中文</a></p>
       <ul class="news-list">
+        <li><div class="news-meta"><span>Report</span><time datetime="2026-12-18">2026-12-18</time></div>
+          <span><strong>Binary error-correcting codes: 251 improved lower bounds</strong> <span>Using graded Construction X on finite-field geometries, syndrome-guided parity extensions, and shared-check puncturing, we establish 251 verified improved lower bounds on d₂(n, k) for 72 ≤ n ≤ 240 and 16 ≤ k ≤ 113.</span> <span>All 251 improve over Grassl (191 by +1, 60 by +2) and over the propagated external public baseline (214 by +1, 37 by +2), subsuming the 18 v8 lower bounds and raising [76,45], [77,46], and [79,47] from distance 11 to 12.</span> <span>191 bounds (including all 37 +2 jumps over the external baseline) are standalone Tier-1 verified; 60 are Tier-2 conditional on Duplichan’s cyclic-code database; four fixed-interface optimality theorems and a 0/251 cyclic non-attainability census complete the report.</span> <a href="../../../papers/ecc-251-lower-bounds-20261218.pdf">Report (PDF) ↗</a> · <a href="https://github.com/lisresearchgroup/math-rsi/tree/main/papers">All papers on GitHub ↗</a> · <a href="ecc-intervals.html">v8 57-entry ledger ↗</a></span></li>
         <li><div class="news-meta"><span>Preprint</span><time datetime="2026-12-02">2026-12-02</time></div>
           <span><strong>Alon–Jaeger–Tarsi conjecture (AJT)</strong> <span>Given an invertible matrix, can you choose a vector with no zero entries whose image also has no zero entries?</span> <span>TCSExam reports GPT-6 Astra’s Lean proof through dimension 9.</span> <a href="https://arxiv.org/html/2611.07962v1#A6.SS3">TCSExam, Appendix F.3, Eq. (9) ↗</a> <span>Our revised paper covers every invertible matrix through dimension 13 over the five-element field, incorporating a colleague’s proofs for dimensions 12 and 13.</span> <span>Lean verifies the full theorem through 12. In dimension 13 the paper rules out words of weight seven, and Lean checks that this forces a nowhere-zero point.</span> <a href="../../../case-studies/ajt/paper.pdf">Preprint (PDF) ↗</a> · <a href="../../../case-studies/ajt/README.md">Case &amp; Lean source ↗</a> · <a href="https://github.com/lisresearchgroup/math-rsi/pull/67">Discussion ↗</a></span></li>
         <li><div class="news-meta"><a href="https://github.com/lisresearchgroup/math-rsi/releases/tag/v8">v8</a><time datetime="2026-11-23">2026-11-23</time></div>
@@ -170,24 +173,24 @@
       </article>
 
       <article class="card" style="--c:var(--ecc)">
-        <div class="viz" data-viz="ecc" role="img" aria-label="Examples of a higher achievable distance and a lower upper bound"></div>
-        <p class="vcap">Compared with the 22 November 2026 code table.</p>
+        <div class="viz" data-viz="ecc" role="img" aria-label="251 improved binary-code lower bounds (72 ≤ n ≤ 240) and 13 settled exact optimal distances"></div>
+        <p class="vcap">251 constructive lower bounds (2026-12-18) · 57-entry v8 ledger (2026-11-23)</p>
         <p class="r-problem"><b>Error-correcting codes</b><span>Binary linear code distances</span></p>
-        <h3>What can a binary code correct?</h3>
+        <h3>251 stronger binary codes and 13 exact optimal distances</h3>
         <div class="ecc-bounds">
-          <section><h4>Better codes you can use</h4>
-            <p>We give matrices for 18 improved lower bounds. One encodes 43 bits into 72 and can correct any five bit flips. The previous table bound guaranteed four.</p>
-            <a href="ecc-intervals.html#lower">Get the 18 matrices ↗</a>
+          <section><h4>251 improved lower bounds (72 ≤ n ≤ 240)</h4>
+            <p>Graded Construction X, parity extensions, and shared-check puncturing raise d₂(n, k) across 16 ≤ k ≤ 113: 251 strict improvements (+60 by +2 vs. Grassl; +37 by +2 vs. external baseline), with four fixed-interface optimality theorems and 0/251 cyclic-attainable, subsuming all 18 v8 lower bounds.</p>
+            <a href="../../../papers/ecc-251-lower-bounds-20261218.pdf">Read the 251-bound report (PDF) ↗</a> · <a href="ecc-intervals.html#lower">v8 18 matrices ↗</a>
           </section>
-          <section><h4>Which distances are out of reach?</h4>
-            <p>For 52-bit codes carrying 25 bits of information, the table allowed a distance of 12 or 13. A known code attains 12. A deduction from a published theorem rules out 13, so 12 is optimal.</p>
+          <section><h4>Upper bounds &amp; 13 settled optima</h4>
+            <p>For 52-bit codes carrying 25 bits of information, the table allowed a distance of 12 or 13. A known code attains 12. A deduction from a published theorem rules out 13, so 12 is optimal. Together with 32 new deductions and 5 earlier bounds, 13 optimal distances are confirmed.</p>
             <a href="ecc-intervals.html#upper">See the upper bounds and proofs ↗</a>
           </section>
         </div>
-        <div class="meta"><a href="ecc-intervals.html">All 57 entries ↗</a><a href="../../../plugins/ecc/archive/source/paper/main.pdf">Five-parameter paper ↗<span class="source-language" data-no-i18n>EN</span></a><button class="trace" type="button" data-case="ecc">Trace in evolution ↑</button></div>
+        <div class="meta"><a href="../../../papers/ecc-251-lower-bounds-20261218.pdf">251-bound report (PDF) ↗<span class="source-language" data-no-i18n>EN</span></a><a href="ecc-intervals.html">v8 57-entry ledger ↗</a><a href="../../../plugins/ecc/archive/source/paper/main.pdf">Five-parameter paper ↗<span class="source-language" data-no-i18n>EN</span></a><button class="trace" type="button" data-case="ecc">Trace in evolution ↑</button></div>
         <div class="meta wb-result-links"><a data-workbench-link href="workbench/index.html?lang=en#wb-demo">Replay the 43-bit study ↗</a><a data-workbench-link href="workbench/index.html?lang=en#evidence">Read the proof &amp; certificates ↗</a></div>
         <div id="ecc-research-demo"></div>
-        <details><summary>Scope &amp; verification</summary><p>The 57 entries include five earlier upper bounds, 32 new consequences of published results, 18 constructions and two further upper bounds awaiting final acceptance in the source project. Thirteen optimal distances are settled. The original five-parameter paper includes Lean reductions with explicit assumptions.</p></details>
+        <details><summary>Scope &amp; verification</summary><p>2026-12-18 constructive report (72 ≤ n ≤ 240, 16 ≤ k ≤ 113; no Lean formalization): 191 bounds are Tier-1 standalone verified from explicit generator or parity-check matrices or deterministic Theorem 1 evaluation (including all 37 +2 jumps over the external baseline: Grassl + Duplichan + Seddas et al. + Generalised SI), and 60 are Tier-2 verified conditional on Duplichan’s published cyclic-code parent distances; 8 additional rank-verified candidates are excluded pending exact child distance certificates. It subsumes the 18 v8 constructive settings (retaining 15 and raising [76,45], [77,46], [79,47] from 11 to 12). The four optimality theorems (μ = 4, μ = 23, m = 17, m = 15) are scoped to their fixed-parent interfaces. Separately, the v8 57-entry ledger tracks 37 upper-bound updates (5 earlier + 32 deductions from published theorems), 18 constructive settings, and 2 working upper bounds ([41,12], [42,12]) awaiting final source acceptance, settling 13 exact optima; the original five-parameter paper provides Lean reductions under four explicit premises.</p></details>
       </article>
 
       <article class="card" style="--c:var(--dd)">
@@ -371,10 +374,10 @@ mathrsi</code></pre>
   <div class="wrap foot-base"><span>MathRSI · SII MathRSI Team</span><span>Prove harder mathematics. Evolve the harness.</span></div>
 </footer>
 
-<script src="zh-CN.js?v=ajt13-20261202"></script>
-<script src="i18n.js?v=ajt13-20261202"></script>
-<script src="app.js?v=ajt13-20261202"></script>
-<script src="result-visuals.js?v=ajt13-20261202"></script>
+<script src="zh-CN.js?v=ecc251-20261218"></script>
+<script src="i18n.js?v=ecc251-20261218"></script>
+<script src="app.js?v=ecc251-20261218"></script>
+<script src="result-visuals.js?v=ecc251-20261218"></script>
 <script src="ecc-research-demo.js"></script>
 <script>
 (() => {
