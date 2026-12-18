@@ -23,6 +23,7 @@ Choose the path that matches your task. The entry pages and quick start are bili
 | [`base/skills/skills-codex/`](../base/skills/skills-codex/) | The Codex implementation of the bundled ARIS skills. |
 | [`base/tools/`](../base/tools/) | Bundled helpers; set `ARIS_REPO` to this clone's `base`. |
 | [`plugins/`](../plugins/) | Six domains and fourteen direct domain skills, mathematical references, failure knowledge and executable checkers. |
+| [`papers/`](../papers/README.md) | Public mathematical result reports and paper index. |
 | [`case-studies/`](../case-studies/) | An index of the seven research cases, with existing case readers and links into plugin evidence. |
 | [`examples/`](../examples/) | A bounded proof-repair exercise and reference output. |
 | [`mcp-servers/`](../mcp-servers/) | Four reviewer bridge implementations; selected CLIs and authentication are external dependencies. |

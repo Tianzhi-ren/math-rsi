@@ -26,6 +26,7 @@ MathRSI 结合通用工作流、领域插件与单题研究知识库，引导 Cl
 
 [2026 年 11 月数学成果](https://lisresearchgroup.github.io/math-rsi/november-2026-zh.html)
 
+- **二元纠错码 251 项下界改进报告** · 2026-12-18 — 利用有限域几何分级 Construction X、伴随式引导的奇偶扩展与共享校验穿孔，在 $72\le n\le 240$、$16\le k\le 113$ 上确立 251 项经核验的 $d_2(n,k)$ 新下界：相对 Grassl 码表 191 项 $+1$、60 项 $+2$，相对经传导收敛的外部公开基线（`Ext.`）214 项 $+1$、37 项 $+2$。其中 191 项（含全部 37 项相对 `Ext.` 的 $+2$ 跃升）由显式矩阵或定理 1 确定性求值独立完成 Tier-1 核验；60 项为以 Duplichan 循环码库为条件的 Tier-2 核验（另有 8 组仅验满秩的候选待精确子码距离证书，已排除）。报告附 4 条固定母码接口下的精确最优性定理（$\mu=4,\mu=23,m=17,m=15$），证明 0/251 组参数可由循环/扩展循环码达到，并完全覆盖此前 18 组 `v8` 下界（保留 15 项，将 $[76,45]$、$[77,46]$、$[79,47]$ 由距离 11 升至 12；本 251 项报告无 Lean 形式化）。[结果报告（PDF）](papers/ecc-251-lower-bounds-20261218.pdf) · [论文与报告目录](papers/README.md) · [v8 57 项参数账本](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html)
 - **Alon–Jaeger–Tarsi（AJT）预印本** · 2026-12-02 — SII MathRSI Team 以数学证明与已核整数证书，将 TCSExam 报告的 F₅ 上九维结论推进至十三维。同事的 2026-12-01 材料贡献了十二维与十三维补充证明。完整 Lean 覆盖至十二维；十三维的 Lean 证书步骤以书面无重量七引理为前提。p ≥ 7 时，Yu 的界及后续工作已覆盖至十三维的范围。F₅ 上一般十四维仍开放。[预印本（PDF）](case-studies/ajt/paper.pdf) · [案例与 Lean 源码](case-studies/ajt/README.md) · [讨论](https://github.com/lisresearchgroup/math-rsi/pull/67)
 - **[v8](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8)** · 2026-11-23 — 18 组参数有了更好的二元线性码，生成矩阵可以直接下载。上界方面，从已发表的定理推出了 32 项改进，其中 9 项确定了最优距离。另有两项等待原研究项目最终验收。
 - **[v7](https://github.com/lisresearchgroup/math-rsi/releases/tag/v7)** · 2026-11-22 — 七维超立方体的工作证明已覆盖所有匹配，每个匹配都能延拓为哈密顿圈。凸多边形研究的新稿给出了 ES(8) ≤ 294、ES(9) ≤ 1,100、ES(10) ≤ 3,980 三个上界。
@@ -72,7 +73,7 @@ mathrsi
 *上图保留 AJT 加入前的六题展示；下列文字包含全部七个案例。*
 
 - **Property B：** $k=5,\ldots,12$ 的具体下界，以及所有 $k\ge12$ 随参数指数增长的加性增益。[成果与证明范围](case-studies/property-b/README.md)
-- **纠错码。** 18 组参数的生成矩阵可下载。在 37 项有证据支持的上界改进中，13 项与已有码的距离相等，确定了最优值。另有两项等待原项目最终验收。 [查看构造与矩阵](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html#lower) · [查看上界与证明](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html#upper)
+- **纠错码。** 2026-12-18 报告在 $72\le n\le 240$、$16\le k\le 113$ 上确立 **251** 项 $d_2(n,k)$ 下界改进：**191 项 Tier-1** 独立矩阵/定理 1 核验（含全部 **37 项 $+2$** 相对外部基线跃升；相对 Grassl 为 **60 项 $+2$**）、**60 项 Tier-2** 以 Duplichan 循环码库为条件、4 条固定接口最优性定理与 0/251 循环码普查，完全覆盖此前 18 组 `v8` 下界（将 3 组由距离 11 升至 12；本 251 项报告无 Lean 形式化）。另在上界侧，37 项有证据支持的上界更新（5 项早期 + 32 项文献推论）与已有码相接，确定 **13** 组精确最优距离（另有 $[41,12]/[42,12]$ 两项待原项目最终验收）；早期五参数论文含带 4 条显式前提的 Lean 归约。[251 项下界报告（PDF）](papers/ecc-251-lower-bounds-20261218.pdf) · [全部论文与报告](papers/README.md) · [查看 v8 构造与矩阵](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html#lower) · [查看上界与证明](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html#upper) · [五参数论文（PDF）](plugins/ecc/archive/source/paper/main.pdf)
 - **Degree–Diameter：** 四组展示参数的构造： $(10,4)$ 为 2,567 点； $(11,5)$ 为 37,632 点； $(12,5)$ 为 42,433 点； $(16,4)$ 为 16,416 点。[构造、日期比较与核验范围](case-studies/degree-diameter/README.zh-CN.md)
 - **Erdős 第 86 题：** 七维超立方体的无四边形子图最多有 [304 条边](https://arxiv.org/abs/2611.27284)，$682\le\mathrm{ex}(Q_8,C_4)\le683$，渐近密度上界从 $0.60318$ 推进至 $\le0.5912405943$（`T3`）／$\le0.5912405942$（`T4`）。[结果与核验范围](case-studies/erdos-86/README.md)
 - **Ruskey–Savage：** 完整作者工作证明覆盖 $Q_7$ 的任意匹配（包括空匹配与完美匹配），保留 $Q_6$ 全称结果；待外部同行评议，无 Lean。[证明、局部复算与版本历史](case-studies/ruskey-savage-q7/README.md)
@@ -125,7 +126,7 @@ v0 记录通用框架形成前的 Property B 和编码研究。首个版本标�
 
 ## 6. 📚 文档与来源
 
-**[按目的选择阅读路径](docs/README.md)** · [七个研究案例](case-studies/README.md) · [仓库地图](docs/README.md#repository-map) · [验证记录](development/README.md#validation-and-implementation) · [技能验收](docs/SKILL_ACCEPTANCE.md) · [参与贡献](CONTRIBUTING.zh-CN.md)
+**[按目的选择阅读路径](docs/README.md)** · [论文与结果报告](papers/README.md) · [七个研究案例](case-studies/README.md) · [仓库地图](docs/README.md#repository-map) · [验证记录](development/README.md#validation-and-implementation) · [技能验收](docs/SKILL_ACCEPTANCE.md) · [参与贡献](CONTRIBUTING.zh-CN.md)
 
 基于 **[ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)** 和插件／案例保留的研究原件。随仓 ARIS 快照为 `c485faa59a68e51c6575dea67ca57abc7a6a2b9c`。[来源说明](docs/PROVENANCE.md) · [快照清单](base/ARIS_SNAPSHOT.json) · [桥接来源](mcp-servers/SOURCE.md)
 

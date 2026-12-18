@@ -45,5 +45,7 @@ window.MATHRSI_ZH = {
   "The tables compare the 22 November 2026 CodeTables snapshot with the MathRSI results collected on 23 November.": "表中比较的是 2026 年 11 月 22 日的 CodeTables 快照和次日汇总的 MathRSI 结果。",
   "To encode k information bits, use them to select rows of the k-by-n matrix and add the selected rows bit by bit modulo two. The leftmost bit is coordinate zero.": "矩阵有 k 行、n 列。信息位为 1 就选中对应的行，把选中的行按位做模 2 加法，便得到一个 n 位码字。最左一列是第 0 个坐标。",
   "Original five-parameter paper (PDF)": "早期五参数论文（PDF）",
-  "v8 verification record": "v8 核验记录"
+  "v8 verification record": "v8 核验记录",
+  "2026-12-18 update: a subsequent report establishes 251 improved binary-code lower bounds across 72 ≤ n ≤ 240 and 16 ≤ k ≤ 113 (191 Tier-1 standalone, 60 Tier-2 conditional on Duplichan’s cyclic database; +37 by +2 over the external baseline). It subsumes the 18 v8 lower bounds below, retaining 15 and raising [76,45], [77,46], and [79,47] from distance 11 to 12.": "2026-12-18 更新：后续报告在 72 ≤ n ≤ 240、16 ≤ k ≤ 113 上确立了 251 项二元线性码下界改进（191 项为 Tier-1 独立矩阵核验，60 项为 Tier-2 基于 Duplichan 循环码库条件核验；相对外部公开基线有 37 项实现 +2 跃升）。该报告覆盖下述 18 组 v8 下界（保留其中 15 项，并将 [76,45]、[77,46]、[79,47] 的距离从 11 推进至 12）。",
+  "Read the 251-bound report (PDF) ↗": "阅读 251 项下界报告（PDF）↗"
 };
