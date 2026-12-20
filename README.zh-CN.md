@@ -26,7 +26,7 @@ MathRSI 结合通用工作流、领域插件与单题研究知识库，引导 Cl
 
 [2026 年 11 月数学成果](https://lisresearchgroup.github.io/math-rsi/november-2026-zh.html)
 
-- **v8.1 · 2026-12-20** — Q₇ 极大匹配最小边数恰为 47；统一报告整理 Q₆/Q₇ 路径与圈延拓。[报告（PDF）](papers/ruskey-savage-q6-q7-20261220.pdf)
+- **[v8.1](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8.1) · 2026-12-20** — Q₇ 极大匹配最小边数恰为 47；统一报告整理 Q₆/Q₇ 路径与圈延拓。[报告（PDF）](papers/ruskey-savage-q6-q7-20261220.pdf)
 - **二元纠错码 251 项下界改进报告** · 2026-12-18 — 利用有限域几何分级 Construction X、伴随式引导的奇偶扩展与共享校验穿孔，在 $72\le n\le 240$、$16\le k\le 113$ 上确立 251 项经核验的 $d_2(n,k)$ 新下界：相对 Grassl 码表 191 项 $+1$、60 项 $+2$，相对经传导收敛的外部公开基线（`Ext.`）214 项 $+1$、37 项 $+2$。其中 191 项（含全部 37 项相对 `Ext.` 的 $+2$ 跃升）由显式矩阵或定理 1 确定性求值独立完成 Tier-1 核验；60 项为以 Duplichan 循环码库为条件的 Tier-2 核验（另有 8 组仅验满秩的候选待精确子码距离证书，已排除）。报告附 4 条固定母码接口下的精确最优性定理（$\mu=4,\mu=23,m=17,m=15$），证明 0/251 组参数可由循环/扩展循环码达到，并完全覆盖此前 18 组 `v8` 下界（保留 15 项，将 $[76,45]$、$[77,46]$、$[79,47]$ 由距离 11 升至 12；本 251 项报告无 Lean 形式化）。[结果报告（PDF）](papers/ecc-251-lower-bounds-20261218.pdf) · [论文与报告目录](papers/README.md) · [v8 57 项参数账本](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html)
 - **度直径预印本 · 2026-12-15** — 12 项后续构造，其中 9 项载于 12 月 8 日 Comellas 表历史；(12,5) 达 42,438 点，(15,6) 达 1,428,363 点。[预印本（PDF）](case-studies/degree-diameter/paper/main.pdf) · [逐组成果](case-studies/degree-diameter/followup/README.md)
 - **Alon–Jaeger–Tarsi（AJT）预印本** · 2026-12-02 — SII MathRSI Team 以数学证明与已核整数证书，将 TCSExam 报告的 F₅ 上九维结论推进至十三维。同事的 2026-12-01 材料贡献了十二维与十三维补充证明。完整 Lean 覆盖至十二维；十三维的 Lean 证书步骤以书面无重量七引理为前提。p ≥ 7 时，Yu 的界及后续工作已覆盖至十三维的范围。F₅ 上一般十四维仍开放。[预印本（PDF）](case-studies/ajt/paper.pdf) · [案例与 Lean 源码](case-studies/ajt/README.md) · [讨论](https://github.com/lisresearchgroup/math-rsi/pull/67)
@@ -121,7 +121,7 @@ mathrsi
 - **Q₇ 后续维护 · 2026-11-20：** `main` 吸收原项目 11 月 19 日接受的完整 R7 作者工作证明。研究使用 v3 本地适配；固定 v5（≥57 边）与 v6（≥56 边）快照不变。[证明导读](https://github.com/lisresearchgroup/math-rsi/blob/main/plugins/hypercube-hamilton/knowledge/q7-closure-proof.md) · [复算范围](https://github.com/lisresearchgroup/math-rsi/blob/main/plugins/hypercube-hamilton/archive/q7-closure/README.md)
 - **延续既有能力：** 保留 v5 的受控辅助选择、跨等价表示复用定理、先消化返回结果再派发新任务，以及 v4 的把取等情形收成可用见证、全局进展重评和 ECC 分支计算共享。
 
-**[MathRSI v8 固定快照](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8)。** [v8.1 更新](docs/V8_1_CHANGES.md) · [v8 更新说明](docs/V8_CHANGES.md) · [下载 v8](https://github.com/lisresearchgroup/math-rsi/archive/refs/tags/v8.zip) · [下载 main](https://github.com/lisresearchgroup/math-rsi/archive/refs/heads/main.zip) · [演进记录](development/README.md) · [维护指南](docs/EVOLUTION_WORKFLOW.md)
+**[MathRSI v8.1](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8.1)。** [v8.1 更新](docs/V8_1_CHANGES.md) · [下载 v8.1](https://github.com/lisresearchgroup/math-rsi/archive/refs/tags/v8.1.zip) · [v8 固定快照](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8) · [v8 更新说明](docs/V8_CHANGES.md) · [下载 main](https://github.com/lisresearchgroup/math-rsi/archive/refs/heads/main.zip) · [演进记录](development/README.md) · [维护指南](docs/EVOLUTION_WORKFLOW.md)
 
 v0 记录通用框架形成前的 Property B 和编码研究。首个版本标签是 v1。 [历版动态](#news) · [早期架构图](figures/mathrsi/README.md#historical-diagrams)
 

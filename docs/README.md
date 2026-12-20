@@ -35,6 +35,6 @@ Project discovery aliases under `.agents/skills/` and `.claude/skills/` point to
 
 ## Versions
 
-**[MathRSI v8.1 update](V8_1_CHANGES.md)** follows the fixed [v8 snapshot](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8). [Changes and provenance](V8_CHANGES.md) · [v8 ZIP](https://github.com/lisresearchgroup/math-rsi/archive/refs/tags/v8.zip) · [main ZIP](https://github.com/lisresearchgroup/math-rsi/archive/refs/heads/main.zip). Record the exact revision in a research handoff.
+**[MathRSI v8.1](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8.1)** follows the fixed [v8 snapshot](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8). [Changes and provenance](V8_1_CHANGES.md) · [v8.1 ZIP](https://github.com/lisresearchgroup/math-rsi/archive/refs/tags/v8.1.zip) · [main ZIP](https://github.com/lisresearchgroup/math-rsi/archive/refs/heads/main.zip). Record the exact revision in a research handoff.
 
 [Public Pages build and publication scope](PAGES.md) explains the allowlist, workflow and local preview.
