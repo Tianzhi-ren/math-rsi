@@ -149,6 +149,8 @@
     "figures/mathrsi/media/workbench-zh.mp4": "media/workbench-zh.mp4",
     "figures/mathrsi/media/workbench-zh.webp": "media/workbench-zh.webp",
     "case-studies/ajt/paper.pdf": "readers/ajt/paper.pdf",
-    "papers/ecc-251-lower-bounds-20261218.pdf": "papers/ecc-251-lower-bounds-20261218.pdf"
+    "papers/ecc-251-lower-bounds-20261218.pdf": "papers/ecc-251-lower-bounds-20261218.pdf",
+    "case-studies/degree-diameter/paper/main.pdf": "readers/degree-diameter/paper.pdf",
+    "papers/ruskey-savage-q6-q7-20261220.pdf": "papers/ruskey-savage-q6-q7-20261220.pdf"
   }
 }

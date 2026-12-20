@@ -48,7 +48,9 @@ route-loop先交本轮阻塞、实际失败输入、原量词、已尝试域和�
 
 **极值超立方体：** 调mathrsi-hypercube-extremal的共同补全/同步作用及工作集探针。给具体模型、已接受证书和改进方向，收回restricted/full、探索最佳、已接受最佳及违反K的可重建编码。全域失败回原候选补行；模型有改进但尚未整数化就交精确化义务，不更新已接受下界/上界。若没有违反输入身份，先补该对象，不重复盲优化。
 
-**Hamilton：** 调 mathrsi-hypercube-hamilton 区分原匹配、可选供体配对与实际压缩后继，返回受控接口与返回桥，保持自由根、目标和原边。新定理先在已知合法切分/补全中使用；来源纤维先在真实兼容池精确计数，再选择有限生成域。固定切失败不等于原匹配未覆盖；返回真正余域及其带标记输入。
+**DD（v8.1）：** dd-transfer-diagnosis 用真实坏点对或缺路定位争用资源与被冻结的布局；dd-construction 试联合团位/关联编辑；dd-obstruction-certificate 按已核源和实际累计删边计算受影响根，在最终图完成受影响及新增义务。见[构造方法](../plugins/degree-diameter/references/construction-mathematics.md#10-reassigning-scarce-connections)和[距离证书](../plugins/degree-diameter/references/obstructions-and-certificates.md#9-checking-distances-after-edge-deletions)。
+
+**Hamilton：** 调 mathrsi-hypercube-hamilton 区分原匹配、可选供体配对与实际压缩后继，返回受控接口与返回桥，保持自由根、目标和原边。新定理先在已知合法切分/补全中使用；来源纤维先在真实兼容池精确计数，再选择有限生成域。固定切失败不等于原匹配未覆盖；返回真正余域及其带标记输入。v8.1 先读[12 月报告方法](../plugins/hypercube-hamilton/skills/mathrsi-hypercube-hamilton/references/q7-closure-methods.md#7-the-december-report)：精确极大匹配最小值47与≥47密层定理，奇胞共同细分失败时构造具体坏配对，双侧团数门先于更贵联合枚举；指定端点仅按已证两孔/四孔范围分流。
 
 **Happy Ending：** 调mathrsi-happy-ending检查固定漏态映射的SAT反例、局部修复净收益和同一中间匹配供给。返回反驳的准确引理/域、保留的条件工具及新动作。例如固定缺态失败，转e/m基数义务；左右人数够而不共匹配，先证明共同交会；局部节省被增核吃掉则停止同型扩表。实际反例不在原对象域时只诊断表示，不宣布原题为假。
 

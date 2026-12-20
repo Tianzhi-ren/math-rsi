@@ -10,9 +10,9 @@
 
 MathRSI 结合通用工作流、领域插件与单题研究知识库，引导 Claude Code 或 Codex 完成文献调研、路线探索、证明、审阅、验证与交付。研究成果和失败经验持续用于改进工作流与插件。
 
-[![MathRSI 历史主页 v0 → v6 演进回放](figures/mathrsi/media/evolution.gif?v=6-q7-20261120)](figures/mathrsi/media/evolution.mp4?v=6-q7-20261120)
+[![MathRSI 主页 v0 → v8.1 演进回放](figures/mathrsi/media/evolution.gif?v=8.1-dec20)](figures/mathrsi/media/evolution.mp4?v=8.1-dec20)
 
-*历史主页 v0 → v6 演进回放；画面中的“Current”指当时的 v6。点击观看 MP4；[完整交互主页](https://lisresearchgroup.github.io/math-rsi/) · [七个数学案例与核验范围](case-studies/README.md)。*
+*真实主页 v0 → v8.1 演进回放。点击观看 MP4；[完整交互主页](https://lisresearchgroup.github.io/math-rsi/) · [七个数学案例与核验范围](case-studies/README.md)。*
 
 **43 位码研究回放**
 
@@ -26,7 +26,9 @@ MathRSI 结合通用工作流、领域插件与单题研究知识库，引导 Cl
 
 [2026 年 11 月数学成果](https://lisresearchgroup.github.io/math-rsi/november-2026-zh.html)
 
+- **[v8.1](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8.1) · 2026-12-20** — Q₇ 极大匹配最小边数恰为 47；统一报告整理 Q₆/Q₇ 路径与圈延拓。[报告（PDF）](papers/ruskey-savage-q6-q7-20261220.pdf)
 - **二元纠错码 251 项下界改进报告** · 2026-12-18 — 利用有限域几何分级 Construction X、伴随式引导的奇偶扩展与共享校验穿孔，在 $72\le n\le 240$、$16\le k\le 113$ 上确立 251 项经核验的 $d_2(n,k)$ 新下界：相对 Grassl 码表 191 项 $+1$、60 项 $+2$，相对经传导收敛的外部公开基线（`Ext.`）214 项 $+1$、37 项 $+2$。其中 191 项（含全部 37 项相对 `Ext.` 的 $+2$ 跃升）由显式矩阵或定理 1 确定性求值独立完成 Tier-1 核验；60 项为以 Duplichan 循环码库为条件的 Tier-2 核验（另有 8 组仅验满秩的候选待精确子码距离证书，已排除）。报告附 4 条固定母码接口下的精确最优性定理（$\mu=4,\mu=23,m=17,m=15$），证明 0/251 组参数可由循环/扩展循环码达到，并完全覆盖此前 18 组 `v8` 下界（保留 15 项，将 $[76,45]$、$[77,46]$、$[79,47]$ 由距离 11 升至 12；本 251 项报告无 Lean 形式化）。[结果报告（PDF）](papers/ecc-251-lower-bounds-20261218.pdf) · [论文与报告目录](papers/README.md) · [v8 57 项参数账本](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html)
+- **度直径预印本 · 2026-12-15** — 12 项后续构造，其中 9 项载于 12 月 8 日 Comellas 表历史；(12,5) 达 42,438 点，(15,6) 达 1,428,363 点。[预印本（PDF）](case-studies/degree-diameter/paper/main.pdf) · [逐组成果](case-studies/degree-diameter/followup/README.md)
 - **Alon–Jaeger–Tarsi（AJT）预印本** · 2026-12-02 — SII MathRSI Team 以数学证明与已核整数证书，将 TCSExam 报告的 F₅ 上九维结论推进至十三维。同事的 2026-12-01 材料贡献了十二维与十三维补充证明。完整 Lean 覆盖至十二维；十三维的 Lean 证书步骤以书面无重量七引理为前提。p ≥ 7 时，Yu 的界及后续工作已覆盖至十三维的范围。F₅ 上一般十四维仍开放。[预印本（PDF）](case-studies/ajt/paper.pdf) · [案例与 Lean 源码](case-studies/ajt/README.md) · [讨论](https://github.com/lisresearchgroup/math-rsi/pull/67)
 - **[v8](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8)** · 2026-11-23 — 18 组参数有了更好的二元线性码，生成矩阵可以直接下载。上界方面，从已发表的定理推出了 32 项改进，其中 9 项确定了最优距离。另有两项等待原研究项目最终验收。
 - **[v7](https://github.com/lisresearchgroup/math-rsi/releases/tag/v7)** · 2026-11-22 — 七维超立方体的工作证明已覆盖所有匹配，每个匹配都能延拓为哈密顿圈。凸多边形研究的新稿给出了 ES(8) ≤ 294、ES(9) ≤ 1,100、ES(10) ≤ 3,980 三个上界。
@@ -68,15 +70,15 @@ mathrsi
 
 七个数学案例同时积累数学结果和可复用方法，由六个领域插件支持。AJT 复用 ECC 插件。[公开主页](https://lisresearchgroup.github.io/math-rsi/) · [本地运行方法](docs/HOMEPAGE.md)。**[中英可视化导览](https://lisresearchgroup.github.io/math-rsi/)**展示问题、成果与演进；**[七案例统一索引](case-studies/README.md)**连接证明、核验范围和可运行工具。
 
-[![历史六题数学成果速览](figures/mathrsi/results-overview/results-overview.zh.svg?v=8-ecc)](case-studies/README.md)
+[![七个数学案例成果速览](figures/mathrsi/results-overview/results-overview.zh.svg?v=8.1-dec20)](case-studies/README.md)
 
-*上图保留 AJT 加入前的六题展示；下列文字包含全部七个案例。*
+
 
 - **Property B：** $k=5,\ldots,12$ 的具体下界，以及所有 $k\ge12$ 随参数指数增长的加性增益。[成果与证明范围](case-studies/property-b/README.md)
 - **纠错码。** 2026-12-18 报告在 $72\le n\le 240$、$16\le k\le 113$ 上确立 **251** 项 $d_2(n,k)$ 下界改进：**191 项 Tier-1** 独立矩阵/定理 1 核验（含全部 **37 项 $+2$** 相对外部基线跃升；相对 Grassl 为 **60 项 $+2$**）、**60 项 Tier-2** 以 Duplichan 循环码库为条件、4 条固定接口最优性定理与 0/251 循环码普查，完全覆盖此前 18 组 `v8` 下界（将 3 组由距离 11 升至 12；本 251 项报告无 Lean 形式化）。另在上界侧，37 项有证据支持的上界更新（5 项早期 + 32 项文献推论）与已有码相接，确定 **13** 组精确最优距离（另有 $[41,12]/[42,12]$ 两项待原项目最终验收）；早期五参数论文含带 4 条显式前提的 Lean 归约。[251 项下界报告（PDF）](papers/ecc-251-lower-bounds-20261218.pdf) · [全部论文与报告](papers/README.md) · [查看 v8 构造与矩阵](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html#lower) · [查看上界与证明](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html#upper) · [五参数论文（PDF）](plugins/ecc/archive/source/paper/main.pdf)
-- **Degree–Diameter：** 四组展示参数的构造： $(10,4)$ 为 2,567 点； $(11,5)$ 为 37,632 点； $(12,5)$ 为 42,433 点； $(16,4)$ 为 16,416 点。[构造、日期比较与核验范围](case-studies/degree-diameter/README.zh-CN.md)
+- **Degree–Diameter：** 12 项后续构造，9 项载于 12 月 8 日公开表历史；保留每组参数的最佳项目构造，包括 $(10,4)=2,567$、$(11,5)=37,632$、$(12,5)=42,438$、$(16,4)=16,416$ 与 $(15,6)=1,428,363$。[预印本（PDF）](case-studies/degree-diameter/paper/main.pdf) · [逐组构造与核验范围](case-studies/degree-diameter/README.zh-CN.md)
 - **Erdős 第 86 题：** 七维超立方体的无四边形子图最多有 [304 条边](https://arxiv.org/abs/2611.27284)，$682\le\mathrm{ex}(Q_8,C_4)\le683$，渐近密度上界从 $0.60318$ 推进至 $\le0.5912405943$（`T3`）／$\le0.5912405942$（`T4`）。[结果与核验范围](case-studies/erdos-86/README.md)
-- **Ruskey–Savage：** 完整作者工作证明覆盖 $Q_7$ 的任意匹配（包括空匹配与完美匹配），保留 $Q_6$ 全称结果；待外部同行评议，无 Lean。[证明、局部复算与版本历史](case-studies/ruskey-savage-q7/README.md)
+- **Ruskey–Savage：** $Q_7$ 极大匹配最少恰为 47 条边（12 月报告的组合证明）；完整作者工作证明覆盖 $Q_7$ 任意匹配，保留 $Q_6$ 定理。任意维恰有两孔或四孔时，从自由根到任一异奇偶目标的 Hamilton 路也在报告中得到覆盖。待独立审阅，无 Lean。[报告（PDF）](papers/ruskey-savage-q6-q7-20261220.pdf) · [证明、复算与版本历史](case-studies/ruskey-savage-q7/README.md)
 - **Happy Ending 与 $N(m,r,s)$：** 新同输入扇区缺额工作稿给出平面工作推论 $\mathrm{ES}(7)\le77$、$\mathrm{ES}(8)\le294$、$\mathrm{ES}(9)\le1100$、$\mathrm{ES}(10)\le3980$；独立数学审阅尚未完成。先前可重放的有限证书保留各自范围与来源。[现值、证据与复现](plugins/happy-ending/archive/nmrs-20261120/HANDOFF.md) · [案例导读](case-studies/happy-ending/README.md)
 - **Alon–Jaeger–Tarsi（AJT）：** 论文证明覆盖所有 $p\ge5$ 素域上 $n\le13$ 的任意可逆矩阵。完整 Lean 至 $n\le12$；十三维的 Lean 证书步骤以书面无重量七引理为前提。仿射至 13 维、对称矩阵至 27 维继承这一论文／条件形式化状态。$\mathbb F_5$ 上一般十四维仍开放。[案例与 Lean 源码](case-studies/ajt/README.md) · [预印本（PDF）](case-studies/ajt/paper.pdf)
 
@@ -111,6 +113,7 @@ mathrsi
 
 两条线共同演进：**共享 Base 的行为持续强化**，**领域 Plugins 持续扩展与深化**。独立的 [`mathrsi-meta-evolve`](base/skills/mathrsi-meta-evolve/SKILL.md) 维护流程把研究证据转成实际改动。
 
+- **v8.1 通用流程与插件。** 从真实冲突出发联合调整冻结选择；依据剩余障碍选择下一项证明工具；证明受影响义务范围后精确增量核验。DD 与 Hamilton 插件吸收相应数学方法。[小版本更新](docs/V8_1_CHANGES.md)
 - **v8 通用流程与 ECC 插件。** 从一个构造推到相邻参数时，把变换后的对象一并交付。同组参数保留最强的见证。对于很少触发的排除条件，用已知应被拒的输入检验。ECC 插件据此导出 18 份生成矩阵，也保留了每项上界推导所用的前提。[方法与实例](docs/V8_CHANGES.md)
 
 - **v6 通用流程：** 采纳新分类前，先在最难的未闭合分支上做小规模试探，并在同一输入上统计新增覆盖；上下界协同搜索中把证明目标与对抗搜索目标分开，轮换四路归一化带符号残差，并在全部历史构造上检验候选不等式；当浮点 SDP 或完全正规划的单轮增益不高于有理化修补误差时及时停机。
@@ -118,7 +121,7 @@ mathrsi
 - **Q₇ 后续维护 · 2026-11-20：** `main` 吸收原项目 11 月 19 日接受的完整 R7 作者工作证明。研究使用 v3 本地适配；固定 v5（≥57 边）与 v6（≥56 边）快照不变。[证明导读](https://github.com/lisresearchgroup/math-rsi/blob/main/plugins/hypercube-hamilton/knowledge/q7-closure-proof.md) · [复算范围](https://github.com/lisresearchgroup/math-rsi/blob/main/plugins/hypercube-hamilton/archive/q7-closure/README.md)
 - **延续既有能力：** 保留 v5 的受控辅助选择、跨等价表示复用定理、先消化返回结果再派发新任务，以及 v4 的把取等情形收成可用见证、全局进展重评和 ECC 分支计算共享。
 
-**[MathRSI v8 是最新正式版](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8)。** [更新说明](docs/V8_CHANGES.md) · [下载 v8](https://github.com/lisresearchgroup/math-rsi/archive/refs/tags/v8.zip) · [下载 main](https://github.com/lisresearchgroup/math-rsi/archive/refs/heads/main.zip) · [演进记录](development/README.md) · [维护指南](docs/EVOLUTION_WORKFLOW.md)
+**[MathRSI v8.1](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8.1)。** [v8.1 更新](docs/V8_1_CHANGES.md) · [下载 v8.1](https://github.com/lisresearchgroup/math-rsi/archive/refs/tags/v8.1.zip) · [v8 固定快照](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8) · [v8 更新说明](docs/V8_CHANGES.md) · [下载 main](https://github.com/lisresearchgroup/math-rsi/archive/refs/heads/main.zip) · [演进记录](development/README.md) · [维护指南](docs/EVOLUTION_WORKFLOW.md)
 
 v0 记录通用框架形成前的 Property B 和编码研究。首个版本标签是 v1。 [历版动态](#news) · [早期架构图](figures/mathrsi/README.md#historical-diagrams)
 

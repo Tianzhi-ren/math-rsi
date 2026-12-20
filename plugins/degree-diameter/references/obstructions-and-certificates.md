@@ -65,3 +65,11 @@ source真实C7的invariantS=one7orbit+3/4fixed已由更强paper排除，即使�
 exactdual用365row非负multiplierY和364upperboundx≤1的Z，denominatorQ10000。每列ΣA_ijY_i+Z_j≥10001≥Q，RHSΣb_iY_i+ΣZ=2061908。因此QΣx≤RHS<207Q，整数T≤206，至多5562clones，n≤94014，不能达94186。几何必要性与整数combination分别承担证明。
 
 [薄replay](../tools/replay_mizuno_dual.py)读取presentMODEL重建缺失LP_INPUT行，并验证每列、符号、RHS与saveddual一致。无solver、不生产图、不写源；见[实际案例](../examples/mizuno-exact-dual.md)。非lineartransversals、部分块、别的N规则不在NO范围。原始MIPrawinfeasible与后来exactdual是两条证据，不倒改原状态。
+
+## 9. Checking distances after edge deletions
+
+Suppose a verified undirected graph G has diameter at most D, with D ≥ 1. Keep all its vertices. Form H by deleting a set of edges and adding vertices or edges. In **G**, take the union R of the closed balls of radius ⌊(D−1)/2⌋ around both ends of every deleted edge. In **H**, run breadth-first search from each vertex of R and each new vertex. If every search reaches every vertex within D steps, H has diameter at most D.
+
+Indeed, take any old pair and a path of length at most D in G. If it survives, the pair is covered. Otherwise, the two pieces before and after a deleted edge have total length at most D−1. At least one endpoint of the path therefore belongs to R. Its search in H checks the pair after all simultaneous changes. Every pair involving a new vertex is checked directly.
+
+When deletion sites are fixed and only added edges change, precompute R once. Verify the exact removed edge set against the actual source and final graph; inclusion in a declared superset is sufficient. Use all roots if the source bound is unavailable or R is too large to save work. Check simplicity and degree separately. To claim exact diameter D, also exhibit a pair at distance D or prove a matching lower bound. The [degree-fifteen example](../../../case-studies/degree-diameter/evidence/diameter_six/README.md) deletes two edges and adds 32. With D = 6, the [source check](../../../case-studies/degree-diameter/evidence/diameter_six/15-source-distances.json) and [844 old roots plus two new roots](../../../case-studies/degree-diameter/evidence/diameter_six/15-distance.txt) cover the 1,428,363-vertex graph.

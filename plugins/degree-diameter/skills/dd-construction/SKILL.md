@@ -109,6 +109,8 @@ Lemma：本次source与center函数满足完整N克隆定理。
 
 ## 饱和源的局部增点：cut matching、new star与可选旧点switch
 
+若实际缺路受固定团位或共同连接资源约束，先执行[团位与关联联合重排](../../references/construction-mathematics.md#10-reassigning-scarce-connections)，同时重选导致竞争的布局及其端口分配；固定删边骨架的候选可按[精确受影响根](../../references/obstructions-and-certificates.md#9-checking-distances-after-edge-deletions)复用计算。最终仍交完整图和真实核验范围。
+
 源已满cap而当前任务允许删旧边时，读[饱和增点与有限编辑](../../references/saturated-insertion-and-replay.md)。接实际G、matching M、d/D、允许修改和源距离证据；删除M并让新点连全部端点，先用逐点损益证明degree与simple，再在**同一最终图**接old-old/new-old全部距离。需要时合法old-only 2-switch保持度数但重新开启受影响距离义务。返回具体cut/switch、完整图、全pair证明或失败点对；不能只返回新根PASS。
 
 (10,4)2558…2567现有冻结配方可直接从插件archive重放，输出写当前任务，不重跑发现搜索。详细输入、合法性证明、错误返回、CLI和历史receipt范围均在该参考。失败交transfer-diagnosis；完整图交当前prove/verify，当前任务wiki记录实际delta及新旧证据，插件archive保持只读。

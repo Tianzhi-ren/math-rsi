@@ -130,22 +130,22 @@
     },
 
     dd: {
-      resultLabel: 'Our best constructions by setting: (10,4) 2,567; (11,5) 37,632; (12,5) 42,433; (16,4) 16,416 vertices.',
+      resultLabel: 'Our highlighted constructions: (10,4) 2,567; (11,5) 37,632; (12,5) 42,438; (16,4) 16,416; (15,6) 1,428,363 vertices.',
       resultCap: 'Results · our best constructions by setting',
       links: [
         { label: 'Results by setting ↗', href: 'dd-latest.html', sourceLanguage: 'EN + 中文' },
         { label: '(10,4) construction ↗', href: 'dd-10-4.html', sourceLanguage: 'EN', sub: true }
       ],
       render() {
-        const rows = [['(10, 4)','2,567'],['(11, 5)','37,632'],['(12, 5)','42,433'],['(16, 4)','16,416']];
-        let body = `<text class="rv-h" x="18" y="22">Four showcased settings</text>`;
+        const rows = [['(10, 4)','2,567'],['(11, 5)','37,632'],['(12, 5)','42,438'],['(16, 4)','16,416'],['(15, 6)','1,428,363']];
+        let body = `<text class="rv-h" x="18" y="22">Five highlighted settings</text>`;
         rows.forEach(([parameter, vertices], i) => {
-          const y = 34 + i * 46;
-          body += `<rect class="rv-panel" x="14" y="${y}" width="352" height="41" rx="9"/>
+          const y = 34 + i * 39;
+          body += `<rect class="rv-panel" x="14" y="${y}" width="352" height="35" rx="9"/>
             <text x="26" y="${y + 26}" font-size="14" font-weight="550" fill="var(--ink-2)">${parameter}</text>
             <text x="352" y="${y + 27}" text-anchor="end" font-size="21" font-weight="680" class="rv-accent">${vertices}</text>`;
         });
-        body += `<text class="rv-sub" x="18" y="242">Vertices in our constructions</text>`;
+        body += `<text class="rv-sub" x="18" y="242">12 follow-ups · all settings in the reader</text>`;
         return svgWrap(this.resultLabel, body);
       }
     },
@@ -220,8 +220,8 @@
     },
 
     q6: {
-      resultLabel: "Ruskey–Savage: full Q7 author working proof for every matching, all 128 vertices, preserving every edge; Q6 universal theorem retained; the at-most-six-direction corollary uses prescribed-endpoint P6 and published lifting results.",
-      resultCap: "Results · Q₇ full author working proof; Q₆ theorem retained",
+      resultLabel: "Ruskey–Savage: Q7 every matching extends; 47 is the exact minimum maximal-matching size. Q6 theorem and at-most-six-direction corollary retained.",
+      resultCap: "Results · Q₇ exact minimum 47; full extension theorem retained",
       links: [
         { label: 'Q7 result & methods ↗', href: 'q7.html', sourceLanguage: 'EN + 中文' },
         { label: 'Q6 report ↗', href: '../../../plugins/hypercube-hamilton/archive/source/Ruskey-Savage_Q6_研究报告.html', sourceLanguage: '中文', sub: true }
@@ -244,9 +244,9 @@
           <g transform="translate(247 24) scale(0.375)">${inset}</g>
           <text class="rv-sub" x="307" y="133" text-anchor="middle">matching ⊂ cycle</text>
           <rect class="rv-panel" x="14" y="154" width="352" height="90" rx="10"/>
-          <text class="rv-kicker" x="26" y="174">Q₆ theorem retained</text>
-          <text x="26" y="196" font-size="12.5" font-weight="620" fill="var(--ink)">Every Q₆ matching → all-64-vertex cycle</text>
-          <text class="rv-sub" x="26" y="216">≤6 directions via prescribed-endpoint P₆</text>
+          <text class="rv-kicker" x="26" y="174">Q₇ maximal matching · exact minimum</text>
+          <text x="26" y="198" font-size="21" font-weight="680" fill="var(--q6)">47</text><text x="67" y="197" font-size="12.5" fill="var(--ink)">edges · attained (20 Dec. report)</text>
+          <text class="rv-sub" x="26" y="216">Q₆ theorem & six-direction corollary retained</text>
           <text class="rv-meta" x="26" y="234">Q₇ external peer review pending · no Lean</text>
         `);
       }

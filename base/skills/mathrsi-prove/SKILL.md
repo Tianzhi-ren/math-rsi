@@ -115,6 +115,8 @@ proof-writer即使写“PROVABLE AS STATED”，也先读其正文并检查最�
 
 计算前先固定它要验证的数学谓词、原输入进入该域的依据、精确或近似算术及输出如何被证明消费。探索可采用启发式；最终存在性见证需核合法性和全部所需性质，全域排除则须覆盖其完整声明域。样本或松弛坏型只能改变路线判断。已有程序适用就复用；成本不清的大计算先跑一个能暴露分支量、内存与读回量的真实调用，再安排全量。
 
+When repairs compete for the same resource, give the domain solver [the conflicting instance](../mathrsi-route-loop/SKILL.md#when-one-repair-keeps-undoing-another) and the boundary it must preserve. Ask for the combined edit on the actual object and a check for regressions beyond the original failures. If repeated full checks dominate the cost, derive [which inputs could fail after the edit](../mathrsi-verify/SKILL.md#checking-a-local-edit) before restricting the checker. When the affected set depends only on a fixed edit skeleton, compute it once and use it as the exact evaluator of successive repair candidates, checking every affected and new input on each candidate. Its failure witnesses guide the next change; if the skeleton changes, recompute the set.
+
 调用领域技能/程序时给实际文件与输出合同，例如：“处理 `/task/work/branch/input.json` 所定义的完整分支，原H到此输入的桥在 `/task/PROOF_DRAFT.md` 的L2；只写 `/task/work/branch/`；返回实际参数域、精确谓词、全部已覆盖/未覆盖输入、拒绝见证或合格构造、真实命令/退出码及读回入口。允许进口仅原规格和L1；此结果将由L3消费。”运行后对照合同读取真实输入、参数循环和原始输出，而非从程序名猜启用了全部检查。输出格式不匹配先修具体接口，真正覆盖不足则补缺域；完成必要门已经足够时停止更强枚举。
 
 发现、成员核验、目录无遗漏、全部拒绝和原题连接是不同的义务，可以由不同证据完成。目录来自启发式并不妨碍严格收尾：若已有充分分类上限，完整核合格互异代表数量后可建立覆盖，无须重造穷尽发现器。也不能用重验保存成员代替缺失的无遗漏。多行或多视图任务先看便宜的必要联合条件能否结束当前范围，再决定是否展开更高阶域；必要pair为空可排其覆盖的扩张，非空则只给后继输入。

@@ -30,7 +30,7 @@ Lean reductions state their explicit literature, classification and computation 
 
 ## Degree–Diameter
 
-Our constructions reach **(10,4)=2,567**, **(11,5)=37,632**, **(12,5)=42,433** and **(16,4)=16,416** vertices. The 2026-11-16 diameter-five follow-up improves our (11,5) and (12,5) constructions by +1 and +31 (+1 and +81 above the Comellas table checked 2026-11-16).
+The December preprint covers the November catalog of 44 parameter pairs and twelve later constructions, nine appearing in the 8 December Comellas table history. Highlighted current project constructions are **(10,4)=2,567**, **(11,5)=37,632**, **(12,5)=42,438**, **(16,4)=16,416** and **(15,6)=1,428,363** vertices. At (12,5), the latest five-vertex extension improves our previous 42,433 and the table value 42,352 checked 22 November. [Preprint (PDF)](degree-diameter/paper/main.pdf) · [Twelve constructions and exact evidence](degree-diameter/followup/README.md). The source distance checks and Lean import records retain their individual scopes; no complete Lean proof is claimed for the 42,438 extension. The 2026-11-16 diameter-five follow-up improves our (11,5) and (12,5) constructions by +1 and +31 (+1 and +81 above the Comellas table checked 2026-11-16).
 
 Constructed on the 2026-11-11 v4-maintenance workflow with local degree–diameter updates (whose methods later informed v5 main maintenance), both D5 graphs regenerate deterministically: D12 preserves the 42,402-vertex source subgraph and runs breadth-first search from all 31 new vertices, while D11 takes core–core distances from the H9 theorem under its stated $\sigma/\pi$ identification and runs breadth-first search from all 161 peripheral and new vertices. End-to-end Lean proofs and independent refereeing for these D5 graphs remain open.
 
@@ -56,6 +56,8 @@ The checked A10 replay rebuilds 1,024 forests, all 1,048,576 connectivity bits a
 [Plugin and mathematics](../plugins/hypercube-hamilton/README.md) · [Finite replay and whole-proof boundary](../plugins/hypercube-hamilton/evidence/IMPLEMENTATION.md) · [Domain skill](../plugins/hypercube-hamilton/skills/mathrsi-hypercube-hamilton/SKILL.md)
 
 ### Q7: every matching in the seven-dimensional cube
+
+**20 December 2026 report.** Proposition 3 proves that the minimum size of an inclusion-maximal matching in $Q_7$ is exactly **47** (combinatorial exclusion and an attaining construction); Proposition 4 covers all matchings of at least 47 edges. Proposition 2 covers paths preserving matchings with exactly two or four uncovered vertices, from an uncovered root to any opposite-parity target in any $Q_n$, $n\ge2$. The new report uses finite classifications for the extension theorems; its new computations are not independently replayed here. [Report (PDF)](../papers/ruskey-savage-q6-q7-20261220.pdf)
 
 **The complete R7 author working proof covers every ordinary short-edge matching in the 128-vertex $Q_7$, including the empty matching and perfect matchings.** Each extends to a Hamilton cycle retaining every prescribed edge. The source project accepted the working proof on 2026-11-19 (`sound-modulo-imports · same-family · provisional`); external peer review is pending and there is no Lean formalization.
 

@@ -2,13 +2,13 @@
 
 [English entry](../../README.md) · [中文入口](../../README.zh-CN.md) · [Visual tour](../../docs/HOMEPAGE.md)
 
-## Six-domain results overview
+## Seven-case results overview
 
-[![Six-domain mathematical results overview](results-overview/results-overview.en.svg?v=6-c4free-rs7-20261117)](../../case-studies/README.md)
+[![Seven-case mathematical results overview](results-overview/results-overview.en.svg?v=8.1-dec20)](../../case-studies/README.md)
 
 [中文 SVG](results-overview/results-overview.zh.svg) · [English PNG](results-overview/results-overview.en.png) · [中文 PNG](results-overview/results-overview.zh.png) · [Editable generator, data and sources](results-overview/README.md)
 
-The DD panel retains our constructions across four showcased settings, updating only (11,5)/(12,5) in the 2026-11-16 follow-up. Dated comparisons remain in the linked case. The two READMEs use their corresponding language version and link to the six-case source/scope index. The compact figure preserves the original result values, the literature-derived ECC value and Happy Ending's working-manuscript status. `render.py` regenerates SVGs using Python's standard library; PNG export is optional.
+The current overview shows seven research cases across six domain plugins, preserving the DD settings with the latest 42,438-vertex and 1,428,363-vertex constructions and the new Q7 exact minimum of 47. Dated comparisons and separate verification scopes are in the [case index](../../case-studies/README.md). The SVG generator uses the standard library, with optional PNG export.
 
 ## Three-layer architecture · editable vector
 
@@ -61,7 +61,7 @@ Use the same external ARIS renderer described above with `specs/research-to-capa
 
 ## Actual homepage motion
 
-The README hero is a recording of the current homepage's v0 → v6 evolution animation, including both the Erdős 86 (`Q₇` / `Q₈` / `Q∞`) bubble and the full `Q₇` R7 author-working-proof bubble (every matching; source accepted 2026-11-19, external peer review pending, no Lean) at v6 Current. [GIF, MP4, poster and reproducible recording instructions](media/README.md). The original source remains in place; a local browser runs the real Replay button. Research-result attribution and manuscript status remain in the [six-case index](../../case-studies/README.md).
+The README hero records the actual v0 → v8.1 homepage animation. The fixed v8 and current v8.1 columns are separate; the latter carries AJT, DD, ECC and Q7 follow-ups. [GIF, MP4, poster and recording instructions](media/README.md).
 
 ## Historical diagrams
 

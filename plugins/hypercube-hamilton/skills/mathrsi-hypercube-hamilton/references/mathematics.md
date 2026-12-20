@@ -61,3 +61,15 @@
 2026-11-19 原项目接受R7：任意实际短匹配M⊆E(Q7)，存在含M全部边的128点简单全短Hamilton单圈。包含极大N由7(128−2|N|)≤6|N|先得至少45边，方向镜像注入与完整双面孔几何排空45，再以E36及较密层≥46阈值接回。最终增广只添自由短边，始终M⊆N；不截N的46条，不从翻转圈倒推。
 
 P7自由根及异色指定目标的路径接口、任意维七方向、任意长边匹配及所有维数猜想不在R7内。当前原项目等级sound-modulo-imports / same-family / provisional；新包为lite，旧层部分大计算证书不随包，不能据E38核心复验宣称全部传递重算。准确接口、ordinary/full/受控量词、保守代价格、原图Hall与条件Hall区别见[完整闭合方法](q7-closure-methods.md)，证明与复现分见[证明阅读](../../../knowledge/q7-closure-proof.md)和[归档](../../../archive/q7-closure/README.md)。
+
+## Prescribed endpoints with two or four holes
+
+For n ≥ 2, let M consist of cube edges and leave exactly two or four vertices uncovered. For **any uncovered** u and **any opposite-parity** v, including a covered v, there is a Hamiltonian u–v path containing M. Use [Proposition 2 and §3.1 of the December report](../../../../../papers/ruskey-savage-q6-q7-20261220.pdf) directly when these hypotheses hold. The small dimensions n ≤ 5 use the report's reference [8], Observation 16.
+
+The important extension beyond the earlier [two-hole argument](../../../archive/source/research/six_directions/GENERAL_NEAR_PERFECT.md) and [four-hole case with two free endpoints](../../../archive/source/research/six_directions/FREE_ENDPOINTS_FOUR_HOLES.md) is the covered target with four holes in general dimension. For n ≥ 6 and vy in M, replace vy temporarily by the auxiliary pair uy. Section 3.1 constructs a cycle through the modified matching omitting just v. Open it at uy and append yv to restore every prescribed edge. Check that the only auxiliary pair left to remove is uy. This step does not cover general P7.
+
+## Testing a five-dimensional face
+
+Before searching for a connected tour, check whether [Proposition 5, §2.3](../../../../../papers/ruskey-savage-q6-q7-20261220.pdf) applies. In Q5 with colour classes X and Y, omit q vertices of Y. Leave p vertices of X and p + q retained vertices of Y free, with p + q ≤ 4. The other retained vertices have a prescribed perfect pairing J, which may include long pairs.
+
+Under exactly these hypotheses, look for additional short edges outside J giving degree two at every retained vertex. For each free a in X and each pair uv in J, forbid choosing both au and av. A feasible assignment guarantees a spanning cycle containing J by the proposition, even if that assignment itself gives multiple cycles. On failure, identify one of the three obstructions in Figure 3 on the labelled input. The criterion uses the finite classification in §6.1.

@@ -19,14 +19,14 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent
 SITE = ROOT / 'development/homepage-redesign-20261105/site'
-CACHE = ROOT / '.local/evolution-media-v6-q7-20261120'
-FPS = 50
-CLOCK_RATE = 0.80  # Browser-clock milliseconds per encoded-video millisecond (exact 16ms rAF step per 50fps frame).
+CACHE = ROOT / '.local/evolution-media-v8-1-20261220'
+FPS = 25
+CLOCK_RATE = 0.80  # Browser-clock milliseconds per encoded-video millisecond (two 16ms rAF steps per 25fps frame).
 OPENING_SECONDS = 0.5
 FINAL_SECONDS = 5.5
-VIEWPORT_WIDTH = 2000
-GIF_WIDTH = 1400
-GIF_FPS = 50
+VIEWPORT_WIDTH = 2740
+GIF_WIDTH = 1800
+GIF_FPS = 25
 CAPTURE_CSS = '''
 html {scroll-behavior:auto!important; overflow:hidden;}
 body {background:white; overflow:hidden;}
@@ -41,10 +41,10 @@ body {background:white; overflow:hidden;}
 #evolution .vtag {font-size:24px;}
 #evolution .vstate {font-size:18px;}
 #evolution .vname {font-size:17px; line-height:1.25;}
-#evolution .delta-tag[data-v="5"] .delta-value {font-size:20px;}
+#evolution .delta-tag[data-v="5"] .delta-value {font-size:17px;}
 #evolution .delta-tag[data-c="dd"] .delta-value {font-size:16px;}
 #evolution .delta-tag[data-v="6"][data-c="e86"] .delta-value {font-size:15.5px;}
-#evolution .delta-tag[data-v="6"][data-c="q6"] .delta-value {font-size:19px;}
+#evolution .delta-tag[data-v="6"][data-c="q6"] .delta-value {font-size:17px;}
 #evolution .delta-tag[data-v="6"][data-c="he"] .delta-value {font-size:14.8px;}
 '''
 
@@ -88,7 +88,7 @@ def capture(preview=False):
                                     device_scale_factor=1, reduced_motion='no-preference')
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.on('requestfailed', lambda r: failed_requests.append({'url': r.url, 'error': r.failure}))
-            fixed = datetime(2026, 11, 20, tzinfo=timezone.utc)
+            fixed = datetime(2026, 12, 20, tzinfo=timezone.utc)
             page.clock.install(time=fixed)
             page.clock.pause_at(fixed + timedelta(milliseconds=1024))
             page.goto(f'http://127.0.0.1:{server.server_port}/development/homepage-redesign-20261105/site/index.html')
@@ -124,32 +124,27 @@ def capture(preview=False):
             def final_geometry():
                 return page.evaluate('''() => {
                     const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom}};
-                    const q5=document.querySelector('.delta-tag[data-c="q6"][data-v="5"]');
-                    const d5=document.querySelector('.delta-tag[data-c="dd"][data-v="5"]');
-                    const e6=document.querySelector('.delta-tag[data-c="e86"][data-v="6"]');
-                    const q6=document.querySelector('.delta-tag[data-c="q6"][data-v="6"]');
-                    const h6=document.querySelector('.delta-tag[data-c="he"][data-v="6"]');
-                    const v6Blocks=[...document.querySelectorAll('g[data-v="6"]:not(.delta-tag) > .anim > .b-res')].map(e=>({box:rect(e),opacity:+getComputedStyle(e.parentElement).opacity}));
-                    const textOverflows=[...document.querySelectorAll('.delta-tag')].filter(g=>{
-                        const surf=g.querySelector('.delta-surface').getBoundingClientRect();
-                        return [...g.querySelectorAll('text')].some(tx=>tx.getBoundingClientRect().right > surf.right - 4 || tx.getBoundingClientRect().left < surf.left + 4);
-                    }).map(g=>g.textContent);
-                    return {scrollLeft:document.querySelector('#scroller').scrollLeft,
-                        v6Blocks,
-                        textOverflows,
+                    const columns = [...document.querySelectorAll('.row-v:not(.fut)')].map(row => {
+                        const v=row.dataset.v;
+                        const cards=[...document.querySelectorAll('.delta-tag[data-v="'+v+'"]')].map(g=>{
+                            const surface=g.querySelector('.delta-surface');
+                            const box=rect(surface);
+                            return {case:g.dataset.c,text:g.textContent,visible:g.getAttribute('aria-hidden')==='false',
+                              opacity:+getComputedStyle(g.parentElement).opacity,box,
+                              overflow:[...g.querySelectorAll('text')].filter(tx=>{const b=rect(tx);return b.right>box.right-3||b.left<box.left+3}).map(tx=>tx.textContent)};
+                        });
+                        const blocks=[...document.querySelectorAll('[data-v="'+v+'"]:not(.delta-tag) > .anim > .b-res')].map(e=>({box:rect(e),opacity:+getComputedStyle(e.parentElement).opacity}));
+                        return {version:row.querySelector('.vtag').textContent,cards,blocks};
+                    });
+                    return {scrollLeft:document.querySelector('#scroller').scrollLeft,columns,
                         currentVersion:document.querySelector('.row-v.current').innerText,
                         currentRow:rect(document.querySelector('.row-v.current')),
-                        futureRow:rect(document.querySelector('.row-v.fut')),
-                        dd:{text:d5.textContent,visible:d5.getAttribute('aria-hidden')==='false',opacity:getComputedStyle(d5).opacity,box:rect(d5.querySelector('.delta-surface'))},
-                        q7_v5:{text:q5.textContent,visible:q5.getAttribute('aria-hidden')==='false',opacity:getComputedStyle(q5).opacity,box:rect(q5.querySelector('.delta-surface'))},
-                        e86_v6:{text:e6.textContent,visible:e6.getAttribute('aria-hidden')==='false',opacity:getComputedStyle(e6).opacity,box:rect(e6.querySelector('.delta-surface'))},
-                        q7_v6:{text:q6.textContent,visible:q6.getAttribute('aria-hidden')==='false',opacity:getComputedStyle(q6).opacity,box:rect(q6.querySelector('.delta-surface'))},
-                        he_v6:{text:h6.textContent,visible:h6.getAttribute('aria-hidden')==='false',opacity:getComputedStyle(h6).opacity,box:rect(h6.querySelector('.delta-surface'))}};
+                        futureRow:rect(document.querySelector('.row-v.fut'))};
                 }''')
 
             if preview:
                 page.locator(f'[data-goto="{current_index}"]').first.evaluate('(e)=>e.click()')
-                page.clock.run_for(3000)
+                page.clock.run_for(6000)
                 page.wait_for_timeout(350)
                 shot('preview-poster.png')
                 (CACHE / 'preview-geometry.json').write_text(json.dumps({
@@ -205,17 +200,18 @@ def capture(preview=False):
             page.wait_for_timeout(350)  # Let compositor-only opacity transitions settle too.
             status = page.locator('#readout').inner_text()
             final = final_geometry()
-            assert current == 'v6' and current in status and 'Current' in status, status
+            assert current == 'v8.1' and current in status and 'Current' in status, status
             assert [x['state'].split('Origins')[0].split('Release')[0].split('Current')[0] for x in states] == expected, states
-            assert not final['textOverflows'], final['textOverflows']
-            assert all(final[k]['visible'] and float(final[k]['opacity']) == 1 for k in ['q7_v5','dd','e86_v6','q7_v6','he_v6']), final
-            assert all(line in final['e86_v6']['text'] for line in ['Q₇ 304 · Q₈ 682–683','Q∞ ≤ 0.5912405943']), final['e86_v6']
-            assert 'Q₇ · every matching' in final['q7_v6']['text'], final['q7_v6']
-            assert 'N(8,6,6) ≤ 61 · ES(9) ≤ 1148' in final['he_v6']['text'], final['he_v6']
-            assert len(final['v6Blocks']) == 24 and all(b['opacity'] == 1 for b in final['v6Blocks']), final
-            assert max(final[k]['box']['bottom'] for k in ['e86_v6','q7_v6','he_v6']) < min(b['box']['top'] for b in final['v6Blocks']), final
-            for rect in [final['q7_v5']['box'], final['dd']['box'], final['e86_v6']['box'], final['q7_v6']['box'], final['he_v6']['box'], final['currentRow'], final['futureRow'], *[b['box'] for b in final['v6Blocks']]]:
-                assert 0 <= rect['left'] < rect['right'] <= VIEWPORT_WIDTH and 0 <= rect['top'] < rect['bottom'] <= height, rect
+            for col in final['columns']:
+                assert all(c['visible'] and c['opacity'] == 1 and not c['overflow'] for c in col['cards']), col
+                assert all(b['opacity'] == 1 for b in col['blocks']), col
+                if col['cards'] and col['blocks']:
+                    assert max(c['box']['bottom'] for c in col['cards']) < min(b['box']['top'] for b in col['blocks']), col
+                for rect in [x['box'] for x in col['cards'] + col['blocks']]:
+                    assert 0 <= rect['left'] < rect['right'] <= VIEWPORT_WIDTH and 0 <= rect['top'] < rect['bottom'] <= height, rect
+            current_cards={c['case']:c['text'] for c in final['columns'][-1]['cards']}
+            assert '1,428,363' in current_cards['dd'] and '47-edge minimum' in current_cards['q6'], current_cards
+            assert '251 lower bounds' in current_cards['ecc'] and '9 → 13' in current_cards['ajt'], current_cards
             assert final['scrollLeft'] == 0 and not errors and not failed_requests, (final, errors, failed_requests)
             final_frame = shot('settled-current.png')
             put(final_frame, final_frames)
@@ -245,7 +241,7 @@ def capture(preview=False):
             'source_revision_note': 'Recorded the named HEAD with the listed presentation edits; the handoff commit contains the native app.js animation source used.',
             'current_version': current, 'expected_versions': expected,
             'capture': 'Actual Chromium Replay animation; deterministic browser clock; PNG frames to H.264',
-            'recording_only_changes': 'Isolate evolution; hide detailed Base/Plugins rows and panel; enlarge version labels and v5/v6 headlines; preserve all eight columns (v0..v6 and v7+). Product JS/CSS/data unchanged.',
+            'recording_only_changes': 'Isolate evolution; hide detailed Base/Plugins rows and panel; enlarge version labels and v5/v6 headlines; preserve all eleven columns (v0..v8, v8.1 and v9+). Product JS/CSS/data unchanged.',
             'capture_css': CAPTURE_CSS.strip(),
             'resolution': [VIEWPORT_WIDTH, height], 'fps': FPS, 'gif_fps': GIF_FPS, 'browser_clock_rate': CLOCK_RATE,
             'opening_hold_seconds': OPENING_SECONDS, 'final_hold_seconds': FINAL_SECONDS,
@@ -256,7 +252,7 @@ def capture(preview=False):
             'page_errors': errors, 'failed_requests': failed_requests,
             'exports': metadata, 'poster_resolution': [VIEWPORT_WIDTH, height],
             'intermediates': str(CACHE.relative_to(ROOT)),
-            'verification': 'MP4 final frame decoded as poster; last GIF frame decoded separately; 900px README preview rendered. All 24 v6 outcome blocks are opaque, inside the crop and below all three v6 bubble surfaces with zero text overflow. Q7 full author working proof is shown, preserving E16 and earlier results as timeline milestones.'
+            'verification': 'MP4 final frame decoded as poster; last GIF frame decoded separately; 900px README preview rendered. Every visible outcome and callout is inside the crop; each callout is above its column outcomes with no text overflow. v8.1 includes AJT, ECC, DD and Q7 follow-ups.'
         }
         (OUT/'RECORDING.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+'\n')
         log('complete', duration_seconds=receipt['duration_seconds'], exports=metadata)

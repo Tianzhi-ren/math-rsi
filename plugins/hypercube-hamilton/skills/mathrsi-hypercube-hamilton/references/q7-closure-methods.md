@@ -74,3 +74,21 @@ E20 O1/O1 的真实标侧净差曾把 −1 算为0，错误调用差零双桥；
 收到当前已证 Q7 输入可直接消费 R7；新几何或新维数则先比较真实剩余义务、旧覆盖和难补集。两轮有界尝试未改变承重兼容或完整成本时，带精确卡点、原失败与新机制返回父 route-loop；局部 PASS 不重置全局停滞。P7（自由根及异色指定目标）、任意维七方向、任意长边匹配与所有维数猜想仍不由 R7 得到。Fink–Hotmar Theorem5 需要完整 P_d，故不得由 R7 宣称七方向提升。
 
 返回父 verify 时分列：准确数学命题与进口、完整原输入运输、有限覆盖、此次实际运行与未运行责任。原包是 lite，完整 E38 核心保留，旧层部分大证书省略；完整旧绑定历史 PASS 不等于当前 clone 的传递重放 PASS。guide/wiki 是事后整理，原始会话是另层来源，均不替代正式数学接受。没有新授权不启动 P7、下一维、原 Goal 或大证书生产。
+
+## 7. The December report
+
+The [December Q6/Q7 report](../../../../../papers/ruskey-savage-q6-q7-20261220.pdf) gives a separate proof. Proposition 3 establishes the exact minimum **47** for inclusion-maximal matchings in Q7. To see why excluding size 46 suffices, take a smaller maximal matching and switch along an augmenting path in its symmetric difference with a perfect matching. This removes two holes and keeps the others independent. Repeat until size 46. Section 4 excludes that size by comparing opposite faces and attains 47 with 7 + 33 + 7 edges between successive weight layers.
+
+For cycle extension, **only add edges between uncovered neighbours** until the original matching lies in a maximal N. Each addition removes two holes. Proposition 4 accepts all of N since |N| ≥ 47. A switch used in the extremal proof could discard prescribed edges. Keep that switch out of the extension step. The bound in §4 is combinatorial. The extension uses finite classifications in §6. The November replay above concerns the earlier proof.
+
+### Find a pairing that defeats the current partitions
+
+Before enumerating all pairings of an even label set, try Lemmas 3–4 with partitions into universal blocks. For each partition, choose a nonempty proper union of blocks as a possible closed cut. Group labels by their membership across the chosen cuts. An odd cell rules out that simultaneous failure, since pairs crossing none of the cuts must lie within cells. If every choice of one cut per partition gives an odd cell, every pairing connects the quotient for some partition.
+
+If all cells are even for one choice, pair within each cell. Use that pairing to find another partition whose quotient it connects. Check whether it can arise from an actual input before drawing conclusions about the original matching. A single-block partition already has connected quotient.
+
+### Compare the two faces before enumerating relative positions
+
+Use the common coordinates, pools and tests of §5.4. Require full reception on at least one side. Both sides must accept the **same** source sets X ⊆ Y and T ⊆ Z, of sizes α and β. For a fixed X, form the uniform hypergraphs of rejected β-sets on the A pool and accepted β-sets on Z for B. Try a threshold h ≥ β.
+
+Find a subset of Y where every α-set X has A rejection clique number below h. If this subset is larger than any subset of the B pool on which every α-set has B acceptance clique number below h, Lemma 14 supplies a compatible choice. Indeed, Y lies in the B pool, so some X has an accepted h-clique in Z. As Z lies in the A pool, some β-set T in that clique escapes rejection by A. If the comparison is inconclusive, retain the actual relative positions for the next test.

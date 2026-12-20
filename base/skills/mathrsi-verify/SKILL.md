@@ -104,6 +104,12 @@ wiki操作失败时保留真实核验结果、原证据和准确pending，其它
 
 适用新增领域时，实际执行[领域调用与返回](../../../docs/DOMAIN_ROUTING.md)“验证”中的输入→检查→消费合同。ECC调用ecc-certificate分核矩阵/目录/保存集/pair/Lean参数；两个hypercube入口分别核最终整数全域和高维平均、带标记森林与全称桥；Happy Ending调用happy-ending-certificate分核抽象见证、CNF绑定、lifting及结构接口。把返回的有限谓词和原题所需箭头写入本VERIFICATION，再决定剩余审计。局部通过回原prove，完整原题覆盖才进入最终交付；插件不另开proof-checker循环。
 
+### Checking a local edit
+
+When repeated full checks are expensive, start from the last fully verified object and compare its exact difference with the literal final object, including **all** edits since then. Bind the evidence for the baseline and check the difference against both objects. Find a cheap set of old inputs that contains every possible new failure. Prove this by showing how each input outside the set keeps a valid witness under the final edits. For example, an unchanged successful plan still covers its input if its premises, shared dependencies and mapping back to that input survive. Include uncertain cases in the set.
+
+Check that set and every new input on **one final object**, along with any global conditions the edits could change. Separate checks of individual edits can miss a joint failure. If the inheritance argument is missing or the restricted check costs more, check the full domain. See [a distance check after deleting edges](../../../plugins/degree-diameter/references/obstructions-and-certificates.md#9-checking-distances-after-edge-deletions).
+
 ## 2. 区分局部对抗审阅与完整证明审计
 
 先选本次缺口需要的路径。仅核一个算术值或固定证书，执行§1的确定性检查即可；它未覆盖的分类完整性、原对象连接仍需数学论证，不能一并写成程序已验。推进中的局部归约疑问可做下述有界research-review或所需局部Lean，结果回原义务。完整自然语言候选或已自足局部定理要做正式证明审计时，直接进§3的proof-checker，通常不先对同稿再跑一次research-review。已有核验复用；只有新增的具体疑问或用户明确要求才另加相应检查，不把两种审阅机械叠加，也不禁止必要时对不同义务采用不同证据。

@@ -107,6 +107,14 @@ ECC、两类hypercube和Happy Ending的探针按[领域调用与返回](../../..
 
 用所得结构安排一次可改变决定的实际交换/容量探针：交换保持哪些进口条件，容量会迫出哪类见证，原 caller 还要求哪些端点或位置。返回具体结构、合法操作和见证定位义务；若只得到逐点见证而缺共同端点，就保留这条缺口并改探针，不把“饱和”作为兼容性的证明。排除一层后继续追下一单位，先重算同一条链的松弛，再按实际分配安排探针；上一层的精确覆盖不自动继承。Happy Ending 由原插件完成 cup/cap 细节；没有这类临界输入的任务跳过本段。
 
+### When one repair keeps undoing another
+
+If trials keep missing the same requirement or alternate between two failures, start from one failed instance. Trace what each repair consumes. When both need the last available slot, identify the earlier choice that forces both through it. Try one bounded change that frees that choice and reassigns the competing demands together. Keep the original constraints and the boundary with untouched parts fixed. A move can temporarily lose ground while its parts are being rebuilt.
+
+Compare the completed move with the starting instance. Which failures disappeared, which appeared elsewhere, and what would it cost to check the whole candidate? If a capacity proof rules out the fixed layout, stop searching that layout. A failed trial alone leaves it open. Return the conflicting demands and the remaining restriction to the next decision. Changing the move does not reset the existing reassessment trigger. See [two graph repairs](../../../plugins/degree-diameter/references/construction-mathematics.md#10-reassigning-scarce-connections).
+
+全称证明若当前切分不断留下同一批坏型，按[存活障碍与分层工具](../mathrsi-prove/references/actual-input-coverage.md#用存活障碍选择下一项工具)选择下一个能改变剩余覆盖的切分，先通过便宜的结构门再调昂贵工具。
+
 ### 工作集优化的探针怎样返回下一轮
 
 若本轮使用活动池、列生成或只在一部分输入上拟合候选，给领域执行者的任务须同时指定工作集、最终声明域、目标的改进方向和当前已接受证书。要求返回当前候选在工作集上的值、对同一候选作全域检查所得值与覆盖状态，以及具体违反对象；尚未完成全域就如实返回未核。历史最佳还须区分“已全域评估的探索最佳”与“已严格接受的最佳”，不能把二者合并成一个best。文件名、求解器success或末行日志都不能替这项区分。
