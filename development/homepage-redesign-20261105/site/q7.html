@@ -15,7 +15,7 @@
 <p class="q7-provenance">Source proof accepted 2026-11-19 · MathRSI v3 local adaptation → v6 main follow-up, 2026-11-20.</p>
 <section class="q7-schematic" aria-label="Theorem schematic"><div><b>128</b><span>vertices of Q₇</span></div><span aria-hidden="true">→</span><div><b>0–64</b><span>prescribed disjoint edges</span></div><span aria-hidden="true">→</span><div><b>1</b><span>all-vertex cycle retaining those edges</span></div></section>
 <p class="q7-provenance">MathRSI v7 incorporates the full Q₇ working proof and its maximal-matching argument. The v5 and v6 releases covered matchings with at least 57 and 56 edges, respectively.</p>
-<h2>How every matching is covered</h2>
+<h2>20 December report: the exact minimum is 47</h2><p>The minimum size of an inclusion-maximal matching in Q₇ is exactly 47.</p><p>The 20 December report gives a combinatorial proof of the exact minimum, with an attaining matching, and computer-assisted finite classifications for path and cycle extension. External peer review is pending; no new replay package or Lean formalization accompanies this report.</p><p>The attaining matching has 7 + 33 + 7 edges. The report excludes size 46 combinatorially and rules out smaller maximal matchings by its cardinality argument. Its dense theorem covers every matching of at least 47 edges. Adding edges to an inclusion-maximal supermatching preserves the original edges and connects the threshold to full R7.</p><p>With exactly two or four uncovered vertices in any Qₙ (n ≥ 2), an uncovered root can reach any opposite-parity target along a Hamilton path retaining the matching.</p><p><a href="../../../papers/ruskey-savage-q6-q7-20261220.pdf">Q6/Q7 report (PDF) ↗</a></p><h2>November proof: how every matching is covered</h2>
 <ol>
 <li>E36 covers the dense range: every matching with at least 46 edges extends to a Hamilton cycle retaining all its edges.</li>
 <li>Double counting alone gives at least 45 edges in every inclusion-maximal matching. E38 excludes exactly 45, giving at least 46 edges; this maximality bound does not use the older dense-layer theorems.</li>
@@ -32,7 +32,7 @@
 <li>Q₆ / v3: every matching in the 64-vertex cube; the Q₆ evidence remains separate from Q₇.</li>
 <li>Fixed v5: every Q₇ matching with at least 57 edges.</li>
 <li>Fixed v6: every Q₇ matching with at least 56 edges (complete E16, all five 16-hole parity-gap classes).</li>
-<li>v6 main follow-up, 2026-11-20: the full R7 author working proof covers all matching sizes. Earlier tags remain unchanged.</li>
+<li>v6 main follow-up, 2026-11-20: the full R7 author working proof covers all matching sizes. Earlier tags remain unchanged.</li><li>v8.1: 20 December unified report; exact 47-edge minimum and the two/four-hole path theorem.</li>
 </ul>
 <p>The original study adopted MathRSI v3 with local adaptations; v5 and v6 incorporate its methods and results. The older English manuscript still proves only the ≥57-edge result and is not the full R7 proof.</p>
 <h2>Q₆ theorem and six-direction corollary</h2>

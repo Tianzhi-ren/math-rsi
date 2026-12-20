@@ -107,3 +107,11 @@ maxdegree = δ+k
 ## 9. 饱和源matching cut/new star
 
 [完整引理与caller](saturated-insertion-and-replay.md)证明：删matching M再以新点连全部端点保持旧度数，新度2|M|，边数增|M|；偶d正则源取d/2条边可保正则。距离非自动继承；old-only 2-switch同样只先保持度数。请用该页的真实图/失败/覆盖接口，不将此写成任意正则图都可保径增点。
+
+## 10. Reassigning scarce connections
+
+If two distant pairs need the last free edge at a new vertex, trace the short paths that disappeared when the old graph was edited. Look for a rerouting through old vertices that frees the contested slot. In the [3,784-vertex construction](../../../case-studies/degree-diameter/followup/README.md), both pairs eventually had four-step paths avoiding the new vertex.
+
+When a graph replaces geometric lines with cliques, a route depends on **both** the position of a clique and which vertex carries each original incidence. If changing endpoints alone stalls, identify the cliques on the missing routes. Exchange positions among compatible cliques and reassign their incidences in the same trial. Preserve the required external connections and degree limits, then check all distances on the resulting graph. In the [degree-eight construction](../../../case-studies/degree-diameter/evidence/diameter_six/README.md), fixed positions supplied only 14 of 15 required routes. Exchanging seven pairs of positions and reassigning incidences in 177 cliques allowed a third insertion, reaching 40,640 vertices. At degree twelve, moving whole classes of cliques while assigning incidences let all 120 selected cliques grow from eight to nine vertices together.
+
+When every new vertex has a neighbour within distance ⌊(D−2)/2⌋ of the same retained old vertex in the final graph (D ≥ 2), their mutual distances are at most D via that shared anchor. Check the actual paths to the anchor and the remaining old–new obligations. The [191,664-vertex example](../../../case-studies/degree-diameter/followup/README.md) attaches the last six new vertices within two steps of the same old vertex for D = 6.

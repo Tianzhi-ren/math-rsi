@@ -72,6 +72,8 @@ python3 -B "$DD_PLUGIN/tools/replay_mizuno_dual.py"
 
 选被删边所承担的旧shortpath，按实际最终邻接检查相关旧点对。若失败，保存原source路径、新最短距离或无≤D路径的target；不能用“新根全部PASS”覆盖这项结果。反过来，若数学已证明除明确criticalpairs外旧路线均保留，就只需验证这些必要pairs，不强制所有root重复BFS。
 
+对于保留全部旧顶点而删少量旧边的实际候选，直接用[删边减根引理](../../references/obstructions-and-certificates.md#9-checking-distances-after-edge-deletions)，核源界、字面删边差分、原图端点距离球、最终图的全部受影响旧根及新根。另核简单性、最大度数及精确直径所需下界。固定删边集时可将同一根集交给前部修补搜索。
+
 对于106 internal-S模型，selected-selected由z修复，outside-outside保留所有旧两步边，即使middle在S；只有selected/outside需要exact新route。读code是否对每orderednonedge两方向均加条件，closedDom是否允许selecteddegree10点没有selected邻点。唯一solverUNKNOWN保持原样；某个对称pinshape被排只关闭该shape。
 
 ## 工作区记录与返回的最小完整内容

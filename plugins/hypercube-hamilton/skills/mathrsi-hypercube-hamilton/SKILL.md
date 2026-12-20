@@ -27,6 +27,8 @@ description: "Prove and verify Hamilton path/cycle extension of prescribed hyper
 
 固定任务需要自由根提升时，先确认目标文献定理实际接收P_d还是普通圈延拓；Q6圈结果不自动触发任意维六方向结论。当前文献定位和准确端点见[数学接口](references/mathematics.md)及[Q7方法§1](references/q7-methods.md)，原文在archive/literature与`six_directions/paper.txt`。Q7 当前原项目已接受**完整 R7：任意大小的实际短匹配保全部原边延拓为128点简单全短Hamilton单圈**。E36及较密层给≥46边阈值，原图结构排空极大45边，任意M只添自由短边到极大N⊇M后回代。E16的≥56边为历史里程碑。自由根路径P7、任意维七方向提升、任意长边匹配及所有维数猜想仍未由此证明。研究实际归属v3本地适配，后续主线吸收方法而不追认运行归属；原项目等级仍sound-modulo-imports/same-family/provisional，无Lean或外部同行认证。
 
+For the December report, check the [two- or four-hole path case](references/mathematics.md#prescribed-endpoints-with-two-or-four-holes) before opening a new search. For Q7 cycles, use the [exact maximal-matching bound and pairing tests](references/q7-closure-methods.md#7-the-december-report). Keep the November proof and its replay scope separate.
+
 若用户问当前先后优先权或发表状态，交survey查新。历史≤20边基线只读公开摘要，不能写全文已核；P6与两个端点都覆盖的路径定理也不互相包含。
 
 ## 2. 保根极大化并证明源覆盖

@@ -24,6 +24,9 @@ description: "Diagnose whether a degree–diameter construction or obstruction t
 - 新根过门但oldold受损：保留那一对实际旧路径，修它与新root的共同要求，不只优化坏对数。
 - 投影指标更好但actualpacking没变：回实际六dart/fullN共同兼容，停止只调指标。
 
+- 固定团位下短路径容量不足时，把实际缺路的团位置与承载原关联的顶点一起调整；多个坏点对争抢新点最后一条边时，尝试使旧点间的路径绕开新点。入口：[联合重排](../../references/construction-mathematics.md#10-reassigning-scarce-connections)。
+- 删边后若需多次评价修补，先按精确删边集在已核源图计算[受影响旧根](../../references/obstructions-and-certificates.md#9-checking-distances-after-edge-deletions)；固定删边集的候选可复用该根集，最终仍核新点及所有全局约束。
+
 每次选能改变下一决定的小探针：完整必要门、一个实质反例、实际原图caller、有限shared参数冲突或测量后继成本。预算按当前任务设置，不复制历史秒数。结果没改变义务／证据时重看表示与整类结构，不不断扩一张更细失败表。
 
 ## 3. 参数／域迁移要重做哪一段
