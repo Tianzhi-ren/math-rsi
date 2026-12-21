@@ -1,0 +1,38 @@
+\begin{figure}[t]
+\centering
+\colorlet{routeblue}{mrsinavy}
+\colorlet{routeteal}{mrsiteal}
+\colorlet{routegray}{mrsislate}
+\begin{tikzpicture}[
+  box/.style={draw=routegray!60,rounded corners=3pt,fill=bgnavy,
+    align=center,font=\small,inner xsep=8pt,inner ysep=6pt,line width=0.65pt},
+  branch/.style={box,text width=6.65cm,minimum height=1.22cm},
+  flow/.style={-{Latex[length=1.8mm,width=1.4mm]},draw=routegray!85,line width=0.75pt},
+  node distance=5.5mm]
+\node[box,text width=14.3cm,draw=routegray!65,fill=bgnavy] (input)
+  {\textbf{\color{mrsinavy}Arbitrary finite simple $k$-uniform hypergraph $H$}\\Assume a counterexample within the edge budget};
+\node[box,text width=14.3cm,draw=routegray!65,fill=bgnavy,below=of input] (minimal)
+  {\textbf{\color{mrsinavy}Minimize the number of vertices}\\Merge an uncovered pair; retain the original coloring problem};
+\node[branch,draw=routeblue!80,fill=bgnavy,anchor=north] (general)
+  at ($(minimal.south)+(-3.75cm,-6.5mm)$)
+  {\textbf{\color{routeblue}Uniform route: $k\ge 12$}\\Count ordered single-intersection pairs};
+\node[branch,draw=routeteal!85,fill=routeteal!6,anchor=north] (finite)
+  at ($(minimal.south)+(3.75cm,-6.5mm)$)
+  {\textbf{\color{routeteal}Finite route: $5\le k\le 12$}\\Select locks; classify actual local traces};
+\node[branch,draw=routeblue!80,fill=bgnavy,below=of general] (prob)
+  {Same recoloring process\\Positive correlation $+$ exact integral};
+\node[branch,draw=routeteal!85,fill=routeteal!6,below=of finite] (local)
+  {Finite-permutation probabilities\\Exact arithmetic over the covered domain};
+\node[box,text width=14.3cm,draw=mrsiteal!70,fill=mrsiteal!6,below=7.5mm of $(prob.south)!0.5!(local.south)$] (out)
+  {\textbf{\color{mrsinavy}A proper two-coloring exists}\\Uniform additive gain (Lean~4); explicit small-parameter lower bounds (exact certificates)};
+\draw[flow] (input)--(minimal);
+\draw[flow] (minimal.south)--++(0,-2.5mm)-|(general.north);
+\draw[flow] (minimal.south)--++(0,-2.5mm)-|(finite.north);
+\draw[flow,draw=routeblue!85] (general)--(prob);
+\draw[flow,draw=routeteal!90] (finite)--(local);
+\draw[flow,draw=routeblue!85] (prob.south)--++(0,-3.2mm)-|(out.north);
+\draw[flow,draw=routeteal!90] (local.south)--++(0,-3.2mm)-|(out.north);
+\end{tikzpicture}
+\caption{Two proof routes start from the same unrestricted hypergraph problem. Structural reduction supplies the actual objects to which each probability estimate applies. The uniform theorem is formalized end-to-end in Lean~4; the finite route combines the selection proofs with exact computational certificates.}
+\label{fig:proof-routes}
+\end{figure}

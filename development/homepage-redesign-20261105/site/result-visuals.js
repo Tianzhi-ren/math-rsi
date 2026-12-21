@@ -32,7 +32,8 @@
       resultCap:
         'Lower-bound gains over the stated references. Uniform samples: guaranteed gain over the combined RS baseline, on a separate log scale.',
       links: [
-        { label: 'Full figure ↗', href: 'assets/result-figures/property-b-delta.svg', sourceLanguage: 'EN' }
+        { label: 'Property B report (PDF) ↗', href: '../../../case-studies/property-b/paper/paper-propertyb-mathrsi.pdf', sourceLanguage: 'EN' },
+        { label: 'Full figure ↗', href: 'assets/result-figures/property-b-delta.svg', sourceLanguage: 'EN', sub: true }
       ],
       render() {
         // Panel A: True continuous linear scale for k = 5..12, gain in [0, 31]

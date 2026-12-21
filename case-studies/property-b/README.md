@@ -12,6 +12,8 @@ The red points show individual improvements over the specified reference values;
 
 ## Read the results
 
+**December 2026 technical report:** [Hypergraph Two-Coloring: Improved Lower Bounds for Property B (PDF)](paper/paper-propertyb-mathrsi.pdf) · [Editable LaTeX](paper/main.tex) · [Clean source ZIP](paper/PropertyB_MathRSI_Report.zip). The 42-page report presents all eight finite bounds and the complete uniform theorem, with the authorship and verification scopes in the paper.
+
 Clone or download the repository and open **[index.html](index.html)** locally. GitHub displays HTML source rather than hosting these pages as a website. The case overview is in English; the full mathematical readers are in Chinese, with offline SVG formulas and figures.
 
 - **[General bound: complete proof and comparisons](readers/PROPERTY_B_GENERAL_BOUND.html)** — Definitions, numbered theorems and proofs, literature comparisons, and the small-parameter results.
@@ -35,7 +37,7 @@ Every finite simple k-uniform hypergraph with at most B_RS(k) + Δ(k) edges has 
 m(k) ≥ B_RS(k) + Δ(k) + 1,    for every k ≥ 12.
 ```
 
-The theorem has an analytic proof and **end-to-end Lean formalization**. The formal statement starts from an arbitrary finite vertex type and the original edge set; it returns a Boolean coloring with both colors in every edge. The maximal budget, structural reductions, and probability criterion are proved internally. The audited transitive axioms are `propext`, `Classical.choice`, and `Quot.sound`.
+Because $B_{\mathrm{RS}}(k)\ge2^k$, the gain satisfies $\Delta(k)\ge\lfloor2^{k/2}/(8(1+\ln k))\rfloor\ge2$. This gives explicit lower bounds of 2, 11, 1,834 and 104,067,276 at $k=12,17,32,64$ respectively. The certified addend grows exponentially and is lower-order relative to the baseline. The theorem has an analytic proof and **end-to-end Lean formalization**. The formal statement starts from an arbitrary finite vertex type and the original edge set; it returns a Boolean coloring with both colors in every edge. The maximal budget, structural reductions, and probability criterion are proved internally. The audited transitive axioms are `propext`, `Classical.choice`, and `Quot.sound`.
 
 Start with [Twelve.lean](../../plugins/propertyb/knowledge/archive/formal/Aris4Math/General/Growth/Twelve.lean), the independent original-statement restatement [ReviewAuditGeneralGrowth12.lean](../../plugins/propertyb/knowledge/archive/formal/ReviewAuditGeneralGrowth12.lean), and the [recorded verification](readers/evidence/context/propertyb-general/bridge-12-16-20261021/lean/VERIFICATION.json). The C.2 numerical evaluations and comparison theorems D/E have their own evidence; they are outside this Lean export's scope.
 

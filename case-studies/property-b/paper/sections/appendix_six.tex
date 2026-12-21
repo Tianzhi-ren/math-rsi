@@ -1,0 +1,382 @@
+\paragraph{Six-uniform actual-vertex selections.}\label{app:six-selection}
+We now prove the special selections used above. Throughout, $H$ is the
+same simple pair-covering six-uniform hypergraph with $66$ edges,
+$27\le v\le44$, and total degree $396$. Write
+\[
+ \epsilon(x)=\sum_{y\ne x}(\lambda(x,y)-1)=5d(x)-(v-1).
+\]
+Each non-unit neighbor costs at least one excess. The finite inputs
+below use \cref{lem:trace-recurrence}, retaining all $66$ edges and,
+on extension, the complete parent trace. A strict table entry means
+the exact bound \eqref{eq:pointwise-failure-bound}, with the stated
+component or avoiding quotas; it therefore colors this actual $H$.
+
+\begin{lemma}[Integer degree gate]\label{lem:six-integer}
+Let $\delta_0=\ceil{(v-1)/5}$, let $D\ge\delta_0$ be an integer, and put
+\[
+ Z=(D+1)v-396>0,\qquad
+ Q=\max_{\delta_0\le d\le D}(5d-v+2)(D+1-d).
+\]
+If $Z>(s-1)Q$, there are $s$ degree-at-most-$D$ vertices with all
+pair-codegrees one.
+\end{lemma}
+\begin{proof}
+On $L=\{x:d(x)\le D\}$ join non-unit pairs. Its degree at $x$ is
+at most $5d(x)-(v-1)$. The random-order independent-set expectation
+is therefore at least
+\[
+ \sum_{x\in L}\frac1{5d(x)-v+2}
+ \ge\frac{\sum_{x\in L}(D+1-d(x))}{Q}\ge Z/Q>s-1.
+\]
+All denominators are positive by pair coverage. Outside $L$, degrees
+are at least $D+1$, proving the last inequality. Integrality gives
+an independent set of size $s$; pair coverage makes its codegrees one.
+\end{proof}
+
+\begin{lemma}[A weak wedge through a specified unit pair]\label{lem:six-wedge}
+If $a,b$ lie in an actual subset $R$ of size $r$, $\lambda(a,b)=1$,
+and $5(d(a)+d(b))<2v+2r-6$, some $z\in R\setminus\{a,b\}$ makes
+the three pair-codegrees all one, or exactly one two and the others one.
+\end{lemma}
+\begin{proof}
+Let $u_a,u_b$ count the unit neighbors of $a,b$ within $R$. If no
+such $z$ exists, every unit neighbor of $b$ other than $a$ has
+codegree at least three with $a$. Counting the $R$-row with baseline
+two and the outside row with baseline one gives
+\[
+ 5d(a)\ge v-r+2(r-1)-u_a+(u_b-1).
+\]
+Interchanging $a,b$ and adding contradicts the strict hypothesis.
+\end{proof}
+
+\begin{lemma}[Extending three actual locks]\label{lem:six-fourth}
+For three locks with degree sum $T$ and internal excess
+$L=\sum_{\{x,y\}\subset S}(\lambda(x,y)-1)$, put
+\[
+ E=5T-3(v-1)-2L,\qquad p=v-3-\floor{E/2}.
+\]
+If $p>0$, a fourth actual vertex has all three new codegrees one
+except possibly one two, and degree in
+\[
+ \delta\le d_4\le
+ \delta+\floor{\frac{396-T-(v-3)\delta}{p}},
+ \qquad \delta=\min_xd(x).
+\]
+\end{lemma}
+\begin{proof}
+Summing the three excess rows and removing internal pairs leaves
+exactly $E$ excess toward the complement. At most $\floor{E/2}$
+outside vertices receive at least two. Among at least $p$ eligible
+vertices, averaging their nonnegative degree excess over $\delta$
+gives the stated bound.
+\end{proof}
+
+\paragraph{Vertices $31$--$33$.}
+At $v=31$, the minimum degree is $6$--$12$. Degrees $6$--$11$ give
+six strict one-lock types. If the minimum is twelve, at least seven
+vertices have degree twelve: otherwise the degree sum is at least
+$31\cdot12+25=397$. Fix one. Its excess is thirty, so its six
+other twelve-degree partners cannot all have codegree at least
+seven. A second has codegree $1$--$6$, giving six strict two-lock
+types, with trace counts
+$(\mu_\varnothing,\mu_x,\mu_y,\mu_{xy})=(42+c,12-c,12-c,c)$.
+
+At $v=32$ and minimum degree $7$--$11$, successive unit-partner
+selection \eqref{eq:second-lock-degree} gives all $35$ strict types.
+For minimum degree twelve let $R$ be the twelve-degree vertices,
+so $|R|\ge20$ and all outside degrees are at most twenty-four.
+Each member of $R$ has at least two unit neighbors. A unit pair in
+$R$, or from $R$ to degree $14$--$24$, is strict. Otherwise every
+unit neighbor lies in the degree-thirteen set $B$, $|B|\le12$.
+In the unit bipartite graph $R$--$B$, write $u_x,t_b$ for degrees.
+If no two $R$-neighbors of a $B$-vertex have codegree at most two,
+every edge $xb$ satisfies
+\[
+ 60=\sum_{z\ne x}\lambda(x,z)\ge62-u_x+t_b-1,
+ \qquad t_b\le u_x-1.
+\]
+Summing reciprocals over the actual bipartite edges yields
+$|B|\ge\sum_{xb}1/t_b>\sum_{xb}1/u_x=|R|$, impossible.
+Thus a degree-thirteen centre has two twelve-degree unit neighbors
+with mutual codegree one or two. Their common triple count is
+zero or one; all four complete types are strict. Including the
+preceding partner branches, $v=32$ uses $51$ types.
+
+At $v=33$, minimum degree $7$--$12$ and its least-degree unit
+partner give strict two-lock types except $(d,e)=(9,14),(10,14),
+(11,14)$. For $(9,14)$, the unit-neighbor set has size exactly
+nineteen: it has size at least $64-45=19$, and twenty vertices
+of degree at least fourteen cost $100$ of the available $99$
+degree excess over nine. The remaining thirteen partners all
+have codegree two with $x$, exhausting its thirteen excess.
+Only four degree excess remain outside the unit set, so another
+degree-nine vertex exists there; its codegree-two pair with $x$
+is strict.
+
+For $d=10,11$, at least $n=64-5d=14,9$ unit neighbors have degree
+at least fourteen. The remaining degree slack after charging
+$n(14-d)$ is $10,6$, respectively. More explicitly, if there are
+$u\ge n$ unit neighbors and $h$ exceed degree fourteen, then
+$u(14-d)+h\le396-33d$. Thus at least four or three neighbors
+have degree exactly fourteen. Choose two; their mutual codegree
+ranges over $1$--$14$ and the triple count over $0,1$. Restoring
+nonnegative traces leaves $27$ types for each $d$, all strict.
+The complete $31$--$33$ certificate has $143$ types.
+
+\paragraph{Thirty-four vertices.}
+The minimum degree is $7$--$11$. For degrees seven and eight,
+the least unit-partner ranges are $7$--$12$ and $8$--$12$;
+all eleven two-lock types are strict.
+
+For minimum degree nine, fix $x$ and let $A$ be its unit neighbors,
+$u=|A|\ge21$. Its least neighbor degree $e$ is at most thirteen.
+If $e\le11$ the pair is strict. If $e=12$, fix such a neighbor $y$.
+The unique $xy$-edge contains at most five members of $A$.
+If every member outside it had degree at least fourteen, its
+degree excess, together with the baseline twelve on $A$, would be
+\[
+ 3u+2(u-5)=5u-10\ge95>396-34\cdot9=90.
+\]
+Choose outside it an actual $z$ of degree twelve or thirteen.
+The two $x$-arms are unit, their common triple count zero, and
+$1\le\lambda(y,z)\le11$ since the $xy$-edge avoids $z$.
+All $22$ types are strict. If $e=13$, then $4u\le90$, so $u=21$
+or $22$. At least
+$34-u-(90-4u)=3u-56\ge7$ vertices outside $A$ have degree nine.
+Six besides $x$ cannot all have codegree at least four with it,
+which would cost eighteen of its twelve excess. A degree-nine
+partner of codegree two or three exists; both pairs are strict.
+This degree-nine branch has $27$ types.
+
+For minimum degree ten, two ten-vertices give ten strict pair
+types, so assume $x$ is unique. A degree-eleven unit neighbor
+also gives a strict pair. Otherwise all $u$ unit neighbors have
+degree at least twelve. The excess row gives $u\ge16$, and
+$396\ge10+33\cdot11+u$ gives $u\le23$.
+Among $33-u$ non-unit partners, at least ten have degree eleven:
+the available excess over eleven there is at most $23-u$.
+At most $17-(33-u)=u-16\le7$ have codegree at least three.
+Choose two degree-eleven codegree-two partners. Their mutual
+codegree is $1$--$11$ and the triple count $0$--$2$; nonnegative
+restoration gives $29$ types, all strict. Together these are
+$40$ types.
+
+For minimum degree eleven, put
+$R=\{d=11\}$, $A=\{d=12\text{ or }13\}$, $C=\{d\ge14\}$,
+with sizes $r,a,c$, and $b=a+c=34-r$. The degree excess is
+twenty-two, giving $r\ge12$, $b\le22$, $c\le7$.
+A unit pair in $R$ is strict; otherwise each $x\in R$ has
+$11\le u_x\le b$ unit partners, all outside $R$.
+If a vertex $z\in A$ has two unit $R$-neighbors of mutual
+codegree two, the four types $d(z)=12,13$ and triple count
+$0,1$ are strict.
+
+Suppose this configuration absent. In the unit graph $R$--$A$,
+let $t_z$ count $z$'s neighbors. Each edge $xz$ obeys
+$55\ge66-u_x+t_z-1$, hence $t_z\le u_x-10$.
+Summing only over edges of positive-degree vertices gives
+\[
+ a\ge\sum_{xz}\frac1{t_z}
+ \ge\sum_{x\in R}\frac{u_x-c}{u_x-10}
+ \ge\frac{ra}{b-10}.
+\]
+The last inequality follows since $(u-c)/(u-10)$ decreases for
+$u>10$ and $c<10$. Moreover $a>0$, since every $x$ has eleven
+unit partners and $c\le7$. Thus $b-10\ge r=34-b$, forcing
+$b=22,r=12$. The degree budget forces all twenty-two outside
+vertices to have degree twelve. Equality throughout the displayed
+chain forces $u_x=22$ for every $x$; all cross-pairs are unit.
+The absence of the preceding wedge now makes all $R$-pairs have
+codegree at least three. Their row sum is $55-22=33$ on eleven
+partners, so all have codegree three.
+
+Fix an outside vertex $z$. Its twelve incident edges partition
+the twelve $R$-vertices into groups of size at most five, so at
+least three groups exist. Choose one $R$-vertex from each of three
+groups. They have mutual codegrees three, are unit to $z$, and
+no edge contains $z$ and two of them. The only remaining high
+trace is their triple, of multiplicity $0$--$3$; all four profiles
+are strict. These nine degree-eleven types, together with the
+previous cases, give $87$ complete types at $v=34$.
+
+\paragraph{Thirty-five vertices.}
+For minimum degree seven or eight, the unit-partner ranges are
+$7$--$11$ and $8$--$12$. Whenever a pair is non-strict, the
+common-pool bound in \eqref{eq:third-lock-degree} is positive
+throughout these ranges; all resulting degrees and both unit
+triple traces are strict.
+
+For minimum degree nine, the same adaptive argument covers least
+unit-partner degree at most eleven. Otherwise its unit set $A$
+has all degrees at least twelve and $23\le u=|A|\le27$.
+If $l$ partners have codegree exactly two with $x$, its excess
+eleven gives
+$11\ge l+2(34-u-l)$, hence $l\ge57-2u$.
+Were they all degree at least eleven, their excess with $A$
+would be at least $3u+2l\ge114-u\ge87>81$.
+Choose a codegree-two partner $y$ of degree $e=9$ or $10$.
+The common unit pool within $A$ has size at least $u+35-5e$:
+among $y$'s at most $5e-34$ non-unit partners, $x$ is outside
+$A$. The leftover degree budget supplies a member $z$ with
+\[
+ 12\le d(z)\le12+
+ \floor{\frac{81-3u-(e-9)}{u+35-5e}}.
+\]
+This is at most twelve when $e=9$, thirteen when $e=10$.
+Thus the degree triple $(d(z),d(x),d(y))$ belongs to $\{(12,9,9),\,(12,9,10),\,(13,9,10)\}$; the unit arms, bottom
+codegree two and triple count $0,1$ give six strict types.
+
+For minimum degree ten, first record three strict finite domains:
+(i) a unit pair of ten-vertices plus a common unit neighbor,
+(ii) a ten-vertex with two degree-eleven unit neighbors,
+(iii) a degree-twelve centre unit to a codegree-two pair of
+ten-vertices. In (i), each ten-vertex has at least eighteen unit
+neighbors and at most sixteen non-unit ones, so a common unit
+vertex exists. Its degree is $10$--$56$ by the degree sum.
+Nonnegative empty traces bound it by $49$ for separate pair
+edges and $48$ for one triple edge, giving $79$ strict types.
+Domain (ii) has mutual neighbor codegree $1$--$11$ and triple
+count $0,1$, giving $21$ nonnegative strict types.
+Domain (iii) has two strict triple traces.
+
+Consequently a noncolorable $H$ would have no unit pair of
+ten-vertices, and each ten-vertex has at most one degree-eleven
+unit neighbor. Fix a ten-vertex $x$ with unit set size $u$.
+Then $18\le u\le23$, since its unit neighbors cost at least
+$2u-1$ of the total degree excess $46$. Its codegree-two partners
+number at least $52-2u$. If they all had degree at least eleven,
+they would cost with the unit set at least $51>46$.
+Choose a ten-vertex $y$ of codegree two with $x$.
+Let $P=\{d\ge12\}$, $c=|P|$. Each ten-vertex has at least seventeen
+unit neighbors in $P$, and $17\le c\le23$. The common pool has
+at least $34-c$ points. If all had degree at least thirteen,
+the total excess would be at least $2c+(34-c)=c+34\ge51$.
+Thus an actual degree-twelve common centre exists, reaching (iii).
+The final degree-ten certificate has $79+21+2=102$ types.
+
+For minimum degree eleven, at least twenty-four vertices have
+degree eleven. One of them has at most twenty-one non-unit
+neighbors, hence a unit partner within that set. The weak-wedge
+lemma applies because
+$5(11+11)=110<2\cdot35+2\cdot24-6=112$.
+All eight labelled degree-eleven wedge types are strict.
+Together with the earlier branches, all $306$ final types at
+$v=35$ arise from actual inputs.
+
+\paragraph{Vertices $36$--$38$.}
+At $v=36$, minimum degree seven, eight or nine gives unit-partner
+ranges $7$--$11$, $8$--$11$, $9$--$11$. The common-pool bounds
+are positive wherever needed, and all their adaptive pair/triple
+types are strict. At minimum degree ten, let $R=\{d\le12\}$.
+Since $396\ge10r+13(36-r)$, $r\ge24$.
+A ten-vertex has at most fifteen non-unit partners, so has
+at least eight unit neighbors in $R$; choose one.
+The degree sum of the pair is at most twenty-two, and
+$110<2\cdot36+2\cdot24-6=114$.
+\Cref{lem:six-wedge} gives a wedge with degrees
+$(10,e,f)$, $10\le e\le f\le12$, all pair-codegrees one except
+possibly one two, and triple count zero or one. These are
+$48$ complete types. Twenty-nine are directly strict.
+For every other type, \cref{lem:six-fourth} has $p>0$ and gives
+the full fourth-degree interval. All $3048$ fourth-lock types,
+with the parent trace retained, are strict.
+
+At minimum degree eleven the hypergraph is eleven-regular.
+Unit pairs exist because excess twenty leaves at least fifteen
+unit neighbors. The weak-wedge lemma with $R=V$ applies since
+$110<138$. The two unit triple traces are strict. Relabel
+the two non-unit wedge traces so their doubled pair is opposite
+the unit centre. Then $T=33,L=1,E=58,p=4$ in
+\cref{lem:six-fourth}; the fourth vertex is eleven-degree.
+All $31$ resulting four-lock types are strict.
+
+For $v=37$, minimum degrees $8,9,10$ give least-unit-partner
+ranges $8$--$11$, $9$--$11$, $10$--$11$ (nine branches);
+for $v=38$ they give $8$--$10$, $9$--$10$, $10$ (six).
+Every needed common-pool bound is positive. Direct pairs end
+their branches; otherwise enumerate the entire third-degree
+interval and both unit triple traces. Exactly fifteen and twelve
+parent traces remain, respectively. Applying \cref{lem:six-fourth}
+to each gives positive pools and the full fourth-degree/codegree
+domains: $1452$ and $855$ strict types. Thus no unsuccessful
+parent is discarded. All $36$--$38$ branches reach strict bounds.
+
+\paragraph{Vertices $39$--$41$: replacing actual locks.}
+The integer gate with $D=10$ gives
+\[
+ (v,s;Z,Q)=(39,3;33,16),(40,4;44,14),(41,5;55,12).
+\]
+At $v=39$, choose three degree-$8$--$10$ unit locks of sum
+$T=24,\ldots,30$. The fourth-lock lemma gives
+\[
+ p=36-\floor{(5T-114)/2},\qquad
+ d_4\le8+\floor{(108-T)/p}.
+\]
+The upper degree is ten for $T=24$--$26$, eleven for
+$27$--$29$, twelve for $30$. The four new codegree choices
+(all one or one two) have $6+3\cdot7=27$ multiset clique
+decompositions. Their $999$ degree/trace types are all strict.
+
+At $v=40$, the four unit locks give $90$ types; only degrees
+$(8,8,8,10)$ with all four in one edge $A$ are non-strict.
+The low set $\{d\le10\}$ has weight
+$\sum(11-d)\ge44$ and at least fifteen vertices. At least nine
+lie outside $A$. Each of the three eight-locks has at most one
+non-unit neighbor. Replace the fourth lock by an outside low
+unit to all three. The new locks cannot share an edge, since
+the unique common edge of any old pair is $A$.
+
+At $v=41$, the $672$ types are strict except for twenty
+five-locks-in-one-edge types with sum $T\le49$.
+If a degree-eight vertex lies outside their edge $A$, it is
+globally unit and replaces a lock immediately. Otherwise all
+outside low vertices have degree nine or ten, with weight at
+most two. The selected locks have weight $55-T$ and the sixth
+vertex of $A$ weight at most three, leaving outside weight at
+least $T-3$, hence at least $N=\ceil{(T-3)/2}$ low vertices.
+The five locks have at most $5T-200$ outside conflict incidences.
+For $40\le T\le49$, $2N\ge T-3>5T-200$.
+An outside low conflicts with at most one old lock; keep four
+nonconflicting old locks and add it. Again the old pair's unique
+edge prevents the new five from being co-contained. The remaining
+$89$ and $652$ types are strict.
+
+\paragraph{Vertices $42$--$44$: avoiding large traces.}
+The minimum degree is nine. At least $10v-396$ vertices have
+degree nine, each with conflict degree at most $46-v$.
+For $v=42$ this gives at least twenty-four such vertices and an
+independent set of size at least $\ceil{24/5}=5$.
+If these five unit locks lie in an edge $A$, at least eighteen
+nine-vertices lie outside it. The locks have at most twenty
+outside conflict incidences, so some outside vertex conflicts
+with at most one. Select it and four nonconflicting old locks.
+Their unique old pair-edge prevents a common edge for all five.
+
+For $v=43,44$, at least thirty-four and forty-four nine-vertices,
+with conflict degrees at most three and two, supply at least nine
+unit locks. If no edge contains four of them, any five suffice.
+Otherwise an edge $A$ contains four through six; choose three
+inside and two outside $A$. Any other edge contains at most one
+of those three inside locks, since their pair-codegrees are one.
+It therefore meets the chosen five in at most three, as does
+$A$ itself. The complete $32$ five-lock clique partitions reduce
+to $31$ at $v=42$ and $26$ each at $43,44$, all $83$ strict.
+
+\paragraph{Finite tables and completion.}
+{\sloppy The actual domains just proved are the inputs of the existing
+exact certificates: \path{small31_33/CERTIFICATE.json};
+the \texttt{34\_min9}, \texttt{34\_min10}, \texttt{34\_min11}
+certificates; \path{mid34_38/CERT35_MIN10.json},
+\path{MIN11_35.json}, \path{ADAPTIVE_COMPONENT.json},
+\path{MIN10_36.json}, \path{WEDGE_FOUR36.json},
+\path{FOUR_REPAIR.json}; and
+\path{tail39_41/CERT39.json}, \path{CERT40_41.json}.
+These paths are within the six-uniform progress directory
+identified in \cref{sec:reproduce-smallk}; the final $83$ tail
+types are the diagnostic directory's \path{TAIL_ARITHMETIC.json}.
+Each direct or extended record specifies the actual degrees,
+trace, positions and strict exact bound; \cref{lem:trace-recurrence}
+and the selections above prove coverage. The four zero-lock
+counts $27$--$30$ were already closed by \cref{lem:zero-lock}.
+Thus every $27\le v\le44$ counterexample is colored, establishing
+the six-uniform case of \cref{thm:smallk}.\par}

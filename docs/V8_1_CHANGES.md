@@ -23,3 +23,7 @@ The new PDF proves the exact minimum 47 for inclusion-maximal Q7 matchings (comb
 The AJT preprint through dimension 13 (full Lean through 12, certificate implication conditional at 13) and ECC 251 improved lower bounds (191 standalone, 60 conditional) were received in earlier v8 main follow-ups. They are included in this cumulative snapshot, retaining their respective dates and evidence. [AJT](../case-studies/ajt/README.md) · [ECC report](../papers/ecc-251-lower-bounds-20261218.pdf) · [Earlier follow-ups](V8_CHANGES.md).
 
 The version describes when the shared skills and results enter this repository. It does not establish that the contributing research ran on v8.1.
+
+## Property B technical report · 21 December 2026 (main)
+
+The 42-page December report presents the established eight finite lower bounds and the uniform Lean theorem for every k ≥ 12, including the explicit closed-form lower-order gain. The report and clean LaTeX source bundle are now linked from the research case, papers index and home page. [PDF](../case-studies/property-b/paper/paper-propertyb-mathrsi.pdf) · [Source ZIP](../case-studies/property-b/paper/PropertyB_MathRSI_Report.zip).
