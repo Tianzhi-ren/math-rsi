@@ -1,0 +1,275 @@
+% Full sources: proofs/propertyb-general/CORE_THEOREM.md (Lemmas 2,3.1,3),
+% CLIQUE_REFINEMENT.md (C.1,C.2, final C), UNIFORM_INTEGER_GAIN.md (B.1,B.4).
+% k>=12 estimates: context/propertyb-general/bridge-12-16-20261021/
+% ANALYTIC_EXTENSION.md, Lemmas 1--3 and Theorem 1. No old +1-only theorem
+% and no comparison theorem E is needed.
+\section{Structural Reduction and the Uniform Growing Gain}
+\label{app:growth}
+
+\subsection{A Structural Criterion for Every Original Hypergraph}
+
+\begin{lemma}[Minimum-vertex counterexample]
+\label{lem:minimum-counterexample}
+Let $k\ge2$ and $N\ge1$. If a finite simple $k$-uniform hypergraph with
+at most $N$ edges lacks Property~B, there is such a counterexample
+with the fewest vertices. Writing $v$ and $m$ for its vertex and edge
+counts, we have $m\ge1$, $v\ge k$, every pair of distinct vertices
+shares an edge, and
+\[
+ v(v-1)\le k(k-1)m\le k(k-1)N,\qquad v\le v_k(N).
+\]
+\end{lemma}
+\begin{proof}
+The nonempty set of possible finite vertex counts has a minimum.
+An edgeless hypergraph is colorable, giving $m\ge1$ and $v\ge k$.
+Suppose $x\ne y$ never share an edge. Identify them and take the set
+of image edges. The identification is injective on every original
+edge, so each image has size $k$; removing repeated image edges does
+not increase the count. Any proper coloring of the image pulls back
+to a proper coloring of every original edge. The image therefore
+remains a counterexample with fewer vertices, a contradiction.
+Counting vertex-pair/edge incidences gives
+$\binom v2\le m\binom k2$. Solving this quadratic inequality and
+using the integer value of $v$ yields the stated $v_k(N)$ bound.
+\end{proof}
+
+This merger reduction is the Goldberg--Russell argument recalled by
+Grill and Linzmayer~\cite[\S1, immediately before Eq.~(3)]{GL2024}.
+
+\begin{lemma}[Clique size from actual edges]
+\label{lem:actual-clique-size}
+Let $q\ge1$ distinct $k$-sets on $v$ vertices intersect pairwise in
+exactly one vertex, where $k\ge2$. Then $q\le v$. If they have a common
+point, $q(k-1)+1\le v$; if they have no common point,
+$q\le k^2-k+1$.
+\end{lemma}
+\begin{proof}
+For the first bound let $A$ be their incidence matrix, with one row
+per set and one column per vertex. Then
+$AA^{\mathsf T}=(k-1)I_q+J_q$, where $J_q$ is the all-one matrix.
+For a nonzero real vector $z$,
+\[
+ z^{\mathsf T}AA^{\mathsf T}z
+ =(k-1)\sum_i z_i^2+\left(\sum_i z_i\right)^2>0.
+\]
+Thus $AA^{\mathsf T}$ has rank $q$, at most the column count $v$.
+
+If $x$ is common to all sets, their sets after deleting $x$ are
+pairwise disjoint, proving $q(k-1)+1\le v$. Otherwise fix one member
+$e$. For each $x\in e$, choose a member $f_x$ avoiding $x$. Members
+through $x$ intersect $f_x$ at distinct points: a repeated intersection
+would make two members share both $x$ and that point. Hence the number
+$d_x$ of members through $x$ is at most $k$. Every member other than
+$e$ meets $e$ exactly once, giving
+\[
+ q-1=\sum_{x\in e}(d_x-1)\le k(k-1).
+\]
+\end{proof}
+
+\begin{lemma}[Clique number and edge count]
+\label{lem:turan-elementary}
+A simple graph $G$ on $m\ge1$ vertices whose cliques have size at
+most a real number $r\ge1$ satisfies
+$2|E(G)|\le(1-1/r)m^2$.
+\end{lemma}
+\begin{proof}
+Let $T$ be its complement, with vertex degrees $d_1,\ldots,d_m$.
+Choose a uniform random permutation and select the vertices which
+precede all their neighbors in $T$. Selected vertices are independent
+in $T$, hence a clique in $G$. The selection probability for vertex
+$i$ is $1/(d_i+1)$. Cauchy--Schwarz gives
+\[
+ r\ge\sum_{i=1}^m\frac1{d_i+1}
+ \ge\frac{m^2}{\sum_i(d_i+1)}
+ =\frac{m^2}{m+2|E(T)|}
+ =\frac{m^2}{m^2-2|E(G)|}.
+\]
+The denominator is positive; rearranging proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:refined-criterion}]
+For $N\ge1$, the definition of $v_k(N)$ gives $v_k(N)\ge k$.
+Also $k^2-k+1\ge k$, so $r_k(N)\ge k\ge2$ and all its denominators
+are positive. If the conclusion failed, take the counterexample of
+Lemma~\ref{lem:minimum-counterexample}, with $v\le v_k(N)$ and
+$1\le m\le N$. Form its single-intersection graph on the actual $m$
+edges. Lemma~\ref{lem:actual-clique-size} and monotonicity in $v$
+bound its clique number by $r_k(N)$. By
+Lemma~\ref{lem:turan-elementary} and the fact that $\gamma(H)$ is twice
+its number of graph edges,
+\[
+ \gamma(H)\le(1-1/r_k(N))m^2\le(1-1/r_k(N))N^2.
+\]
+The independent bound $\gamma(H)\le m(m-1)\le N(N-1)$ therefore
+gives $\gamma(H)\le g_k^*(N)$. Since $0<a_k(p)\le1$ and $J_k(p)\ge0$,
+Proposition~\ref{prop:complete-rs-bound} yields
+\[
+ \Pr(\mathcal F)\le1-a_k(p)^{N/2^{k-1}}
+                  +\frac{g_k^*(N)}{4^{k-1}}J_k(p)<1.
+\]
+The resulting proper coloring contradicts the counterexample.
+\end{proof}
+
+\subsection{The Maximal Accepted Budget and Its Parameter}
+
+\begin{lemma}[Control of an accepted parameter]
+\label{lem:accepted-parameter-control}
+Let $k\ge2$, $M\ge2^k$, and suppose $p\in[0,1]$ satisfies
+the acceptance inequality defining $\mathcal A_k$ in
+\eqref{eq:uniform-budget}. Write
+$d=2^{k-1}$, $\kappa=M/d$, $a=a_k(p)$, and $J=J_k(p)$. Then
+\[
+ p>\frac1{k^2},\qquad J\ge\frac1{2k^2},\qquad
+ \kappa<2k,\qquad \kappa\log a>-2\log k.
+\]
+\end{lemma}
+\begin{proof}
+We have $\kappa\ge2$, $M\ge2$, and
+\begin{equation}
+ \frac{\kappa^2}{2}J
+ \le\frac{M(M-1)}{d^2}J<a^\kappa.
+ \label{eq:growth-control-start}
+\end{equation}
+At $p=0$ strict acceptance would read $0<0$, so $p>0$ and $a>0$.
+If $p\le1/k^2$, Bernoulli's inequality gives, for $0\le y\le p$,
+\[
+ (1-y^2)^{k-1}\ge1-(k-1)y^2
+ \ge1-\frac{k-1}{k^4}\ge\frac12.
+\]
+Thus $J\ge p/2$, while $a\le kp$. Substituting into
+\eqref{eq:growth-control-start} and dividing by $kp>0$ gives
+\[
+ \frac{\kappa^2}{4k}<(kp)^{\kappa-1}
+ \le kp\le\frac1k\le\frac{\kappa^2}{4k},
+\]
+a contradiction. Here $kp\le1/k\le1$ and $\kappa-1\ge1$.
+Therefore $p>1/k^2$. Integrating the same integrand lower bound on
+$[0,1/k^2]$ gives $J\ge1/(2k^2)$. Hence
+\[
+ 1\ge a^\kappa>\frac{\kappa^2}{4k^2}\ge\frac1{k^2}.
+\]
+The first strict bound implies $\kappa<2k$; taking logarithms in the
+last strict bound gives $\kappa\log a>-2\log k$.
+\end{proof}
+
+\begin{lemma}[Existence of the maximal budget]
+\label{lem:budget-existence}
+For every integer $k\ge2$, the set $\mathcal A_k$ in
+\eqref{eq:uniform-budget} is nonempty and finite, and all its elements
+are less than $k2^k$. Its maximum is accepted with an actual witness
+$p\in(0,1]$. For $k\ge12$, the set also contains $2^k$.
+\end{lemma}
+\begin{proof}
+For $k\ge2$, take $M=d=2^{k-1}$ and $p=1$. Since $a_k(1)=1$ and
+$0\le J_k(1)\le1$, the acceptance left-hand side is
+$(1-1/d)J_k(1)<1$. Thus the set is nonempty. If an accepted $M$ is at
+least $2^k$, Lemma~\ref{lem:accepted-parameter-control} gives $M/d<2k$,
+hence $M<k2^k$; smaller accepted $M$ satisfy the same cutoff. This
+bounded nonempty set of positive integers has a maximum which is
+itself accepted. Its witness cannot be zero, since at $p=0$ strict
+acceptance reads $0<0$. No maximizer of a continuous optimization
+problem is required.
+
+Now suppose $k\ge12$. Set $M_0=2^k$ and $p=1/k$. The first three binomial terms show
+\[
+ (1-1/k)^{-k}
+ =\left(1+\frac1{k-1}\right)^k
+ \ge1+\frac{k}{k-1}+\frac{k}{2(k-1)}>\frac52.
+\]
+Thus $a_k(1/k)>3/5$, and $J_k(1/k)\le1/k$. Since $M_0/d=2$,
+\[
+ \frac{M_0(M_0-1)}{d^2}J_k(1/k)
+ <\frac4k\le\frac13<\frac9{25}<a_k(1/k)^2.
+\]
+This proves $M_0\in\mathcal A_k$ and the stronger lower bound
+$B_{\rm RS}(k)\ge2^k$ in the theorem's range.
+\end{proof}
+
+\subsection{Adding Edges While Retaining the Same Witness}
+
+\begin{lemma}[Uniform structural slack]
+\label{lem:growth-structural-slack}
+For integers $k\ge12$ and $M\ge2^k$, put
+\[
+ t=\sqrt M,\quad s=\left\lfloor\frac{t}{8(1+\log k)}\right\rfloor,
+ \quad N=M+s,\quad r=r_k(N).
+\]
+Then $2\le s\le t\le M$, $N\le2M$, $k\le r\le3t$, and
+\begin{equation}
+ (2+2\log k)s+2<\frac{M}{r}.
+ \label{eq:growth-structural-slack}
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use $\log2=\int_1^2du/u>1/2$ and $\log12<3$, the latter following
+from $e^3>1+3+9/2+27/6=13>12$. For real $x\ge12$,
+\[
+ \frac{d}{dx}\log\frac{2^{x/2}}{8(1+\log x)}
+ =\frac{\log2}{2}-\frac1{x(1+\log x)}
+ >\frac14-\frac1{12}>0.
+\]
+At $x=12$ the ratio is greater than $64/32=2$.
+As $t\ge2^{k/2}$, the quotient defining $s$ is greater than two,
+so $s\ge2$. Its denominator is greater than one, giving $s\le t$;
+$M\ge1$ gives $t\le M$ and consequently $N\le2M$.
+
+Similarly,
+\[
+ \frac{d}{dx}\log\frac{2^{x/2}}{x^2}
+ =\frac{\log2}{2}-\frac2x
+ >\frac14-\frac2{12}>0.
+\]
+The endpoint $12^2=144<3\cdot2^6=192$ therefore implies
+$k^2-k+1\le k^2<3\cdot2^{k/2}\le3t$.
+Write $v=v_k(N)$. Its defining quadratic inequality gives
+$v\ge k$ and $v(v-1)\le k(k-1)N$, so
+\[
+ \frac{v-1}{k-1}\le\sqrt{\frac{kN}{k-1}}\le2t.
+\]
+The last step uses $N\le2M$ and $k/(k-1)\le2$.
+Thus the definition of $r_k(N)$ gives $k\le r\le3t$.
+Finally $t\ge2^{k/2}\ge64>24$ and the floor upper bound give
+\[
+ (2+2\log k)s+2\le\frac t4+2
+ <\frac t3\le\frac Mr,
+\]
+which proves the strict slack.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+First take any $M\in\mathcal A_k$ with $M\ge2^k$ and one of its
+accepting parameters $p$. Use $d,\kappa,a,J$ from
+Lemma~\ref{lem:accepted-parameter-control} and $t,s,N,r$ from
+Lemma~\ref{lem:growth-structural-slack}. All logarithms below are defined:
+$M\ge2$, $r\ge k\ge12$, and $a>0$. The elementary inequalities
+$\log(1+u)\le u$ and $\log(1-u)\le-u$ yield
+\begin{align}
+ \log\frac{N^2(1-1/r)}{M(M-1)}
+ &=2\log\left(1+\frac sM\right)+\log\left(1-\frac1r\right)
+                       +\log\left(1+\frac1{M-1}\right)\notag\\
+ &\le\frac{2s+2}{M}-\frac1r
+ <-\frac{2s\log k}{M}
+ <\frac{s\kappa\log a}{M}
+ =\frac{s\log a}{d}.
+ \label{eq:growth-log-transfer}
+\end{align}
+Here $1/(M-1)\le2/M$ gives the first bound; the strict structural
+slack gives the second; and $\kappa\log a>-2\log k$, together with
+$s>0$, gives the third. Exponentiation and
+$g_k^*(N)\le N^2(1-1/r)$ imply
+\[
+ \frac{g_k^*(N)}{M(M-1)}<a^{s/d}.
+\]
+Multiplying by the accepted inequality at the same $p$, using
+$J>0$ (its integrand is positive near zero and $p>0$), gives
+\[
+ \frac{g_k^*(N)}{d^2}J<a^{(M+s)/d}=a^{N/d}.
+\]
+This is precisely Corollary~\ref{cor:refined-criterion}, so every
+original hypergraph with at most $M+s$ edges is colorable.
+
+By Lemma~\ref{lem:budget-existence}, take $M=B_{\rm RS}(k)$ with its
+actual accepting parameter. Then $s=\Delta(k)\ge2$, and all assertions
+of the theorem follow. In particular, a noncolorable hypergraph must
+have at least $B_{\rm RS}(k)+\Delta(k)+1$ edges.
+\end{proof}

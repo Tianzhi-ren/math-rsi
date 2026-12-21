@@ -44,7 +44,7 @@ const CASES = [
   { id: 'pb', short: 'Property B', title: 'Stronger guarantees for hypergraph coloring',
     status: 'Uniform k ≥ 12 theorem in Lean · small k scoped per parameter',
     read: REPO + 'case-studies/property-b/index.html', plugin: GH + '/tree/main/plugins/propertyb',
-    quant: () => `<div class="qrow">${[35,67,131,267,543,1112,2275,4664].map((v,i)=>`<span><b>${v}</b><i>k = ${i+5}</i></span>`).join('')}</div><p class="qnote">Lower bounds on m(k), plus a uniform gain for every k ≥ 12.</p>` },
+    quant: () => `<div class="qrow">${[35,67,131,267,543,1112,2275,4664].map((v,i)=>`<span><b>${v}</b><i>k = ${i+5}</i></span>`).join('')}</div><p class="qnote">Lower bounds on m(k), plus a uniform gain for every k ≥ 12.</p><p class="qnote">Explicit lower-order gain: at least 2 for every k ≥ 12 and more than 100 million at k = 64, from the closed-form floor in the uniform theorem.</p><p class="p-links"><a href="../../../case-studies/property-b/paper/paper-propertyb-mathrsi.pdf">Property B report (PDF) ↗</a></p>` },
   { id: 'ecc', short: 'ECC', title: () => t >= ECC_251_TIME ? '251 stronger binary codes & 13 exact distances' : t >= ECC_V8_TIME ? '18 stronger codes & 13 exact distances' : 'From three exact code distances to four',
     status: () => t >= ECC_251_TIME ? 'v8 + 2026-12-18 report · 191 Tier-1 / 60 Tier-2 · 2 pending upper bounds' : t >= ECC_V8_TIME ? 'Fixed v8 · 18 constructions · 2 pending upper bounds' : 'Exact distances · 45/11 remains open',
     read: () => t >= ECC_251_TIME ? ECC_251_PAPER : t >= ECC_V8_TIME ? 'ecc-intervals.html' : ECC_PAPER,

@@ -1,0 +1,104 @@
+\documentclass[10pt,letterpaper]{article}
+
+% Section-numbered shared theorem counters (Theorem 3.1, Lemma 4.1, ...),
+% globally numbered equations (1), (2), ..., and opt-in cleveref support.
+\usepackage[sectionthm,cleveref,globaleq]{mathrsi_report}
+\renewcommand{\mrsirunningtitle}{Improved Lower Bounds for Property B}
+
+% -- Additional Paper Packages ------------------------------------------------
+\usepackage{mathtools}
+\usepackage{tabularx}
+\usepackage{listings}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{bordergray},
+  backgroundcolor=\color{bgnavy},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  aboveskip=6pt,
+  belowskip=6pt,
+  framesep=5pt
+}
+
+% -- Paper Mathematical Macros ------------------------------------------------
+\input{math_commands}
+
+% -- Cover Metadata (MathRSI Report Template v2.0) ----------------------------
+\mrsibadgelabel{MATH RESULT REPORT}
+\mrsidate{December 2026}
+\mrsirepo{https://github.com/lisresearchgroup/math-rsi}{github.com/lisresearchgroup/math-rsi}
+
+\mrsititle{Hypergraph Two-Coloring: Improved Lower Bounds for Property~B}
+\mrsisubtitle{Eight Improved Finite Bounds ($5 \le k \le 12$) and a Lean-Verified Gain for Every $k \ge 12$}
+\mrsiauthors{%
+  Jiaxuan~Sun$^*$, Ruofeng~Yang$^*$, Haitong~Ma, Rasul~Tutunov, Dimitris~Tsaras,\\
+  Zhinuo~Zhou, Haitham~Bou~Ammar, Kuan~Yang, Jun~Wang, and~Shuai~Li$^\dagger$%
+}
+\mrsiaffiliations{%
+  $^*$Equal contribution.\quad $^\dagger$Corresponding author: Shuai~Li (\texttt{shuaili@hku.hk}), The University of Hong Kong, Hong Kong, China, and Shanghai Innovation Institute, Shanghai, China.\\
+  Part of the SII MathRSI Research Program (\href{https://lisresearchgroup.github.io/math-rsi/}{\texttt{lisresearchgroup.github.io/math-rsi}}).%
+}
+\mrsikeywords{Property B, hypergraph two-coloring, extremal combinatorics, structural counting, exact certificates, Lean~4.}
+\mrsipdfmeta{Hypergraph Two-Coloring: Improved Lower Bounds for Property B}{Jiaxuan Sun, Ruofeng Yang, Haitong Ma, Rasul Tutunov, Dimitris Tsaras, Zhinuo Zhou, Haitham Bou Ammar, Kuan Yang, Jun Wang, Shuai Li}
+
+\mrsiherofigure[width=\linewidth]{figures/fig1_hero_overview.pdf}{fig:hero_overview}{%
+  Overview of our lower-bound improvements for Property~B. (a)~Eight pointwise lower bounds for $5\le k\le 12$ obtained via structural reductions and finite arithmetic certificates, showing gains over Grill and Linzmayer~\cite[Theorem~1]{GL2024} ($5\le k\le 9$) and the certified RS-derived reference budget $B_{\mathrm{RS}}(k)+1$ ($10\le k\le 12$). (b)~The uniform additive improvement for every $k\ge 12$, the common same-hypergraph structural mechanism, and the exact formal and computational verification scope.%
+}
+
+\begin{document}
+
+% ==================== PAGE 1: BRANDED COVER + HERO + ROUNDED ABSTRACT ====================
+\begin{mrsicover}
+\fontsize{9.0}{10.75}\selectfont
+\setlength{\abovedisplayskip}{3pt}%
+\setlength{\belowdisplayskip}{3pt}%
+A finite simple $k$-uniform hypergraph has Property~B if its vertices admit a two-coloring with no monochromatic edge. Let $m(k)$ be the minimum number of edges in such a hypergraph without Property~B. We strengthen lower bounds in two complementary regimes by retaining incidence constraints from the same underlying hypergraph. For $k=5,\ldots,12$, computer-assisted proofs yield \textbf{\boldmath $m(k)\ge 35,67,131,267,543,1112,2275,4664$}, improving upon Grill and Linzmayer~\cite[Theorem~1]{GL2024} by $+3,+3,+3,+4,+5$ edges ($5\le k\le 9$) and upon our certified reference budget $B_{\mathrm{RS}}(k)+1$ by $+27,+30,+31$ edges ($10\le k\le 12$). For every integer $k\ge 12$, we prove
+\[
+m(k)\ge B_{\mathrm{RS}}(k)+
+\left\lfloor\frac{\sqrt{B_{\mathrm{RS}}(k)}}{8(1+\log k)}\right\rfloor+1,
+\]
+where $B_{\mathrm{RS}}(k)$ is the maximal integer edge budget accepted by our exact combination of two Radhakrishnan--Srinivasan estimates. Denoting the floor term by $\Delta(k)$, our bound $B_{\mathrm{RS}}(k)\ge 2^k$ implies $\Delta(k)\ge\lfloor 2^{k/2}/(8(1+\log k))\rfloor\ge 2$ (e.g., $\Delta(32)\ge 1{,}834$, $\Delta(64)>10^8$): it grows exponentially in $k$ as a lower-order additive term preserving the leading order $2^k\sqrt{k/\log k}$, while $B_{\mathrm{RS}}(k)+1$ equals the maximum of five explicit finite reference criteria throughout $k\ge 12$.
+
+\vspace{3pt}
+Both routes operate on the \emph{same} minimum-vertex pair-covering counterexample rather than discarding compatibility constraints across separate worst-case bounds. In the uniform route ($k\ge 12$), an edge-clique bound and a Tur\'an-type inequality yield a deficit of ordered single-intersection pairs whose saving absorbs the extra edges while keeping the same accepting recoloring parameter. In the finite route ($5\le k\le 12$), vertex permutations are conditioned on selected locks, avoiding-link quotas and component support bounds subtract noncritical pairs, and shared bad-pair constraints persist across combined lock layouts.
+
+\vspace{3pt}
+The uniform theorem ($k\ge 12$) is formalized end-to-end in Lean~4 for arbitrary finite simple hypergraphs using only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); earlier bounds $m(5)\ge 33,34$ also have complete Lean proofs, while $m(5)\ge 35$ Lean work is partial. The eight finite bounds rest on proved reductions with exact rational certificates for $k=5\text{--}9$ (independent replays across all used $k=6\text{--}9$ domains) and outward-rounded $2^{52}$-scaled replays plus targeted rational checks for $k=10\text{--}12$.
+\end{mrsicover}
+
+% ==================== BODY SECTIONS (starts cleanly on Page 2) ====================
+\input{sections/introduction}
+\input{figures/results}
+\input{figures/route}
+\input{sections/background}
+\input{sections/uniform}
+\input{sections/smallk}
+\input{sections/verification}
+\input{sections/conclusion}
+
+% ==================== APPENDICES ====================
+\clearpage
+\appendix
+\input{sections/appendix_probability}
+\input{sections/appendix_growth}
+\input{sections/appendix_comparison}
+\input{sections/appendix_local}
+\input{sections/appendix_reproduce}
+\clearpage
+\input{sections/ai_process}
+
+% ==================== BACKMATTER ====================
+\clearpage
+\mrsibackmattersection{Acknowledgments and AI Disclosure}
+This work was conducted as part of the SII MathRSI Research Program. AI agents assisted with proof representations, exact certificate checkers, and Lean~4 implementations under human-specified objectives, and Grok and Gemini provided scoped mathematical and semantic reviews. All uniform conclusions rest on the end-to-end Lean~4 proof (Section~\ref{sec:verification}), and all finite lower bounds rest on deterministic arithmetic certificates and documented replay scopes (Appendix~\ref{app:reproduce}). Detailed records of the AI-assisted interventions and their source provenance appear in Appendix~\ref{sec:ai-process} and Appendix~\ref{sec:reproduce-ai}.
+
+\vspace{10pt}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

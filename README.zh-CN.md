@@ -26,6 +26,7 @@ MathRSI 结合通用工作流、领域插件与单题研究知识库，引导 Cl
 
 [2026 年 11 月数学成果](https://lisresearchgroup.github.io/math-rsi/november-2026-zh.html)
 
+- **Property B 技术报告 · 2026-12-21** — 《Hypergraph Two-Coloring: Improved Lower Bounds for Property B》正式报告汇集 5–12 元的八项下界改进与所有 $k\ge12$ 的 Lean 统一定理。加性增益至少为 $\lfloor 2^{k/2}/[8(1+\ln k)]\rfloor$，随 $k$ 指数增长但保持渐近主阶。[报告（PDF）](case-studies/property-b/paper/paper-propertyb-mathrsi.pdf) · [LaTeX 源码包](case-studies/property-b/paper/PropertyB_MathRSI_Report.zip)
 - **[v8.1](https://github.com/lisresearchgroup/math-rsi/releases/tag/v8.1) · 2026-12-20** — Q₇ 极大匹配最小边数恰为 47；统一报告整理 Q₆/Q₇ 路径与圈延拓。[报告（PDF）](papers/ruskey-savage-q6-q7-20261220.pdf)
 - **二元纠错码 251 项下界改进报告** · 2026-12-18 — 利用有限域几何分级 Construction X、伴随式引导的奇偶扩展与共享校验穿孔，在 $72\le n\le 240$、$16\le k\le 113$ 上确立 251 项经核验的 $d_2(n,k)$ 新下界：相对 Grassl 码表 191 项 $+1$、60 项 $+2$，相对经传导收敛的外部公开基线（`Ext.`）214 项 $+1$、37 项 $+2$。其中 191 项（含全部 37 项相对 `Ext.` 的 $+2$ 跃升）由显式矩阵或定理 1 确定性求值独立完成 Tier-1 核验；60 项为以 Duplichan 循环码库为条件的 Tier-2 核验（另有 8 组仅验满秩的候选待精确子码距离证书，已排除）。报告附 4 条固定母码接口下的精确最优性定理（$\mu=4,\mu=23,m=17,m=15$），证明 0/251 组参数可由循环/扩展循环码达到，并完全覆盖此前 18 组 `v8` 下界（保留 15 项，将 $[76,45]$、$[77,46]$、$[79,47]$ 由距离 11 升至 12；本 251 项报告无 Lean 形式化）。[结果报告（PDF）](papers/ecc-251-lower-bounds-20261218.pdf) · [论文与报告目录](papers/README.md) · [v8 57 项参数账本](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html)
 - **度直径预印本 · 2026-12-15** — 12 项后续构造，其中 9 项载于 12 月 8 日 Comellas 表历史；(12,5) 达 42,438 点，(15,6) 达 1,428,363 点。[预印本（PDF）](case-studies/degree-diameter/paper/main.pdf) · [逐组成果](case-studies/degree-diameter/followup/README.md)
@@ -74,7 +75,7 @@ mathrsi
 
 
 
-- **Property B：** $k=5,\ldots,12$ 的具体下界，以及所有 $k\ge12$ 随参数指数增长的加性增益。[成果与证明范围](case-studies/property-b/README.md)
+- **Property B：** $k=5,\ldots,12$ 的八项有限下界改进；所有 $k\ge12$ 的 Lean 统一定理给出随 $k$ 指数增长的低阶加性增益。[报告（PDF）](case-studies/property-b/paper/paper-propertyb-mathrsi.pdf) · [证明与逐参数核验范围](case-studies/property-b/README.md)
 - **纠错码。** 2026-12-18 报告在 $72\le n\le 240$、$16\le k\le 113$ 上确立 **251** 项 $d_2(n,k)$ 下界改进：**191 项 Tier-1** 独立矩阵/定理 1 核验（含全部 **37 项 $+2$** 相对外部基线跃升；相对 Grassl 为 **60 项 $+2$**）、**60 项 Tier-2** 以 Duplichan 循环码库为条件、4 条固定接口最优性定理与 0/251 循环码普查，完全覆盖此前 18 组 `v8` 下界（将 3 组由距离 11 升至 12；本 251 项报告无 Lean 形式化）。另在上界侧，37 项有证据支持的上界更新（5 项早期 + 32 项文献推论）与已有码相接，确定 **13** 组精确最优距离（另有 $[41,12]/[42,12]$ 两项待原项目最终验收）；早期五参数论文含带 4 条显式前提的 Lean 归约。[251 项下界报告（PDF）](papers/ecc-251-lower-bounds-20261218.pdf) · [全部论文与报告](papers/README.md) · [查看 v8 构造与矩阵](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html#lower) · [查看上界与证明](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html#upper) · [五参数论文（PDF）](plugins/ecc/archive/source/paper/main.pdf)
 - **Degree–Diameter：** 12 项后续构造，9 项载于 12 月 8 日公开表历史；保留每组参数的最佳项目构造，包括 $(10,4)=2,567$、$(11,5)=37,632$、$(12,5)=42,438$、$(16,4)=16,416$ 与 $(15,6)=1,428,363$。[预印本（PDF）](case-studies/degree-diameter/paper/main.pdf) · [逐组构造与核验范围](case-studies/degree-diameter/README.zh-CN.md)
 - **Erdős 第 86 题：** 七维超立方体的无四边形子图最多有 [304 条边](https://arxiv.org/abs/2611.27284)，$682\le\mathrm{ex}(Q_8,C_4)\le683$，渐近密度上界从 $0.60318$ 推进至 $\le0.5912405943$（`T3`）／$\le0.5912405942$（`T4`）。[结果与核验范围](case-studies/erdos-86/README.md)

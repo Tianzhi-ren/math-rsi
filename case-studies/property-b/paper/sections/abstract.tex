@@ -1,0 +1,6 @@
+A hypergraph has Property~B if its vertices can be colored with two colors so that no edge is monochromatic. Let $m(k)$ be the minimum number of edges in a finite simple $k$-uniform hypergraph without Property~B. We strengthen lower bounds in two complementary regimes by retaining incidence constraints from the same underlying hypergraph. For $k=5,\ldots,12$, computer-assisted proofs give the bounds $35,67,131,267,543,1112,2275,4664$, respectively. For every $k\ge12$, we prove
+\[
+m(k)\ge B_{\mathrm{RS}}(k)+
+\left\lfloor\frac{\sqrt{B_{\mathrm{RS}}(k)}}{8(1+\log k)}\right\rfloor+1,
+\]
+where $B_{\mathrm{RS}}(k)$ is the maximal integer edge budget accepted by our exact combination of two Radhakrishnan--Srinivasan estimates. The added term is at least two. The uniform proof bounds the single-intersection graph of a minimum-vertex counterexample and transfers the resulting saving using the same recoloring parameter. The finite proofs condition vertex permutations on selected locks and preserve common bad pairs across layouts. The uniform theorem is formalized end-to-end in Lean~4.

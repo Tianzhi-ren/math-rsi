@@ -10,7 +10,7 @@ This page indexes all seven mathematical cases, summarizing what has been establ
 
 The uniform $k\ge12$ theorem and $m(5)\ge33,34$ have end-to-end Lean proofs; $m(5)\ge35$ has a complete written proof with Lean formalization still in progress. The bounds for $k=6,\ldots,12$ rest on parameter-specific computer-assisted proofs; for $k=12$, an independent check covers the full parameter and trace domain and verifies 20 exact probability values.
 
-[Case and per-parameter status](property-b/README.md) · [Offline reader](property-b/index.html) · [General theorem](property-b/readers/PROPERTY_B_GENERAL_BOUND.html) · [Lean reader](property-b/readers/PROPERTY_B_GENERAL_LEAN.html) · [Domain skill](../plugins/propertyb/skills/mathrsi-propertyb/SKILL.md)
+[December technical report (PDF)](property-b/paper/paper-propertyb-mathrsi.pdf) · [LaTeX source ZIP](property-b/paper/PropertyB_MathRSI_Report.zip) · [Case and per-parameter status](property-b/README.md) · [Offline reader](property-b/index.html) · [General theorem](property-b/readers/PROPERTY_B_GENERAL_BOUND.html) · [Lean reader](property-b/readers/PROPERTY_B_GENERAL_LEAN.html) · [Domain skill](../plugins/propertyb/skills/mathrsi-propertyb/SKILL.md)
 
 ## Error-correcting codes
 

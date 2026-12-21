@@ -1813,3 +1813,11 @@ Object.assign(window.MATHRSI_ZH, {
 });
 
 Object.assign(window.MATHRSI_ZH, {"Use surviving obstructions": "利用存活障碍", "Choose the next proof gate from actual remaining failures; reserve costly checks for the residual domain.": "根据真实剩余障碍选择下一项证明工具，将高成本检查留给剩余域。"});
+
+/* Property B December technical report */
+Object.assign(window.MATHRSI_ZH, {
+  "Property B: eight finite bounds and a uniform Lean theorem": "Property B：八项有限下界与统一 Lean 定理",
+  "The December technical report presents eight improved lower bounds for k = 5–12 and a Lean-verified, exponentially growing lower-order additive gain for every k ≥ 12.": "12 月技术报告给出 5–12 元的八项下界改进，以及所有 k ≥ 12 随参数指数增长的低阶加性增益；统一定理通过 Lean 验证。",
+  "Property B report (PDF) ↗": "Property B 论文（PDF）↗",
+  "Explicit lower-order gain: at least 2 for every k ≥ 12 and more than 100 million at k = 64, from the closed-form floor in the uniform theorem.": "显式低阶加性增益：对所有 k ≥ 12 至少为 2；由统一定理给出的闭式下界，k = 64 时超过 1 亿。"
+});

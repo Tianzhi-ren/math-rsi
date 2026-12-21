@@ -1,0 +1,393 @@
+\section{Complete Local-Certificate Methodology and Small-Parameter Proofs}\label{app:local}
+
+This appendix provides the complete mathematical proofs of the reduction, conditional sampling formulas, bad-pair quotas, shared-layout weak duality, and lock-selection lemmas stated in \cref{sec:smallk}, followed by the parameter-specific proof architectures for $k \in \{6,\dots,12\}$ and (via \cref{app:five}) the complete branch-by-branch proof of $m(5) \ge 35$.
+
+\subsection{Reduction to Padded Pair-Covering Counterexamples}\label{sec:app-reduction}
+
+\begin{lemma}[Pair-covering reduction and vertex window]\label{lem:counterexample-reduction}
+In a vertex-minimal non-2-colorable simple $k$-uniform hypergraph $H=(V,E)$ with $|E| \le M$, every pair of distinct vertices $x,y \in V$ lies in at least one common edge, so the codegree $\lambda(x,y) = |\{e \in E : \{x,y\} \subseteq e\}|$ satisfies $\lambda(x,y) \ge 1$. Consequently, every vertex degree $d(x)$ satisfies $(k-1)d(x) = \sum_{y \ne x}\lambda(x,y) \ge v-1$, and
+\begin{equation}\label{eq:schonheim-window}
+v\ceil{\frac{v-1}{k-1}} \le \sum_{x \in V} d(x) = k|E| \le kM.
+\end{equation}
+Moreover, if $M p_{v,k} < 1$, where
+\begin{equation}\label{eq:balanced-prob}
+p_{v,k} := \frac{\binom{\floor{v/2}}{k} + \binom{\ceil{v/2}}{k}}{\binom{v}{k}},
+\end{equation}
+then $H$ is 2-colorable by a uniformly chosen balanced bipartition. For $k=5$ and $M=34$ at $v \in \{17,18\}$, where $34 p_{v,5} = 1$, two distinct edges have strictly positive joint monochromatic probability, reducing the failure probability to at most $1 - 1/24310 < 1$. Thus $v$ is restricted to the finite window in \cref{tab:smallk-coverage}, where $\binom{v}{k} \ge M$ allows $H$ to be padded with distinct $k$-sets to exactly $M$ edges while preserving simplicity, pair coverage, and non-2-colorability.
+\end{lemma}
+
+\begin{proof}[Proof of \cref{lem:counterexample-reduction}]
+Let $H_0 = (V_0, E_0)$ be a finite simple $k$-uniform hypergraph with $|E_0| \le M$ that does not have Property~B, chosen so that $v = |V_0|$ is minimum among all such counterexamples.
+
+Suppose first that there exist distinct vertices $x,y \in V_0$ such that no edge $e \in E_0$ contains both $x$ and $y$. Form the quotient set $V' = (V_0 \setminus \{x,y\}) \cup \{z\}$ by identifying $x$ and $y$ into a single vertex $z$, with projection $\pi : V_0 \to V'$. Because no edge $e \in E_0$ contains $\{x,y\}$, the restriction of $\pi$ to every $e \in E_0$ is injective, so $|\pi(e)| = k$. Let $E' = \{\pi(e) : e \in E_0\}$ be the resulting simple $k$-uniform hypergraph on $V'$, which satisfies $|V'| = v - 1$ and $|E'| \le |E_0| \le M$. By vertex minimality of $H_0$, $H' = (V', E')$ admits a proper 2-coloring $c' : V' \to \{0,1\}$. The pullback $c = c' \circ \pi : V_0 \to \{0,1\}$ satisfies $c(e) = c'(\pi(e)) = \{0,1\}$ for every $e \in E_0$, contradicting that $H_0$ lacks Property~B. Therefore every pair of distinct vertices $x,y \in V_0$ lies in at least one common edge of $H_0$, i.e., $\lambda_{H_0}(x,y) \ge 1$.
+
+For each $x \in V_0$, double counting pairs $(y, e)$ with $y \in e \setminus \{x\}$ gives
+\[
+(k-1)d_{H_0}(x) = \sum_{y \in V_0 \setminus \{x\}} \lambda_{H_0}(x,y) \ge v - 1, \qquad\text{so}\qquad d_{H_0}(x) \ge \ceil{\frac{v-1}{k-1}}.
+\]
+Summing over all $x \in V_0$ yields $v\ceil{(v-1)/(k-1)} \le \sum_{x \in V_0} d_{H_0}(x) = k|E_0| \le kM$, which establishes \eqref{eq:schonheim-window}.
+
+For small $v$, if $v \le 2k-2$, partitioning $V_0$ into two color classes of sizes $\floor{v/2} \le k-1$ and $\ceil{v/2} \le k-1$ leaves no monochromatic $k$-edge. For $v \ge 2k-1$, choose a balanced partition $V_0 = R \sqcup B$ with $|R| = \floor{v/2}$ and $|B| = \ceil{v/2}$ uniformly at random among all $\binom{v}{\floor{v/2}}$ such partitions. A fixed $k$-edge $e$ is monochromatic (all in $R$ or all in $B$) with probability exactly $p_{v,k}$ in \eqref{eq:balanced-prob}. By the union bound, $\Prob(\exists e \in E_0 \text{ monochromatic}) \le |E_0| p_{v,k} \le M p_{v,k}$; whenever $M p_{v,k} < 1$, a valid 2-coloring exists.
+
+For $k=5$ and $M=34$:
+\begin{itemize}[leftmargin=*,nosep]
+\item For $9 \le v \le 16$, $p_{v,5}$ takes the values $1/126$ ($v=9,10$), $1/66$ ($v=11,12$), $3/143$ ($v=13,14$), and $1/39$ ($v=15,16$), so $34 p_{v,5} \le 34/39 < 1$.
+\item For $v \in \{17,18\}$, $p_{17,5} = \bigl(\binom{8}{5}+\binom{9}{5}\bigr)/\binom{17}{5} = 182/6188 = 1/34$ and $p_{18,5} = 2\binom{9}{5}/\binom{18}{5} = 252/8568 = 1/34$. If $|E_0| \le 33$, the union bound is at most $33/34 < 1$. If $|E_0| = 34$, choose any two distinct edges $e_1, e_2 \in E_0$ and let $E_1, E_2$ be the events that $e_1, e_2$ are monochromatic under a uniformly chosen balanced partition ($|R|=8, |B|=9$ for $v=17$; $|R|=|B|=9$ for $v=18$). By inclusion--exclusion on $E_1 \cup E_2$ and the union bound on the remaining $32$ edges,
+\[
+\Prob\Bigl(\bigcup_{i=1}^{34} E_i\Bigr) \le \Prob(E_1 \cup E_2) + \sum_{i=3}^{34} \Prob(E_i) = 34\cdot\frac{1}{34} - \Prob(E_1 \cap E_2) = 1 - \Prob(E_1 \cap E_2).
+\]
+Let $t=|e_1\cap e_2|$ and $a=\floor{v/2}$. If $t=0$, the edges must have opposite colors, giving exactly $2\binom{v-10}{a-5}$ red sets. If $t\ge1$, their union has size $u=10-t$ and must be monochromatic, giving exactly
+\[
+ \binom{v-u}{a-u}+\binom{v-u}{a}
+\]
+red sets, with out-of-range binomial coefficients interpreted as zero. At $v=17$ the counts for $t=0,1,2,3,4$ are $70,1,10,55,220$ out of $24310$; at $v=18$ they are twice these values out of $48620$. Hence the intersection probability is at least $1/24310$ in every case.
+\end{itemize}
+At $k=5, M=34$, \eqref{eq:schonheim-window} excludes $v \ge 26$ (since $\ceil{25/4}=7$ and $26 \cdot 7 = 182 > 170$), restricting $v$ to $19 \le v \le 25$. For $k \in \{6,\dots,12\}$, direct evaluation of $M p_{v,k} < 1$ and $v\ceil{(v-1)/(k-1)} \le kM$ yields the exact vertex windows in \cref{tab:smallk-coverage}. Finally, for every $v$ in these windows, $\binom{v}{k} \ge M$; adjoining $M - |E_0|$ distinct $k$-subsets of $V_0$ not already in $E_0$ produces a simple $k$-uniform hypergraph $H=(V_0, E)$ with $|E| = M$ such that $\lambda_H(x,y) \ge \lambda_{H_0}(x,y) \ge 1$ and any 2-coloring of $H$ restricts to a 2-coloring of $H_0$.
+\end{proof}
+
+\subsection{Conditional Greedy Recoloring and Exact Hypergeometric Weights}\label{sec:app-prob}
+
+Fix distinct actual locks $x_1,\ldots,x_s$ at distinct positions $p_1,\ldots,p_s$ and uniformly permute the other $N=v-s$ vertices. Let $\mu_T$ count edges of exact lock trace $T\subseteq[s]$ and put $r_T=k-|T|$. At position $h$, let $a_h,b_h$ count free places before and after $h$, and let $I_h^-,I_h^+$ be the lock labels on those sides. All formulas below apply only when the displayed capacity conditions hold; otherwise their value is zero. The case $s=0$ is allowed.
+
+\begin{lemma}[Exact conditional sampling weights]\label{lem:cond-greedy}
+Under a uniform permutation of the $N = v-s$ non-lock vertices, an edge of trace $T$ ends at position $h$ with probability
+\begin{equation}\label{eq:eh-weight}
+e_h(T) = \begin{cases}
+\dfrac{r_T}{N}\dfrac{\binom{a_h}{r_T-1}}{\binom{N-1}{r_T-1}} & \text{if } h \text{ is free, } T \subseteq I_h^-, \text{ and } r_T \ge 1,\\[1.2ex]
+\dfrac{\binom{a_h}{r_T}}{\binom{N}{r_T}} & \text{if } h = p_j,\ j \in T, \text{ and } T\setminus\{j\} \subseteq I_h^-,\\[1.2ex]
+0 & \text{otherwise,}
+\end{cases}
+\end{equation}
+and starts at position $h$ with probability $f_h(T)$ given by replacing $(a_h, I_h^-)$ with $(b_h, I_h^+)$. For an ordered pair of distinct edges $(A,B)$ of traces $(T,U)$ meeting only at a single pivot vertex $z$, the probability that $\max_\pi A = z = \min_\pi B$ occurs at position $h$ is
+\begin{equation}\label{eq:wh-weight}
+w_h(T,U) = \begin{cases}
+\dfrac{\binom{a_h}{r_T-1}\binom{b_h}{r_U-1}}{N\binom{N-1}{r_T-1}\binom{N-r_T}{r_U-1}} & \begin{aligned}[t]&\text{if } h \text{ is free, } T \subseteq I_h^-,\ U \subseteq I_h^+,\\ &\text{and } T\cap U=\emptyset,\quad r_T,r_U\ge1,\quad r_T+r_U-1\le N,\end{aligned}\\[2.2ex]
+\dfrac{\binom{a_h}{r_T}\binom{b_h}{r_U}}{\binom{N}{r_T}\binom{N-r_T}{r_U}} & \begin{aligned}[t]&\text{if } h = p_j,\ T \cap U = \{j\},\ T\setminus\{j\} \subseteq I_h^-,\\ &U\setminus\{j\} \subseteq I_h^+, \text{ and } r_T+r_U \le N,\end{aligned}\\[2.2ex]
+0 & \text{otherwise.}
+\end{cases}
+\end{equation}
+Setting $A_h = \sum_T \mu_T e_h(T)$, $B_h = \sum_T \mu_T f_h(T)$, and $C_h = \sum_{T,U} \mu_T(\mu_U - \mathbf{1}_{T=U})w_h(T,U)$, any lower bound $D_h$ on the contribution to $C_h$ from pairs of edges meeting in at least two vertices yields
+the bound \eqref{eq:pointwise-failure-bound}.
+In particular, $U < 1$ implies that $H$ has Property~B.
+\end{lemma}
+
+\begin{proof}[Proof of \cref{lem:cond-greedy}]
+Fix distinct lock vertices $x_1,\dots,x_s \in V$ at positions $p_1 < \dots < p_s$ in $\{1,\dots,v\}$, and let the remaining $N = v-s$ free vertices of $V \setminus \{x_1,\dots,x_s\}$ be assigned to the $N$ free positions $\{1,\dots,v\} \setminus \{p_1,\dots,p_s\}$ uniformly at random among all $N!$ bijections.
+
+For a single edge $e \in E$ with lock trace $T = T(e) \subseteq [s]$ and $r_T = k - |T|$ free vertices, the set of free positions occupied by $e \setminus \{x_j : j \in T\}$ is distributed uniformly over all $\binom{N}{r_T}$ subsets of size $r_T$ of the $N$ free positions.
+\begin{itemize}[leftmargin=*,nosep]
+\item If $h$ is a free position, $e$ has its rightmost vertex at $h$ if and only if all locks of $e$ lie to the left of $h$ ($T \subseteq I_h^-$), $r_T \ge 1$, the position $h$ is occupied by one of the $r_T$ free vertices of $e$, and the remaining $r_T - 1$ free vertices of $e$ lie among the $a_h$ free positions to the left of $h$. The number of such $r_T$-subsets of free positions is $\binom{a_h}{r_T-1}$, and the total number of $r_T$-subsets is $\binom{N}{r_T} = \frac{N}{r_T}\binom{N-1}{r_T-1}$, giving the first line of \eqref{eq:eh-weight}.
+\item If $h = p_j$ is a locked position, $e$ ends at $p_j$ if and only if $j \in T$, all remaining locks of $e$ lie to the left of $p_j$ ($T \setminus \{j\} \subseteq I_h^-$), and all $r_T$ free vertices of $e$ lie among the $a_h$ free positions to the left of $p_j$. There are $\binom{a_h}{r_T}$ such subsets out of $\binom{N}{r_T}$, giving the second line of \eqref{eq:eh-weight}.
+\end{itemize}
+Reversing left and right replaces $(a_h, I_h^-)$ by $(b_h, I_h^+)$ and yields $f_h(T)$.
+
+Now let $(A,B)$ be an ordered pair of distinct edges of traces $T = T(A)$ and $U = T(B)$ that intersect in a single vertex $z$, so $A \cap B = \{z\}$.
+\begin{itemize}[leftmargin=*,nosep]
+\item Suppose $z \notin \{x_1,\dots,x_s\}$ is a free vertex. Then $T \cap U = \emptyset$, $r_T \ge 1$, $r_U \ge 1$, and the disjoint free-vertex sets $A_{\mathrm{free}} \setminus \{z\}$ (size $r_T-1$) and $B_{\mathrm{free}} \setminus \{z\}$ (size $r_U-1$) require $r_T + r_U - 1 \le N$. In a uniform bijection of the $N$ free vertices, $z$ lands at a free position $h$ with probability $1/N$; conditioned on $z$ landing at $h$, the unordered image sets of $A_{\mathrm{free}}\setminus\{z\}$ and $B_{\mathrm{free}}\setminus\{z\}$ are uniformly distributed over all $\binom{N-1}{r_T-1}\binom{N-r_T}{r_U-1}$ pairs of disjoint subsets of the remaining $N-1$ free positions. The event $\max_\pi A = z = \min_\pi B$ at $h$ holds if and only if $T \subseteq I_h^-$, $U \subseteq I_h^+$, the $r_T-1$ other free vertices of $A$ fall in the $a_h$ free positions before $h$, and the $r_U-1$ other free vertices of $B$ fall in the $b_h$ free positions after $h$. There are $\binom{a_h}{r_T-1}\binom{b_h}{r_U-1}$ such pairs of subsets, proving the first case of \eqref{eq:wh-weight}.
+\item Suppose $z = x_j$ is a locked vertex, so $h = p_j$ and $T \cap U = \{j\}$. Then $A_{\mathrm{free}}$ (size $r_T$) and $B_{\mathrm{free}}$ (size $r_U$) are disjoint subsets of the $N$ free vertices, so $r_T + r_U \le N$ and their image sets are uniformly distributed over all $\binom{N}{r_T}\binom{N-r_T}{r_U}$ disjoint subset pairs. The event $\max_\pi A = x_j = \min_\pi B$ holds if and only if $T \setminus \{j\} \subseteq I_h^-$, $U \setminus \{j\} \subseteq I_h^+$, $A_{\mathrm{free}}$ falls in the $a_h$ free positions before $p_j$, and $B_{\mathrm{free}}$ falls in the $b_h$ free positions after $p_j$, of which there are $\binom{a_h}{r_T}\binom{b_h}{r_U}$ pairs, proving the second case of \eqref{eq:wh-weight}.
+\end{itemize}
+
+Finally, let $\mathcal{E}_h$ be the event that the greedy process produces an all-blue edge $B$ whose earliest vertex $z = \min_\pi B$ is at position $h$. By \eqref{eq:single-overlap-obstruction}, $\mathcal{E}_h$ requires: (i) some edge $A \in E$ ends at $h$, an event of probability at most $\sum_{A \in E} e_h(T(A)) = A_h$; (ii) some edge $B \in E$ starts at $h$, an event of probability at most $\sum_{B \in E} f_h(T(B)) = B_h$; and (iii) some ordered pair of edges $(A,B)$ with $A \cap B = \{z\}$ has $\max_\pi A = z = \min_\pi B$ at $h$. In the sum $C_h = \sum_{T,U} \mu_T(\mu_U - \mathbf{1}_{T=U})w_h(T,U)$, every ordered pair of distinct edges $(A,B)$ with $T(A)=T$ and $T(B)=U$ is assigned weight $w_h(T,U)$. Pairs with $A \cap B = \{z\}$ have exact event probability $w_h(T,U)$, whereas pairs with $|A \cap B| \ge 2$ do not satisfy $A \cap B = \{z\}$ and contribute excess weight to $C_h$. Subtracting any valid lower bound $D_h$ on the total weight in $C_h$ of pairs with $|A \cap B| \ge 2$ leaves $\Prob(\mathcal{E}_h) \le C_h - D_h$. Thus $\Prob(\mathcal{E}_h) \le \min\{A_h, B_h, C_h - D_h\}$, and summing over $h=1,\dots,v$ establishes \eqref{eq:pointwise-failure-bound}.
+\end{proof}
+
+\subsection{Avoiding Link-Pair Quotas, Component Support Bounds, and Shared-Layout Weak Duality}\label{sec:app-quotas}
+
+\begin{lemma}[Avoiding link-pair quotas]\label{lem:avoiding-quota}
+Fix a lock $j \in [s]$ and an avoided subset of locks $R \subseteq [s] \setminus \{j\}$. Let $\mathcal{F}_{j,R} = \{e \in E : j \in T(e),\ T(e) \cap R = \emptyset\}$ have cardinality $f_{j,R} = \sum_{T \ni j,\ T \cap R = \emptyset} \mu_T$. The number of unordered pairs $\{A,B\} \subseteq \mathcal{F}_{j,R}$ satisfying $|A \cap B| \ge 2$ is at least
+\begin{equation}\label{eq:avoiding-quota}
+q_{j,R} := \max\left(0,\, \ceil{\frac{(k-1)f_{j,R} - (v - 1 - |R|)}{k-2}}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of \cref{lem:avoiding-quota}]
+Each edge $e \in \mathcal{F}_{j,R}$ contains $x_j$ and avoids all locks in $R$, so its $(k-1)$-element link $L_e := e \setminus \{x_j\}$ is a subset of $V \setminus (\{x_j\}\cup\{x_i:i\in R\})$, a ground set of size $n := v - 1 - |R|$. Because $H$ is simple, the $f = f_{j,R}$ links $L_e$ ($e \in \mathcal{F}_{j,R}$) are distinct $(k-1)$-sets, and any two distinct links $L_A, L_B$ satisfy $|L_A \cap L_B| \le k-2$. For each environment vertex $y \in V \setminus (\{x_j\}\cup\{x_i:i\in R\})$, let $a_y = |\{e \in \mathcal{F}_{j,R} : y \in L_e\}|$ be its link degree, so $\sum_y a_y = (k-1)f$. Using $a_y - 1 \le \binom{a_y}{2}$ for every integer $a_y \ge 0$, we have
+\[
+\begin{aligned}
+(k-1)f - n &= \sum_{y \in V \setminus (\{x_j\}\cup\{x_i:i\in R\})} (a_y - 1) \le \sum_{y \in V \setminus (\{x_j\}\cup\{x_i:i\in R\})} \binom{a_y}{2} \\
+  &= \sum_{\{A,B\} \subseteq \mathcal{F}_{j,R}} |L_A \cap L_B| \le (k-2) Q_{j,R},
+\end{aligned}
+\]
+where $Q_{j,R} = |\{\{A,B\} \subseteq \mathcal{F}_{j,R} : |A \cap B| \ge 2\}|$. Dividing by $k-2$ and taking the ceiling gives $Q_{j,R} \ge q_{j,R}$ in \eqref{eq:avoiding-quota}.
+\end{proof}
+
+\begin{lemma}[Intersection-graph component support quotas for $k \in \{6,8\}$]\label{lem:component-quota}
+Let $\mathcal{L} = \{L_1,\dots,L_f\}$ be $f$ distinct $r$-sets ($r = k-1$) on at most $n$ vertices, and let $G(\mathcal{L})$ be their intersection graph ($L_a \sim L_b \iff L_a \cap L_b \ne \emptyset$) with $Q = |E(G(\mathcal{L}))|$ intersecting pairs. If $G(\mathcal{L})$ has connected components $C_1,\dots,C_m$ with vertex counts $t_i = |V(C_i)|$ and edge counts $e_i = |E(C_i)|$, then the vertex supports $S_i = \bigcup_{L \in C_i} L$ are pairwise disjoint, so $\sum_{i=1}^m |S_i| \le n$. Moreover, for a connected component of $t$ distinct $r$-sets with $e \ge t-1$ edges, its support size $s(t,e) = \min |\bigcup_{L \in C} L|$ satisfies
+\begin{equation}\label{eq:component-support-bound}
+s(t,e) \ge \max\left\{ r \cdot \max\left(\ceil{\frac{t^2}{t+2e}},\, \ceil{\frac{2t-e-1}{2}}\right),\; r + \mathbf{1}_{t \ge 2},\; (2r+1)\mathbf{1}_{e < \binom{t}{2} - \floor{t/2}} \right\}.
+\end{equation}
+Let $u(t,e)$ be the right-hand side of \eqref{eq:component-support-bound}, with $u(1,0)=r$. Define $S(0,q)=0$ and, for $f\ge1$,
+\[
+ S(f,q)=\min_{\substack{1\le t\le f\\t-1\le e\le\min(q,\binom t2)}}
+ \{u(t,e)+S(f-t,q-e)\}.
+\]
+The actual component decomposition shows that any such family with at most $q$ intersecting pairs needs at least $S(f,q)$ support vertices. Consequently,
+\[
+ Q\ge q_*(f,n):=\min\{q\ge0:S(f,q)\le n\}.
+\]
+These integer recurrences are the component-support quota computation.
+\end{lemma}
+
+\begin{proof}
+Disjointness of $S_i$ and $S_{i'}$ for $i \ne i'$ is immediate from the definition of $G(\mathcal{L})$. Within a connected component $C$ of $t$ distinct $r$-sets and $e$ edges, an independent set of size $\alpha$ consists of $\alpha$ pairwise disjoint $r$-sets and therefore requires at least $r\alpha$ support vertices. By the Caro--Wei bound, $\alpha(C) \ge \ceil{t^2/(t+2e)}$. Alternatively, $C$ has a spanning tree with $t-1$ edges; deleting one endpoint from each of the $e - (t-1)$ non-tree edges leaves a forest on at least $2t - 1 - e$ vertices, which is bipartite and therefore contains an independent set of size at least $\ceil{(2t-e-1)/2}$. For $t \ge 2$, two distinct $r$-sets cannot share the same $r$-vertex support, so $|S| \ge r+1$. Finally, if $|S| \le 2r$, then each $r$-set $L \in C$ has at most one $r$-subset of $S$ disjoint from it (namely $S \setminus L$ when $|S|=2r$, and none when $|S| < 2r$). Thus the complement $\overline{C}$ has maximum degree at most $1$ and at most $\floor{t/2}$ edges, so $C$ has at most that many non-edges, forcing $e \ge \binom{t}{2} - \floor{t/2}$; by contraposition, $e < \binom{t}{2} - \floor{t/2}$ implies $|S| \ge 2r+1$.
+\end{proof}
+
+At a lock center $j$, include \emph{every} unordered pair of incident trace types $\alpha=\{T,U\}$ with $j\in T\cap U$. Its capacity is $c_{j,\alpha}=\binom{\mu_T}{2}$ when $T=U$, and $\mu_T\mu_U$ otherwise. Its weight is always
+\[
+ w_{j,\ell,\alpha}=w_{p_j,\ell}(T,U)+w_{p_j,\ell}(U,T).
+\]
+Thus a same-type cell carries twice its ordered weight. Cells sharing additional locks have zero weight and must still be retained when enforcing quotas. Write $\alpha\perp R$ when $(T\cup U)\cap R=\emptyset$. The actual bad-count vector satisfies $0\le z_{j,\alpha}\le c_{j,\alpha}$ and $\sum_{\alpha\perp R}z_{j,\alpha}\ge q_{j,R}$ for every avoided set $R$. It is fixed by $H$ and the locks, independently of their layout.
+
+\begin{lemma}[Rational weak duality and shared-layout mixtures]\label{lem:weak-duality}
+Let $z = (z_{j,\alpha})$ be the actual bad-pair count vector of $H$ on a fixed lock tuple $(x_1,\dots,x_s)$. For a single layout, any rational multipliers $\delta_{j,R} \ge 0$ satisfy
+\begin{equation}\label{eq:single-weak-dual}
+D_{p_j} = \sum_{\alpha} w_{j,\alpha} z_{j,\alpha} \ge \sum_{R} \delta_{j,R} q_{j,R} - \sum_{\alpha} c_{j,\alpha} \max\left(0,\, \sum_{R : \alpha\perp R} \delta_{j,R} - w_{j,\alpha}\right).
+\end{equation}
+More generally, given finitely many layouts $\ell \in \{1,\dots,L\}$ with rational weights $\gamma_\ell \ge 0$ ($\sum_{\ell=1}^L \gamma_\ell = 1$), lock-activity coefficients $0 \le \beta_{j,\ell} \le \gamma_\ell$, and dual multipliers $\delta_{j,R} \ge 0$, let $F_\ell = \sum_{h \notin \{p_1(\ell),\dots,p_s(\ell)\}} \min\{A_{h,\ell},B_{h,\ell},C_{h,\ell}\}$, $a_{j,\ell} = \min\{A_{p_j(\ell),\ell}, B_{p_j(\ell),\ell}\}$, $c_{j,\ell} = C_{p_j(\ell),\ell}$, and $W_{j,\alpha} = \sum_{\ell=1}^L \beta_{j,\ell} w_{j,\ell,\alpha}$. Then
+\begin{equation}\label{eq:joint-layout-bound}
+\begin{split}
+\sum_{\ell=1}^L \gamma_\ell U_\ell(z) \le{}& \sum_{\ell=1}^L \gamma_\ell F_\ell + \sum_{j=1}^s \sum_{\ell=1}^L \bigl[(\gamma_\ell - \beta_{j,\ell})a_{j,\ell} + \beta_{j,\ell} c_{j,\ell}\bigr]\\
+&- \sum_{j=1}^s \sum_{R} \delta_{j,R} q_{j,R} + \sum_{j=1}^s \sum_{\alpha} c_{j,\alpha}\max\left(0,\, \sum_{R : \alpha\perp R} \delta_{j,R} - W_{j,\alpha}\right).
+\end{split}
+\end{equation}
+If the right-hand side of \eqref{eq:joint-layout-bound} is strictly less than $1$, then $U_\ell(z) < 1$ for at least one layout $\ell$, and $H$ has Property~B.
+\end{lemma}
+
+\begin{proof}[Proof of \cref{lem:weak-duality}]
+For a single layout and fixed lock center $j$, the bad-pair count vector $z_j = (z_{j,\alpha})_\alpha$ satisfies $0 \le z_{j,\alpha} \le c_{j,\alpha}$ and $\sum_{\alpha\perp R} z_{j,\alpha} \ge q_{j,R}$. For any rational multipliers $\delta_{j,R} \ge 0$, write $\Delta_{j,\alpha} := \sum_{R : \alpha\perp R} \delta_{j,R}$. Then
+\[
+\sum_{\alpha} w_{j,\alpha} z_{j,\alpha} - \sum_{R} \delta_{j,R} q_{j,R}
+\ge \sum_{\alpha} \bigl(w_{j,\alpha} - \Delta_{j,\alpha}\bigr) z_{j,\alpha}
+\ge -\sum_{\alpha} c_{j,\alpha}\max\bigl(0,\, \Delta_{j,\alpha} - w_{j,\alpha}\bigr),
+\]
+where the last step uses $z_{j,\alpha} \le c_{j,\alpha}$ when $\Delta_{j,\alpha} - w_{j,\alpha} > 0$ and $z_{j,\alpha} \ge 0$ otherwise. Rearranging yields \eqref{eq:single-weak-dual}.
+
+For multiple layouts $\ell = 1,\dots,L$ with $\gamma_\ell \ge 0$, $\sum_{\ell=1}^L \gamma_\ell = 1$, and $0 \le \beta_{j,\ell} \le \gamma_\ell$, at each locked position $p_j(\ell)$ we bound the minimum by a convex combination:
+\[
+\gamma_\ell \min\{A_{p_j(\ell),\ell},\, B_{p_j(\ell),\ell},\, C_{p_j(\ell),\ell} - D_{p_j(\ell),\ell}(z)\}
+\le (\gamma_\ell - \beta_{j,\ell})a_{j,\ell} + \beta_{j,\ell}\bigl(c_{j,\ell} - D_{p_j(\ell),\ell}(z)\bigr).
+\]
+Summing over $\ell=1,\dots,L$ and $j=1,\dots,s$, and noting that $\sum_{\ell=1}^L \beta_{j,\ell} D_{p_j(\ell),\ell}(z) = \sum_{\alpha} \bigl(\sum_{\ell=1}^L \beta_{j,\ell} w_{j,\ell,\alpha}\bigr) z_{j,\alpha} = \sum_{\alpha} W_{j,\alpha} z_{j,\alpha}$, applying \eqref{eq:single-weak-dual} with aggregated weight $W_{j,\alpha}$ yields \eqref{eq:joint-layout-bound}. Since $\sum_{\ell=1}^L \gamma_\ell = 1$ with $\gamma_\ell \ge 0$, if $\sum_{\ell=1}^L \gamma_\ell U_\ell(z) < 1$, at least one layout $\ell$ has $U_\ell(z) < 1$.
+\end{proof}
+
+\subsection{Actual Lock-Selection Lemmas and Exhaustive Trace Recurrences}\label{sec:app-selection}
+
+\begin{lemma}[Degree and conflict-graph lock selection]\label{lem:lock-selection}
+Let $H=(V,E)$ be a pair-covering $k$-uniform hypergraph on $v$ vertices with $M$ edges.
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Successive unit-codegree partners:} A vertex $x_1$ of minimum degree $d = \delta(H)$ has at least $n := 2(v-1) - (k-1)d$ unit-codegree neighbors ($\lambda(x_1,y)=1$). If $n \ge 1$, the minimum degree $e$ in this unit-neighbor pool $U(x_1)$ satisfies
+\begin{equation}\label{eq:second-lock-degree}
+d \le e \le d + \floor{\frac{kM - vd}{n}}.
+\end{equation}
+If furthermore $t := n - 1 - ((k-1)e - (v-1)) \ge 1$, then $U(x_1) \cap U(x_2)$ contains a third vertex $x_3$ whose degree $f$ satisfies $\lambda(x_1,x_2)=\lambda(x_1,x_3)=\lambda(x_2,x_3)=1$ and
+\begin{equation}\label{eq:third-lock-degree}
+e \le f \le e + \floor{\frac{kM - vd - n(e-d)}{t}}.
+\end{equation}
+\item \textbf{Low-degree unit-codegree cliques:} For any degree threshold $D$, set $Z := (D+1)v - kM$ and $T := (k-1)(D+1) - v + 2$. If
+\begin{equation}\label{eq:caro-wei-gate}
+Z > 0 \qquad \text{and} \qquad 4(k-1)Z > (s-1)T^2,
+\end{equation}
+then the set $L_D = \{x \in V : d(x) \le D\}$ contains at least $s$ vertices with pairwise unit codegree.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of \cref{lem:lock-selection}]
+(1) Let $x_1 \in V$ have minimum degree $d = \delta(H)$. By pair coverage, $\lambda(x_1,y) \ge 1$ for all $y \in V \setminus \{x_1\}$, and $\sum_{y \ne x_1} (\lambda(x_1,y) - 1) = (k-1)d - (v-1)$. Thus at most $(k-1)d - (v-1)$ vertices $y \ne x_1$ have $\lambda(x_1,y) \ge 2$, leaving at least $(v-1) - ((k-1)d - (v-1)) = 2(v-1) - (k-1)d = n$ unit-codegree neighbors in $U(x_1) = \{y \ne x_1 : \lambda(x_1,y) = 1\}$. If $n \ge 1$, let $x_2 \in U(x_1)$ have minimum degree $e = \min_{y \in U(x_1)} d(y) \ge d$. Since every $y \in U(x_1)$ has $d(y) \ge e$ and every $y \in V \setminus U(x_1)$ has $d(y) \ge d$,
+\[
+kM = \sum_{y \in V} d(y) \ge vd + |U(x_1)|(e - d) \ge vd + n(e - d),
+\]
+which gives \eqref{eq:second-lock-degree}. Next, inside $U(x_1) \setminus \{x_2\}$ (which has size at least $n-1$), $x_2$ has at most $(k-1)e - (v-1)$ neighbors of codegree $\ge 2$, leaving at least $t = n - 1 - ((k-1)e - (v-1))$ vertices in $U(x_1) \cap U(x_2)$. If $t \ge 1$, choosing $x_3 \in U(x_1) \cap U(x_2)$ of minimum degree $f \ge e$ gives
+\[
+kM = \sum_{y \in V} d(y) \ge vd + (n - t)(e - d) + t(f - d) = vd + n(e - d) + t(f - e),
+\]
+proving \eqref{eq:third-lock-degree}. (At $k=12$, we also use the direct two-center pool bound: $x_1$ and $x_2$ together have at most $(k-1)(d+e) - 2(v-1)$ non-unit connections outside $\{x_1,x_2\}$, leaving $u = v - 2 - ((k-1)(d+e) - 2(v-1)) = 3v - 4 - (k-1)(d+e)$ common unit neighbors; when $u \ge 1$ and $d \le e$, choosing the minimum degree $f$ in that common pool gives $kM \ge d + e + uf + (v - 2 - u)d$, so $f \le \floor{(kM - (v-1-u)d - e)/u}$.)
+
+(2) Let $L_D = \{x \in V : d(x) \le D\}$ have size $r = |L_D|$. Every vertex outside $L_D$ has degree at least $D+1$, so
+\[
+kM = \sum_{x \in L_D} d(x) + \sum_{x \notin L_D} d(x) \ge \sum_{x \in L_D} d(x) + (v - r)(D + 1),
+\]
+which rearranges to $\sum_{x \in L_D} ((D+1) - d(x)) \ge (D+1)v - kM = Z$. On $L_D$, let $G$ be the conflict graph joining $x,y \in L_D$ whenever $\lambda(x,y) \ge 2$. Each $x \in L_D$ has conflict degree $d_G(x) \le \sum_{y \ne x}(\lambda(x,y)-1) = (k-1)d(x) - (v-1)$. Summing $d_G(x) + 1$ over $x \in L_D$ gives
+\[
+\begin{aligned}
+r + 2|E(G)| &= \sum_{x \in L_D} (d_G(x) + 1) \le \sum_{x \in L_D} \bigl((k-1)d(x) - v + 2\bigr) \\
+  &= Tr - (k-1)\sum_{x \in L_D}\bigl((D+1) - d(x)\bigr) \le Tr - (k-1)Z.
+\end{aligned}
+\]
+Since $Z > 0$ and $r + 2|E(G)| \ge r \ge 0$, we have $r \ge 1$. Under a uniform random ordering of $L_D$, the set of vertices preceding all their $G$-neighbors is an independent set in $G$, so by Cauchy--Schwarz,
+\[
+\alpha(G) \ge \sum_{x \in L_D} \frac{1}{d_G(x)+1} \ge \frac{r^2}{r + 2|E(G)|} \ge \frac{r^2}{Tr - (k-1)Z}.
+\]
+Under \eqref{eq:caro-wei-gate}, completing the square gives
+\[
+r^2 - (s-1)\bigl(Tr - (k-1)Z\bigr) = \left(r - \frac{(s-1)T}{2}\right)^2 + \frac{s-1}{4}\bigl(4(k-1)Z - (s-1)T^2\bigr) > 0,
+\]
+so $\alpha(G) > s - 1$. Since $\alpha(G)$ is an integer, $\alpha(G) \ge s$, yielding $s$ pairwise unit-codegree vertices in $L_D$.
+\end{proof}
+
+\begin{lemma}[Completeness of high-trace recursion and single-vertex trace extension]\label{lem:trace-recurrence}
+Fix locks $x_1,\dots,x_s \in V$ with degrees $d_j = d(x_j)$ and pair codegrees $\lambda_{ij} = \lambda(x_i,x_j)$.
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Pair-budget recursion:} Every valid trace multiplicity vector $(\mu_T)_{T \subseteq [s]}$ of $H$ satisfies
+\begin{equation}\label{eq:trace-restoration}
+\sum_{T \supseteq \{i,j\}} \mu_T = \lambda_{ij}\quad (1 \le i < j \le s),\qquad
+\mu_{\{j\}} = d_j - \sum_{T \ni j,\, |T| \ge 2} \mu_T,\qquad
+\mu_\emptyset = M - \sum_{T \ne \emptyset} \mu_T.
+\end{equation}
+Conversely, ordering the $\binom{s}{2}$ pairs lexicographically, if at each step with remaining pair budget $\lambda'_{ij} > 0$ we branch over all allowed subsets $T \subseteq [s]$ ($2 \le |T| \le k$, $\{i,j\} \subseteq T$, $\lambda'_{ab} \ge 1$ for all $\{a,b\} \subseteq T$), decrement $\lambda'_{ab}$ for all $\{a,b\} \subseteq T$, and recurse until $\lambda' = 0$, the recursion visits every nonnegative high-trace assignment $(\mu_T)_{|T| \ge 2}$ satisfying \eqref{eq:trace-restoration}.
+\item \textbf{Single-vertex extension:} If $x_{s+1} \in V \setminus \{x_1,\dots,x_s\}$ is adjoined to an $s$-lock profile $(\mu_T)_{T \subseteq [s]}$, then the $(s+1)$-lock multiplicities $\mu'$ are given by integers $0 \le p_T \le \mu_T$ ($p_T = 0$ for $|T|=k$) satisfying
+\begin{equation}\label{eq:vertex-extension}
+\begin{gathered}
+\mu'_T = \mu_T - p_T,\qquad
+\mu'_{T \cup \{s+1\}} = p_T,\\
+\sum_{T \subseteq [s]} p_T = d(x_{s+1}),\qquad
+\sum_{T \ni j} p_T = \lambda(x_j, x_{s+1})\quad (j \in [s]).
+\end{gathered}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) holds by induction on $\sum_{i<j}\lambda'_{ij}$: in any nonzero multiset of high traces, the lexicographically first pair $\{i,j\}$ with $\lambda'_{ij} > 0$ belongs to at least one actual trace $T$ in the multiset; subtracting $T$ reduces the total pair budget by $\binom{|T|}{2} \ge 1$. For Part~(2), each of the $M$ edges $e \in E$ with $s$-lock trace $T(e) = T$ either avoids $x_{s+1}$ (keeping trace $T$) or contains $x_{s+1}$ (becoming trace $T \cup \{s+1\}$, which is impossible if $|T|=k$ because $|e|=k$). Setting $p_T = |\{e \in E : T(e) = T,\ x_{s+1} \in e\}|$ yields \eqref{eq:vertex-extension}.
+\end{proof}
+
+\begin{lemma}[Zero-lock intersection correction]\label{lem:zero-lock}
+In a simple pair-covering $k$-uniform $M$-edge hypergraph, at least
+\[
+ Q_v=\max\left(0,\ceil{\frac{M\binom k2-\binom v2}{\binom{k-1}2}}\right)
+\]
+unordered edge pairs meet in at least two vertices. Thus for $s=0$, replace the ordered-pair count $M(M-1)$ in $C_h$ by $M(M-1)-2Q_v$.
+\end{lemma}
+\begin{proof}
+Double counting gives $\sum_{\{A,B\}}\binom{|A\cap B|}{2}=\sum_{\{x,y\}}\binom{\lambda(x,y)}2\ge M\binom k2-\binom v2$. Distinct edges meet in at most $k-1$ vertices, so each contributing pair accounts for at most $\binom{k-1}2$. With no locks each actual single-intersection ordered pair has the same weight at $h$, proving the correction.
+\end{proof}
+
+\subsection{Complete Branch Architectures for \texorpdfstring{$k=6,\dots,12$}{k=6,...,12}}\label{sec:app-k6-12}
+
+\paragraph{Six-uniform ($m(6) \ge 67$, $M = 66$, $27 \le v \le 44$).}
+By \cref{lem:counterexample-reduction}, $v\ceil{(v-1)/5} \le 396$ and $66 p_{v,6} \ge 1$ restrict $v$ to $27 \le v \le 44$ (note that $44 \cdot \ceil{43/5} = 44 \cdot 9 = 396 \le 396$, whereas $45 \cdot 9 = 405 > 396$).
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{$27 \le v \le 30$ (zero locks):} Evaluation of \eqref{eq:pointwise-failure-bound} with $s=0$ and \cref{lem:zero-lock} yields strict bounds at all four vertex counts, with maximum $179{,}971/180{,}090 < 1$.
+\item \emph{$31 \le v \le 33$:} Minimum-degree and unit-partner selection (\cref{lem:lock-selection}) combined with $r=5$ intersection-graph component-support quotas (\cref{lem:component-quota}) produces $143$ complete local types ($125$ component-quota calls), all strictly below $1$.
+\item \emph{$v = 34$:} Here $\ceil{33/5} = 7$ and $\floor{396/34} = 11$, so $\delta(H) \in \{7,8,9,10,11\}$. All branches $\delta \in \{7,8,9,10\}$ and $\delta = 11$ (where $\sum_x d(x) \le 396$ vs.\ $34 \cdot 11 = 374$ restricts the excess degree distribution) yield $87$ final trace types, all strict.
+\item \emph{$v = 35$:} Here $\delta(H) \in \{7,8,9,10,11\}$. Exhaustive branching over $\delta \le 9$ and $\delta \ge 10$ produces $306$ final local configurations, all strict.
+\item \emph{$36 \le v \le 38$:} Adaptive two-/three-lock branching, followed where needed by complete fourth-lock extensions and component-support quotas produces $5{,}604$ verified certificate rows with maxima $480{,}239/480{,}240$ ($v=36$), $1{,}334{,}992/1{,}335{,}015$ ($v=37$), and $9{,}343{,}777/9{,}345{,}105$ ($v=38$).
+\item \emph{$v = 39$:} Three low-degree unit locks and an actual fourth vertex whose codegrees to them are all one except possibly one two close all $999$ four-lock types.
+\item \emph{$40 \le v \le 41$:} Four unit locks at $v=40$ and five at $v=41$ produce $762$ raw types; proved actual-vertex replacement lemmas exclude $21$ high-overlap configurations, and the remaining $741$ types have strict rational bounds.
+\item \emph{$42 \le v \le 44$:} For an integer degree threshold $D$, every vertex $x$ of degree $d \le D$ has conflict degree plus one at most $5d - v + 2$ and weight $D + 1 - d$ in $Z = (D+1)v - 396$. Setting $Q = \max_{d \in [\ceil{(v-1)/5}, D]} (5d - v + 2)(D + 1 - d)$, the integer gate $Z > (s-1)Q$ guarantees $s$ pairwise-unit locks of degree at most $D$. At $v=42,43,44$, replacement lemmas exclude 5-lock edges at $v=42$ and 4-/5-lock traces at $v=43,44$, leaving $31, 26$, and $26$ ($83$ total) tail types, all strict.
+\end{itemize}
+
+\input{sections/appendix_six}
+
+\paragraph{Seven-uniform ($m(7) \ge 131$, $M = 130$, $37 \le v \le 73$).}
+The counterexample window is $37 \le v \le 73$ ($73 \cdot \ceil{72/6} = 876 \le 910 < 74 \cdot 13 = 962$).
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{$37 \le v \le 53$ ($s=0$):} All $17$ zero-lock bounds are strict.
+\item \emph{$54 \le v \le 66$ ($s=2$):} \Cref{lem:lock-selection}(1) selects a minimum-degree vertex $x_1$ of degree $d$ and its lowest-degree unit neighbor $x_2$ of degree $e \le d + \floor{(910 - vd)/(2(v-1) - 6d)}$. Optimizing $D_{p_j}$ over the common integer feasible set of all avoiding quotas \eqref{eq:avoiding-quota} (using the same integer-coordinate enumeration as for the three-lock avoiding quotas) closes every branch, with maximum $2{,}257{,}893{,}910{,}847 / 2{,}257{,}897{,}608{,}351 < 1$ at $v=66$, $(d,e)=(13,14)$, positions $(33,34)$.
+\item \emph{$67 \le v \le 70$ ($s=3$, low-degree unit triples):} \Cref{lem:lock-selection}(2) selects three pairwise-unit locks with
+$D(67)=14$ and $D(68)=D(69)=D(70)=13$. Enumerate all sorted
+degree triples between $\ceil{(v-1)/6}$ and $D(v)$ and both
+unit triple traces. The gate $12Z>T^2$ holds at each of these
+four displayed integer inputs, giving $40+8+8+8=64$ strict types.
+\item \emph{$71 \le v \le 73$ ($s=3$, degree-$12$ unit triples):} Here $\ceil{(v-1)/6} = 12$; \eqref{eq:caro-wei-gate} with $D=12$ gives three unit locks of degree $12$, producing $6$ strict types ($2$ per vertex count) and completing all $424$ types. The full independent avoiding-quota enumeration visits $2{,}115{,}296$ integer vectors across the relevant two- and three-lock branches.
+\end{itemize}
+
+\paragraph{Eight-uniform ($m(8) \ge 267$, $M = 266$, $47 \le v \le 120$).}
+The window is $47 \le v \le 120$ ($120 \cdot \ceil{119/7} = 2040 \le 2128 < 121 \cdot 18 = 2178$). The $2{,}094$ verified local types partition into: $36$ zero-lock ($47 \le v \le 82$), $89$ one-lock ($83 \le v \le 89$), $795$ directly strict two-lock ($90 \le v \le 107$), $508$ conditional third-lock extensions \eqref{eq:third-lock-degree} resolving all $72$ non-strict two-lock parents in $103 \le v \le 107$, $660$ Caro--Wei unit triples ($108 \le v \le 119$), and $6$ four-lock types at $v=120$. In the adaptive
+$90$--$107$ interval, enumerate every actual minimum degree and
+every degree in \eqref{eq:second-lock-degree}; only a non-strict
+two-lock parent is extended through the entire interval
+\eqref{eq:third-lock-degree} and both unit triple traces.
+For all $72$ such parents the common pool is positive, at least
+$31$. At $108\le v\le119$, set $D=20$:
+$Z=21v-2128>0$ and $T=149-v$, with
+$14Z-T^2\ge279>0$. Thus \cref{lem:lock-selection}(2) supplies
+three unit vertices, and all sorted degrees between
+$\ceil{(v-1)/7}$ and twenty, with both traces, are enumerated.
+At $v=120$, every vertex has degree at least $17$, so at least $18\cdot 120 - 2128 = 32$ vertices have degree $17$; each has codegree excess $7\cdot 17 - 119 = 0$ and is unit-codegree to all $119$ other vertices. Selecting four degree-$17$ vertices yields six $K_4$ clique partitions, all strict. Across all $2{,}094$ types (using $299$ $r=7$ component-quota calls from \cref{lem:component-quota}), the maximum bound is $433{,}608{,}879{,}718 / 433{,}637{,}886{,}825 < 1$.
+
+\paragraph{Nine-uniform ($m(9)\ge543$, $M=542$).}
+The complete window is $57\le v\le195$:
+$195\ceil{194/8}=4875\le4878<196\cdot25=4900$.
+The $78$ zero-lock counts $57$--$134$ are strict. For
+$135\le v\le154$, enumerate every minimum degree
+$\ceil{(v-1)/8}\le d\le\floor{4878/v}$. Use a strict one-lock
+certificate when available; otherwise select the least-degree
+unit partner by \eqref{eq:second-lock-degree} and enumerate its
+whole degree interval. This includes all minima at $v=154$,
+which has no successful one-lock leaf.
+For $155\le v\le182$, start directly with the complete two-lock
+partner domain. Extend precisely its non-strict parents by
+\eqref{eq:third-lock-degree}, retaining every third degree
+and both traces. The $73$ such parents lie at $175$--$182$;
+all common-pool bounds are at least $115$ and all third-degree
+upper bounds at most $28$. Their full extension has $480$ types.
+For $183\le v\le195$, set $D=28$, $Z=29v-4878$ and $T=234-v$.
+Then $Z>0$ and $16Z-T^2\ge4263>0$ supply three unit locks;
+enumerate every sorted degree triple in
+$[\ceil{(v-1)/8},28]$ and both traces, giving $976$ types.
+The complete adaptive tree has
+$78+287+1629+480+976=3450$ strict leaves.
+
+\paragraph{Ten-, eleven-, and twelve-uniform ($m(10) \ge 1112, m(11) \ge 2275, m(12) \ge 4664$).}
+For $k=10$ ($M=1111$, $67 \le v \le 316$) and $k=11$ ($M=2274$, $79 \le v \le 500$), \cref{lem:lock-selection} partitions the vertex domains into
+four intervals. In each three-lock interval, put
+$d_0=\ceil{(v-1)/(k-1)}$ and take the least integer $D\ge d_0$
+satisfying
+\[
+ (D+1)v-kM>0,\qquad
+ 2(k-1)((D+1)v-kM)>[(k-1)(D+1)-v+2]^2.
+\]
+Enumerate every sorted triple from $[d_0,D]$ and both unit trace
+patterns. The actual kernel searches $D=d_0,\ldots,d_0+49$;
+all these instances return a threshold, so the first returned
+one is also the least among all integers $D\ge d_0$. In the
+two-lock intervals the entire minimum-degree/unit-partner
+domain is used and every unit-pool lower bound is positive.
+The four intervals are:
+\begin{itemize}[leftmargin=*,nosep]
+\item $k=10$: $s=0$ on $67$--$207$ ($141$ types), $s=1$ at position $\floor{v/2}$ on $208$--$229$ ($588$ types), $s=2$ unit locks \eqref{eq:second-lock-degree} on $230$--$266$ ($8{,}516$ types), and $s=3$ unit locks \eqref{eq:caro-wei-gate} on $267$--$316$ ($19{,}300$ types), totaling $28{,}545$ strict types. The tightest bound occurs at $v=266, d=e=30$ with scaled numerator $4{,}503{,}357{,}407{,}813{,}370 < 2^{52}$ and exact rational value
+\[
+\frac{1{,}838{,}606{,}231{,}909{,}292{,}835{,}502{,}277{,}359}{1{,}838{,}705{,}130{,}614{,}290{,}613{,}799{,}535{,}840} < 1.
+\]
+\item $k=11$: $s=0$ on $79$--$332$ ($254$ types), $s=1$ on $333$--$368$ ($1{,}315$ types), $s=2$ on $369$--$429$ ($23{,}409$ types), and $s=3$ on $430$--$500$ ($45{,}494$ types), totaling $70{,}472$ strict types. The tightest bound occurs at $v=429, d=e=43$ with scaled numerator $4{,}503{,}118{,}681{,}525{,}936 < 2^{52}$ and exact rational value
+\[
+\frac{23{,}927{,}767{,}227{,}171{,}022{,}611{,}740{,}189{,}260{,}983{,}676}{23{,}930{,}323{,}671{,}640{,}512{,}792{,}771{,}658{,}235{,}747{,}025} < 1.
+\]
+\item $k=12$ ($M=4663$, $91 \le v \le 782$): All $692$ vertex counts are covered by $407$ zero-lock rows ($91 \le v \le 497$), adaptive minimum-degree branching on $498 \le v \le 693$ ($3{,}914$ one-lock rows, $94{,}640$ strict two-lock rows, and $489{,}700$ conditional three-lock rows expanded from $9{,}869$ two-lock parents using the direct two-center unit-pool bound), and $75{,}694$ Caro--Wei unit-triple rows on $694 \le v \le 782$, totaling $664{,}355$ strict types. The maximum $2^{52}$-scaled numerator is $4{,}503{,}599{,}103{,}886{,}333 = 2^{52} - 523{,}484{,}163 < 2^{52}$ at $v=659$, $(d,e)=(63,82)$.
+\end{itemize}
+
+\paragraph{Twelve-uniform adaptive rule.}
+Here $S=2^{52}$ is the integer certificate scale. For
+$91\le v\le693$, use the zero-lock certificate if its numerator
+is below $S$. Otherwise enumerate all
+$d_0=\ceil{(v-1)/11}\le d\le\floor{55956/v}$.
+A strict one-lock certificate ends that branch. For every
+non-strict one-lock branch, verify
+$n=2(v-1)-11d>0$, select a unit partner, and enumerate
+\[
+ d\le e\le B_d=d+\floor{(55956-vd)/n}.
+\]
+A strict two-lock numerator ends its branch. Otherwise the
+direct two-centre argument proved above gives
+\[
+ u=v-2-[11d-(v-1)]-[11e-(v-1)]>0,\quad
+ R=55956-vd-(e-d),\quad
+ d\le f\le d+\floor{R/u}.
+\]
+Enumerate this whole third-degree interval and both unit traces,
+sorting the actual three degrees and transporting their labels
+to the central positions. All needed $n,u$ positivity tests
+hold over the complete failed-parent domains recorded by the
+certificate. Failure of a sufficient bound chooses the next
+proof branch; it never rejects an actual hypergraph.
+For $694\le v\le782$, take the least
+$d_0\le D\le4663$ satisfying
+\[
+ Z=(D+1)v-55956>0,\qquad22Z>[11(D+1)-v+2]^2,
+\]
+and enumerate all sorted triples in $[d_0,D]$ and both traces.
+Every tail vertex count has such a threshold. These rules,
+with the fixed $693/694$ split, specify all $664355$ necessary
+types without a time-dependent cutoff.
+
+\input{sections/appendix_five}
+
