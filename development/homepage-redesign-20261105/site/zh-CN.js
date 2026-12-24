@@ -1821,3 +1821,13 @@ Object.assign(window.MATHRSI_ZH, {
   "Property B report (PDF) ↗": "Property B 论文（PDF）↗",
   "Explicit lower-order gain: at least 2 for every k ≥ 12 and more than 100 million at k = 64, from the closed-form floor in the uniform theorem.": "显式低阶加性增益：对所有 k ≥ 12 至少为 2；由统一定理给出的闭式下界，k = 64 时超过 1 亿。"
 });
+
+/* Cubic multigraph bisections report */
+Object.assign(window.MATHRSI_ZH, {
+  "Cubic multigraph bisections: 0.1202 → 0.117730590": "三正则多重图等分割：0.1202 → 0.117730590",
+  "The R153 working report bounds the bisection width by 0.117730590N for every cubic multigraph on N ≥ 23,148,096 vertices, a 2.054% reduction in the coefficient.": "R153 工作报告证明，对顶点数 N ≥ 23,148,096 的任意三正则多重图，等分割宽度至多为 0.117730590N，上界系数降低 2.054%。",
+  "R153 report (PDF) ↗": "R153 论文（PDF）↗",
+  "Proof and replay package ↗": "证明与复验包 ↗",
+  "LaTeX source ↗": "LaTeX 源码 ↗",
+  "Interactive research rounds ↗": "交互迭代图 ↗"
+});
