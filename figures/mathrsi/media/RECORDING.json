@@ -1,16 +1,17 @@
 {
-  "recorded_at_utc": "2026-11-20T09:20:15.705218+00:00",
+  "recorded_at_utc": "2026-12-20T08:59:20.242590+00:00",
   "source": "development/homepage-redesign-20261105/site/index.html",
-  "source_commit": "de556f3d5427343153d8d24bed4578ccfe66400c",
+  "source_commit": "894561635e40d57ba3d41fe4fb59f96600ad9798",
   "source_working_tree_changes": [
     "development/homepage-redesign-20261105/site/app.js",
+    "development/homepage-redesign-20261105/site/dd-latest.html",
     "development/homepage-redesign-20261105/site/index.html",
     "development/homepage-redesign-20261105/site/q7.html",
     "development/homepage-redesign-20261105/site/result-visuals.js",
     "development/homepage-redesign-20261105/site/zh-CN.js"
   ],
   "source_revision_note": "Recorded the named HEAD with the listed presentation edits; the handoff commit contains the native app.js animation source used.",
-  "current_version": "v6",
+  "current_version": "v8.1",
   "expected_versions": [
     "v0",
     "v1",
@@ -18,22 +19,25 @@
     "v3",
     "v4",
     "v5",
-    "v6"
+    "v6",
+    "v7",
+    "v8",
+    "v8.1"
   ],
   "capture": "Actual Chromium Replay animation; deterministic browser clock; PNG frames to H.264",
-  "recording_only_changes": "Isolate evolution; hide detailed Base/Plugins rows and panel; enlarge version labels and v5/v6 headlines; preserve all eight columns (v0..v6 and v7+). Product JS/CSS/data unchanged.",
-  "capture_css": "html {scroll-behavior:auto!important; overflow:hidden;}\nbody {background:white; overflow:hidden;}\n#evolution {max-width:none; width:100%; padding:20px 24px;}\n#evolution .evo-title {margin-top:0;}\n#evolution .scroller {overflow:clip!important;}\n#evolution .band, #evolution .cell::before {transition:none!important;}\n#evolution .fig-foot, #evolution #panel, #evolution .row-b,\n#evolution .row-p, .scroll-hint {display:none!important;}\n#evolution button:focus {outline:none!important;}\n#evolution .row-v {padding:12px 8px 14px;}\n#evolution .vtag {font-size:24px;}\n#evolution .vstate {font-size:18px;}\n#evolution .vname {font-size:17px; line-height:1.25;}\n#evolution .delta-tag[data-v=\"5\"] .delta-value {font-size:20px;}\n#evolution .delta-tag[data-c=\"dd\"] .delta-value {font-size:16px;}\n#evolution .delta-tag[data-v=\"6\"][data-c=\"e86\"] .delta-value {font-size:15.5px;}\n#evolution .delta-tag[data-v=\"6\"][data-c=\"q6\"] .delta-value {font-size:19px;}\n#evolution .delta-tag[data-v=\"6\"][data-c=\"he\"] .delta-value {font-size:14.8px;}",
+  "recording_only_changes": "Isolate evolution; hide detailed Base/Plugins rows and panel; enlarge version labels and v5/v6 headlines; preserve all eleven columns (v0..v8, v8.1 and v9+). Product JS/CSS/data unchanged.",
+  "capture_css": "html {scroll-behavior:auto!important; overflow:hidden;}\nbody {background:white; overflow:hidden;}\n#evolution {max-width:none; width:100%; padding:20px 24px;}\n#evolution .evo-title {margin-top:0;}\n#evolution .scroller {overflow:clip!important;}\n#evolution .band, #evolution .cell::before {transition:none!important;}\n#evolution .fig-foot, #evolution #panel, #evolution .row-b,\n#evolution .row-p, .scroll-hint {display:none!important;}\n#evolution button:focus {outline:none!important;}\n#evolution .row-v {padding:12px 8px 14px;}\n#evolution .vtag {font-size:24px;}\n#evolution .vstate {font-size:18px;}\n#evolution .vname {font-size:17px; line-height:1.25;}\n#evolution .delta-tag[data-v=\"5\"] .delta-value {font-size:17px;}\n#evolution .delta-tag[data-c=\"dd\"] .delta-value {font-size:16px;}\n#evolution .delta-tag[data-v=\"6\"][data-c=\"e86\"] .delta-value {font-size:15.5px;}\n#evolution .delta-tag[data-v=\"6\"][data-c=\"q6\"] .delta-value {font-size:17px;}\n#evolution .delta-tag[data-v=\"6\"][data-c=\"he\"] .delta-value {font-size:14.8px;}",
   "resolution": [
-    2000,
-    792
+    2740,
+    950
   ],
-  "fps": 50,
-  "gif_fps": 50,
+  "fps": 25,
+  "gif_fps": 25,
   "browser_clock_rate": 0.8,
   "opening_hold_seconds": 0.5,
   "final_hold_seconds": 5.5,
-  "animation_frames": 355,
-  "duration_seconds": 13.1,
+  "animation_frames": 281,
+  "duration_seconds": 17.24,
   "completion": "Wait for native play control to stop at Current; no hard-coded timeline end",
   "states": [
     {
@@ -42,338 +46,1979 @@
       "state": "v0Origins"
     },
     {
-      "frame": 74,
-      "video_seconds": 1.5,
+      "frame": 36,
+      "video_seconds": 1.48,
       "browser_clock_ms": 800,
       "state": "v1Release"
     },
     {
-      "frame": 129,
+      "frame": 64,
       "video_seconds": 2.6,
-      "browser_clock_ms": 1680,
+      "browser_clock_ms": 1696,
       "state": "v2Release"
     },
     {
-      "frame": 170,
-      "video_seconds": 3.42,
+      "frame": 84,
+      "video_seconds": 3.4,
       "browser_clock_ms": 2336,
       "state": "v3Release"
     },
     {
-      "frame": 216,
-      "video_seconds": 4.34,
+      "frame": 107,
+      "video_seconds": 4.32,
       "browser_clock_ms": 3072,
       "state": "v4Release"
     },
     {
-      "frame": 257,
+      "frame": 128,
       "video_seconds": 5.16,
-      "browser_clock_ms": 3728,
+      "browser_clock_ms": 3744,
       "state": "v5Release"
     },
     {
-      "frame": 321,
+      "frame": 160,
       "video_seconds": 6.44,
-      "browser_clock_ms": 4752,
-      "state": "v6Current"
+      "browser_clock_ms": 4768,
+      "state": "v6Release"
+    },
+    {
+      "frame": 192,
+      "video_seconds": 7.72,
+      "browser_clock_ms": 5792,
+      "state": "v7Release"
+    },
+    {
+      "frame": 218,
+      "video_seconds": 8.76,
+      "browser_clock_ms": 6624,
+      "state": "v8Release"
+    },
+    {
+      "frame": 253,
+      "video_seconds": 10.16,
+      "browser_clock_ms": 7744,
+      "state": "v8.1Current"
     }
   ],
-  "final_state": "v6Current",
+  "final_state": "v8.1Current",
   "geometry": {
     "scrollLeft": 0,
-    "clientWidth": 1952,
-    "stageWidth": 1952,
-    "viewport": 2000,
-    "versionRowBottom": 770.21875
+    "clientWidth": 2692,
+    "stageWidth": 2692,
+    "viewport": 2740,
+    "versionRowBottom": 928.875
   },
   "final_geometry": {
     "scrollLeft": 0,
-    "v6Blocks": [
+    "columns": [
       {
-        "box": {
-          "left": 1521.2567138671875,
-          "top": 598.150634765625,
-          "right": 1547.4708251953125,
-          "bottom": 626.3811645507812
-        },
-        "opacity": 1
+        "version": "v0",
+        "cards": [
+          {
+            "case": "pb",
+            "text": "Property BOriginsLower bounds · k = 5–12",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 111.9862289428711,
+              "top": 549.202880859375,
+              "right": 336.99681854248047,
+              "bottom": 590.1138916015625
+            },
+            "overflow": []
+          },
+          {
+            "case": "ecc",
+            "text": "ECCOrigins3 exact code distances",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 111.9862289428711,
+              "top": 594.2049560546875,
+              "right": 336.99681854248047,
+              "bottom": 635.115966796875
+            },
+            "overflow": []
+          }
+        ],
+        "blocks": [
+          {
+            "box": {
+              "left": 192.78549194335938,
+              "top": 755.803466796875,
+              "right": 219.37765502929688,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 229.60540771484375,
+              "top": 755.803466796875,
+              "right": 256.19757080078125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 229.60540771484375,
+              "top": 723.07470703125,
+              "right": 256.19757080078125,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 229.60540771484375,
+              "top": 690.3458862304688,
+              "right": 256.19757080078125,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          }
+        ]
       },
       {
-        "box": {
-          "left": 1521.2567138671875,
-          "top": 565.88720703125,
-          "right": 1547.4708251953125,
-          "bottom": 594.11767578125
-        },
-        "opacity": 1
+        "version": "v1",
+        "cards": [
+          {
+            "case": "pb",
+            "text": "Property BImprovedPointwise → uniformall k ≥ 12",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 349.2701416015625,
+              "top": 575.7950439453125,
+              "right": 574.2807006835938,
+              "bottom": 635.115966796875
+            },
+            "overflow": []
+          }
+        ],
+        "blocks": [
+          {
+            "box": {
+              "left": 430.06939697265625,
+              "top": 755.803466796875,
+              "right": 456.66156005859375,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 430.06939697265625,
+              "top": 723.07470703125,
+              "right": 456.66156005859375,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 466.8893127441406,
+              "top": 755.803466796875,
+              "right": 493.4814758300781,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 466.8893127441406,
+              "top": 723.07470703125,
+              "right": 493.4814758300781,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 466.8893127441406,
+              "top": 690.3458862304688,
+              "right": 493.4814758300781,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          }
+        ]
       },
       {
-        "box": {
-          "left": 1557.5531005859375,
-          "top": 598.150634765625,
-          "right": 1583.7672119140625,
-          "bottom": 626.3811645507812
-        },
-        "opacity": 1
+        "version": "v2",
+        "cards": [
+          {
+            "case": "ecc",
+            "text": "ECCImproved3 → 4exact code distances",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 586.5540161132812,
+              "top": 498.0640869140625,
+              "right": 811.5646362304688,
+              "bottom": 557.3850708007812
+            },
+            "overflow": []
+          },
+          {
+            "case": "dd",
+            "text": "Degree–DiameterNewLarger graphs · 3 records",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 586.5540161132812,
+              "top": 561.4761962890625,
+              "right": 811.5646362304688,
+              "bottom": 602.38720703125
+            },
+            "overflow": []
+          }
+        ],
+        "blocks": [
+          {
+            "box": {
+              "left": 648.9432983398438,
+              "top": 755.803466796875,
+              "right": 675.5354614257812,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 648.9432983398438,
+              "top": 723.07470703125,
+              "right": 675.5354614257812,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 685.7632446289062,
+              "top": 755.803466796875,
+              "right": 712.3554077148438,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 685.7632446289062,
+              "top": 723.07470703125,
+              "right": 712.3554077148438,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 685.7632446289062,
+              "top": 690.3458862304688,
+              "right": 712.3554077148438,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 685.7632446289062,
+              "top": 657.6170654296875,
+              "right": 712.3554077148438,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 722.5831298828125,
+              "top": 755.803466796875,
+              "right": 749.17529296875,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 722.5831298828125,
+              "top": 723.07470703125,
+              "right": 749.17529296875,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 722.5831298828125,
+              "top": 690.3458862304688,
+              "right": 749.17529296875,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          }
+        ]
       },
       {
-        "box": {
-          "left": 1557.5531005859375,
-          "top": 565.88720703125,
-          "right": 1583.7672119140625,
-          "bottom": 594.11767578125
-        },
-        "opacity": 1
+        "version": "v3",
+        "cards": [
+          {
+            "case": "e86",
+            "text": "Erdős 86NewC₄-free density ≤ 0.59155154",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 823.8379516601562,
+              "top": 457.153076171875,
+              "right": 1048.8485107421875,
+              "bottom": 498.0640869140625
+            },
+            "overflow": []
+          },
+          {
+            "case": "q6",
+            "text": "Ruskey–SavageNewEvery Q₆ matching lies ina Hamilton cycle",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 823.8379516601562,
+              "top": 502.1551818847656,
+              "right": 1048.8485107421875,
+              "bottom": 557.3850708007812
+            },
+            "overflow": []
+          },
+          {
+            "case": "he",
+            "text": "Happy EndingNewES(7) ≤ 78",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 823.8379516601562,
+              "top": 561.4761962890625,
+              "right": 1048.8485107421875,
+              "bottom": 602.38720703125
+            },
+            "overflow": []
+          }
+        ],
+        "blocks": [
+          {
+            "box": {
+              "left": 830.9973754882812,
+              "top": 755.803466796875,
+              "right": 857.5895385742188,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 830.9973754882812,
+              "top": 723.07470703125,
+              "right": 857.5895385742188,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 867.8172607421875,
+              "top": 755.803466796875,
+              "right": 894.409423828125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 867.8172607421875,
+              "top": 723.07470703125,
+              "right": 894.409423828125,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 867.8172607421875,
+              "top": 690.3458862304688,
+              "right": 894.409423828125,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 867.8172607421875,
+              "top": 657.6170654296875,
+              "right": 894.409423828125,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 904.63720703125,
+              "top": 755.803466796875,
+              "right": 931.2293701171875,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 904.63720703125,
+              "top": 723.07470703125,
+              "right": 931.2293701171875,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 904.63720703125,
+              "top": 690.3458862304688,
+              "right": 931.2293701171875,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 941.4570922851562,
+              "top": 755.803466796875,
+              "right": 968.0492553710938,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 978.2770385742188,
+              "top": 755.803466796875,
+              "right": 1004.8692016601562,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 978.2770385742188,
+              "top": 723.07470703125,
+              "right": 1004.8692016601562,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1015.096923828125,
+              "top": 755.803466796875,
+              "right": 1041.6890869140625,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          }
+        ]
       },
       {
-        "box": {
-          "left": 1557.5531005859375,
-          "top": 533.6236572265625,
-          "right": 1583.7672119140625,
-          "bottom": 561.854248046875
-        },
-        "opacity": 1
+        "version": "v4",
+        "cards": [
+          {
+            "case": "dd",
+            "text": "Degree–DiameterImproved(10,4) 2,566 → 2,567Run: v2",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 1061.121826171875,
+              "top": 479.6541442871094,
+              "right": 1286.1324462890625,
+              "bottom": 538.97509765625
+            },
+            "overflow": []
+          },
+          {
+            "case": "he",
+            "text": "Happy EndingImproved78 → 77ES(7) upper bound",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 1061.121826171875,
+              "top": 543.066162109375,
+              "right": 1286.1324462890625,
+              "bottom": 602.38720703125
+            },
+            "overflow": []
+          }
+        ],
+        "blocks": [
+          {
+            "box": {
+              "left": 1068.28125,
+              "top": 755.803466796875,
+              "right": 1094.8734130859375,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1068.28125,
+              "top": 723.07470703125,
+              "right": 1094.8734130859375,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1105.1011962890625,
+              "top": 755.803466796875,
+              "right": 1131.693359375,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1105.1011962890625,
+              "top": 723.07470703125,
+              "right": 1131.693359375,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1105.1011962890625,
+              "top": 690.3458862304688,
+              "right": 1131.693359375,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1105.1011962890625,
+              "top": 657.6170654296875,
+              "right": 1131.693359375,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1141.9210205078125,
+              "top": 755.803466796875,
+              "right": 1168.51318359375,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1141.9210205078125,
+              "top": 723.07470703125,
+              "right": 1168.51318359375,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1141.9210205078125,
+              "top": 690.3458862304688,
+              "right": 1168.51318359375,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1141.9210205078125,
+              "top": 657.6170654296875,
+              "right": 1168.51318359375,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1178.740966796875,
+              "top": 755.803466796875,
+              "right": 1205.3331298828125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1215.5609130859375,
+              "top": 755.803466796875,
+              "right": 1242.153076171875,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1215.5609130859375,
+              "top": 723.07470703125,
+              "right": 1242.153076171875,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1252.380859375,
+              "top": 755.803466796875,
+              "right": 1278.9730224609375,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1252.380859375,
+              "top": 723.07470703125,
+              "right": 1278.9730224609375,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          }
+        ]
       },
       {
-        "box": {
-          "left": 1557.5531005859375,
-          "top": 501.3602294921875,
-          "right": 1583.7672119140625,
-          "bottom": 529.5907592773438
-        },
-        "opacity": 1
+        "version": "v5",
+        "cards": [
+          {
+            "case": "dd",
+            "text": "Degree–DiameterImproved(11,5) 37,631 → 37,632(12,5) 42,402 → 42,433Run: v4 + local updates",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 1298.40576171875,
+              "top": 424.42425537109375,
+              "right": 1523.416259765625,
+              "bottom": 506.2463073730469
+            },
+            "overflow": []
+          },
+          {
+            "case": "q6",
+            "text": "Ruskey–SavageImprovedQ₇ · ≥57 edges128 vertices · Run: v3",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 1298.40576171875,
+              "top": 510.33740234375,
+              "right": 1523.416259765625,
+              "bottom": 569.6583251953125
+            },
+            "overflow": []
+          }
+        ],
+        "blocks": [
+          {
+            "box": {
+              "left": 1305.565185546875,
+              "top": 755.803466796875,
+              "right": 1332.1573486328125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1305.565185546875,
+              "top": 723.07470703125,
+              "right": 1332.1573486328125,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1342.385009765625,
+              "top": 755.803466796875,
+              "right": 1368.9771728515625,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1342.385009765625,
+              "top": 723.07470703125,
+              "right": 1368.9771728515625,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1342.385009765625,
+              "top": 690.3458862304688,
+              "right": 1368.9771728515625,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1342.385009765625,
+              "top": 657.6170654296875,
+              "right": 1368.9771728515625,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1379.2049560546875,
+              "top": 755.803466796875,
+              "right": 1405.797119140625,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1379.2049560546875,
+              "top": 723.07470703125,
+              "right": 1405.797119140625,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1379.2049560546875,
+              "top": 690.3458862304688,
+              "right": 1405.797119140625,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1379.2049560546875,
+              "top": 657.6170654296875,
+              "right": 1405.797119140625,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1379.2049560546875,
+              "top": 624.8882446289062,
+              "right": 1405.797119140625,
+              "bottom": 653.5259399414062
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1416.02490234375,
+              "top": 755.803466796875,
+              "right": 1442.6170654296875,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1452.8448486328125,
+              "top": 755.803466796875,
+              "right": 1479.43701171875,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1452.8448486328125,
+              "top": 723.07470703125,
+              "right": 1479.43701171875,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1452.8448486328125,
+              "top": 690.3458862304688,
+              "right": 1479.43701171875,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1452.8448486328125,
+              "top": 657.6170654296875,
+              "right": 1479.43701171875,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1489.6646728515625,
+              "top": 755.803466796875,
+              "right": 1516.2568359375,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1489.6646728515625,
+              "top": 723.07470703125,
+              "right": 1516.2568359375,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          }
+        ]
       },
       {
-        "box": {
-          "left": 1593.849609375,
-          "top": 598.150634765625,
-          "right": 1620.0635986328125,
-          "bottom": 626.3811645507812
-        },
-        "opacity": 1
+        "version": "v6",
+        "cards": [
+          {
+            "case": "e86",
+            "text": "Erdős 86ImprovedQ₇ 304 · Q₈ 682–683Q∞ ≤ 0.5912405943≤304 source · 682 open · Run: v3",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 1535.6895751953125,
+              "top": 361.0121765136719,
+              "right": 1760.7001953125,
+              "bottom": 442.834228515625
+            },
+            "overflow": []
+          },
+          {
+            "case": "q6",
+            "text": "Ruskey–SavageImprovedQ₇ · ≥56 edgesAuthor working proof · v3",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 1535.6895751953125,
+              "top": 446.9253234863281,
+              "right": 1760.7001953125,
+              "bottom": 506.2463073730469
+            },
+            "overflow": []
+          },
+          {
+            "case": "he",
+            "text": "Happy EndingImprovedN(8,6,6) ≤ 61 · ES(9) ≤ 1148m = 7–9 working · Run: v3",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 1535.6895751953125,
+              "top": 510.33740234375,
+              "right": 1760.7001953125,
+              "bottom": 569.6583251953125
+            },
+            "overflow": []
+          }
+        ],
+        "blocks": [
+          {
+            "box": {
+              "left": 1542.8489990234375,
+              "top": 755.803466796875,
+              "right": 1569.441162109375,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1542.8489990234375,
+              "top": 723.07470703125,
+              "right": 1569.441162109375,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1579.6689453125,
+              "top": 755.803466796875,
+              "right": 1606.2611083984375,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1579.6689453125,
+              "top": 723.07470703125,
+              "right": 1606.2611083984375,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1579.6689453125,
+              "top": 690.3458862304688,
+              "right": 1606.2611083984375,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1579.6689453125,
+              "top": 657.6170654296875,
+              "right": 1606.2611083984375,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1616.4888916015625,
+              "top": 755.803466796875,
+              "right": 1643.0810546875,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1616.4888916015625,
+              "top": 723.07470703125,
+              "right": 1643.0810546875,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1616.4888916015625,
+              "top": 690.3458862304688,
+              "right": 1643.0810546875,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1616.4888916015625,
+              "top": 657.6170654296875,
+              "right": 1643.0810546875,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1616.4888916015625,
+              "top": 624.8882446289062,
+              "right": 1643.0810546875,
+              "bottom": 653.5259399414062
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1653.308837890625,
+              "top": 755.803466796875,
+              "right": 1679.9010009765625,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1653.308837890625,
+              "top": 723.07470703125,
+              "right": 1679.9010009765625,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1653.308837890625,
+              "top": 690.3458862304688,
+              "right": 1679.9010009765625,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1653.308837890625,
+              "top": 657.6170654296875,
+              "right": 1679.9010009765625,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1690.128662109375,
+              "top": 755.803466796875,
+              "right": 1716.7208251953125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1690.128662109375,
+              "top": 723.07470703125,
+              "right": 1716.7208251953125,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1690.128662109375,
+              "top": 690.3458862304688,
+              "right": 1716.7208251953125,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1690.128662109375,
+              "top": 657.6170654296875,
+              "right": 1716.7208251953125,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1690.128662109375,
+              "top": 624.8882446289062,
+              "right": 1716.7208251953125,
+              "bottom": 653.5259399414062
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1726.9486083984375,
+              "top": 755.803466796875,
+              "right": 1753.540771484375,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1726.9486083984375,
+              "top": 723.07470703125,
+              "right": 1753.540771484375,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1726.9486083984375,
+              "top": 690.3458862304688,
+              "right": 1753.540771484375,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          }
+        ]
       },
       {
-        "box": {
-          "left": 1593.849609375,
-          "top": 565.88720703125,
-          "right": 1620.0635986328125,
-          "bottom": 594.11767578125
-        },
-        "opacity": 1
+        "version": "v7",
+        "cards": [
+          {
+            "case": "q6",
+            "text": "Ruskey–SavageImprovedQ₇ · every matchingv6 main result → v7 method intake",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 1772.9735107421875,
+              "top": 391.6954345703125,
+              "right": 1997.984130859375,
+              "bottom": 451.01641845703125
+            },
+            "overflow": []
+          },
+          {
+            "case": "he",
+            "text": "Happy EndingImprovedES(8) ≤ 294 · ES(9) ≤ 1100ES(10) ≤ 3980Working manuscripts · review pending",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 1772.9735107421875,
+              "top": 455.1075134277344,
+              "right": 1997.984130859375,
+              "bottom": 536.9295654296875
+            },
+            "overflow": []
+          }
+        ],
+        "blocks": [
+          {
+            "box": {
+              "left": 1780.1329345703125,
+              "top": 755.803466796875,
+              "right": 1806.72509765625,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1780.1329345703125,
+              "top": 723.07470703125,
+              "right": 1806.72509765625,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1816.952880859375,
+              "top": 755.803466796875,
+              "right": 1843.5450439453125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1816.952880859375,
+              "top": 723.07470703125,
+              "right": 1843.5450439453125,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1816.952880859375,
+              "top": 690.3458862304688,
+              "right": 1843.5450439453125,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1816.952880859375,
+              "top": 657.6170654296875,
+              "right": 1843.5450439453125,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1853.7728271484375,
+              "top": 755.803466796875,
+              "right": 1880.364990234375,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1853.7728271484375,
+              "top": 723.07470703125,
+              "right": 1880.364990234375,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1853.7728271484375,
+              "top": 690.3458862304688,
+              "right": 1880.364990234375,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1853.7728271484375,
+              "top": 657.6170654296875,
+              "right": 1880.364990234375,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1853.7728271484375,
+              "top": 624.8882446289062,
+              "right": 1880.364990234375,
+              "bottom": 653.5259399414062
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1890.5926513671875,
+              "top": 755.803466796875,
+              "right": 1917.184814453125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1890.5926513671875,
+              "top": 723.07470703125,
+              "right": 1917.184814453125,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1890.5926513671875,
+              "top": 690.3458862304688,
+              "right": 1917.184814453125,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1890.5926513671875,
+              "top": 657.6170654296875,
+              "right": 1917.184814453125,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1927.41259765625,
+              "top": 755.803466796875,
+              "right": 1954.0047607421875,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1927.41259765625,
+              "top": 723.07470703125,
+              "right": 1954.0047607421875,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1927.41259765625,
+              "top": 690.3458862304688,
+              "right": 1954.0047607421875,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1927.41259765625,
+              "top": 657.6170654296875,
+              "right": 1954.0047607421875,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1927.41259765625,
+              "top": 624.8882446289062,
+              "right": 1954.0047607421875,
+              "bottom": 653.5259399414062
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1927.41259765625,
+              "top": 592.159423828125,
+              "right": 1954.0047607421875,
+              "bottom": 620.797119140625
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1964.2325439453125,
+              "top": 755.803466796875,
+              "right": 1990.82470703125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1964.2325439453125,
+              "top": 723.07470703125,
+              "right": 1990.82470703125,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1964.2325439453125,
+              "top": 690.3458862304688,
+              "right": 1990.82470703125,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 1964.2325439453125,
+              "top": 657.6170654296875,
+              "right": 1990.82470703125,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          }
+        ]
       },
       {
-        "box": {
-          "left": 1593.849609375,
-          "top": 533.6236572265625,
-          "right": 1620.0635986328125,
-          "bottom": 561.854248046875
-        },
-        "opacity": 1
+        "version": "v8",
+        "cards": [
+          {
+            "case": "ecc",
+            "text": "ECC4 → 13settled optimal distances9 more in this round",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 2010.2574462890625,
+              "top": 455.1075134277344,
+              "right": 2235.26806640625,
+              "bottom": 536.9295654296875
+            },
+            "overflow": []
+          }
+        ],
+        "blocks": [
+          {
+            "box": {
+              "left": 2017.4168701171875,
+              "top": 755.803466796875,
+              "right": 2044.009033203125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2017.4168701171875,
+              "top": 723.07470703125,
+              "right": 2044.009033203125,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2054.23681640625,
+              "top": 755.803466796875,
+              "right": 2080.828857421875,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2054.23681640625,
+              "top": 723.07470703125,
+              "right": 2080.828857421875,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2054.23681640625,
+              "top": 690.3458862304688,
+              "right": 2080.828857421875,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2054.23681640625,
+              "top": 657.6170654296875,
+              "right": 2080.828857421875,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2054.23681640625,
+              "top": 624.8882446289062,
+              "right": 2080.828857421875,
+              "bottom": 653.5259399414062
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2054.23681640625,
+              "top": 592.159423828125,
+              "right": 2080.828857421875,
+              "bottom": 620.797119140625
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2091.056640625,
+              "top": 755.803466796875,
+              "right": 2117.64892578125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2091.056640625,
+              "top": 723.07470703125,
+              "right": 2117.64892578125,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2091.056640625,
+              "top": 690.3458862304688,
+              "right": 2117.64892578125,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2091.056640625,
+              "top": 657.6170654296875,
+              "right": 2117.64892578125,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2091.056640625,
+              "top": 624.8882446289062,
+              "right": 2117.64892578125,
+              "bottom": 653.5259399414062
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2127.876708984375,
+              "top": 755.803466796875,
+              "right": 2154.46875,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2127.876708984375,
+              "top": 723.07470703125,
+              "right": 2154.46875,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2127.876708984375,
+              "top": 690.3458862304688,
+              "right": 2154.46875,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2127.876708984375,
+              "top": 657.6170654296875,
+              "right": 2154.46875,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2164.696533203125,
+              "top": 755.803466796875,
+              "right": 2191.28857421875,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2164.696533203125,
+              "top": 723.07470703125,
+              "right": 2191.28857421875,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2164.696533203125,
+              "top": 690.3458862304688,
+              "right": 2191.28857421875,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2164.696533203125,
+              "top": 657.6170654296875,
+              "right": 2191.28857421875,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2164.696533203125,
+              "top": 624.8882446289062,
+              "right": 2191.28857421875,
+              "bottom": 653.5259399414062
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2164.696533203125,
+              "top": 592.159423828125,
+              "right": 2191.28857421875,
+              "bottom": 620.797119140625
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2201.516357421875,
+              "top": 755.803466796875,
+              "right": 2228.108642578125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2201.516357421875,
+              "top": 723.07470703125,
+              "right": 2228.108642578125,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2201.516357421875,
+              "top": 690.3458862304688,
+              "right": 2228.108642578125,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2201.516357421875,
+              "top": 657.6170654296875,
+              "right": 2228.108642578125,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          }
+        ]
       },
       {
-        "box": {
-          "left": 1593.849609375,
-          "top": 501.3602294921875,
-          "right": 1620.0635986328125,
-          "bottom": 529.5907592773438
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1593.849609375,
-          "top": 469.09674072265625,
-          "right": 1620.0635986328125,
-          "bottom": 497.3272705078125
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1630.14599609375,
-          "top": 598.150634765625,
-          "right": 1656.3599853515625,
-          "bottom": 626.3811645507812
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1630.14599609375,
-          "top": 565.88720703125,
-          "right": 1656.3599853515625,
-          "bottom": 594.11767578125
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1630.14599609375,
-          "top": 533.6236572265625,
-          "right": 1656.3599853515625,
-          "bottom": 561.854248046875
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1630.14599609375,
-          "top": 501.3602294921875,
-          "right": 1656.3599853515625,
-          "bottom": 529.5907592773438
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1666.4423828125,
-          "top": 598.150634765625,
-          "right": 1692.656494140625,
-          "bottom": 626.3811645507812
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1666.4423828125,
-          "top": 565.88720703125,
-          "right": 1692.656494140625,
-          "bottom": 594.11767578125
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1666.4423828125,
-          "top": 533.6236572265625,
-          "right": 1692.656494140625,
-          "bottom": 561.854248046875
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1666.4423828125,
-          "top": 501.3602294921875,
-          "right": 1692.656494140625,
-          "bottom": 529.5907592773438
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1666.4423828125,
-          "top": 469.09674072265625,
-          "right": 1692.656494140625,
-          "bottom": 497.3272705078125
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1666.4423828125,
-          "top": 436.8332824707031,
-          "right": 1692.656494140625,
-          "bottom": 465.0638122558594
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1702.73876953125,
-          "top": 598.150634765625,
-          "right": 1728.952880859375,
-          "bottom": 626.3811645507812
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1702.73876953125,
-          "top": 565.88720703125,
-          "right": 1728.952880859375,
-          "bottom": 594.11767578125
-        },
-        "opacity": 1
-      },
-      {
-        "box": {
-          "left": 1702.73876953125,
-          "top": 533.6236572265625,
-          "right": 1728.952880859375,
-          "bottom": 561.854248046875
-        },
-        "opacity": 1
+        "version": "v8.1",
+        "cards": [
+          {
+            "case": "ajt",
+            "text": "Alon–Jaeger–Tarsi conjectureNew9 → 13 dimensions over F₅For every invertible A, choose x sothat x and Ax have no zero entries",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 2247.541259765625,
+              "top": 176.91261291503906,
+              "right": 2472.552001953125,
+              "bottom": 258.7346496582031
+            },
+            "overflow": []
+          },
+          {
+            "case": "dd",
+            "text": "Degree–DiameterImproved12 later constructions(15,6) 1,428,3639 listed on 8 December",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 2247.541259765625,
+              "top": 262.82574462890625,
+              "right": 2472.552001953125,
+              "bottom": 344.64776611328125
+            },
+            "overflow": []
+          },
+          {
+            "case": "ecc",
+            "text": "ECCImproved251 lower bounds191 standalone · 60 conditional",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 2247.541259765625,
+              "top": 348.7388916015625,
+              "right": 2472.552001953125,
+              "bottom": 408.0598449707031
+            },
+            "overflow": []
+          },
+          {
+            "case": "q6",
+            "text": "Ruskey–SavageImprovedQ₇ · 47-edge minimumExact maximal-matching size",
+            "visible": true,
+            "opacity": 1,
+            "box": {
+              "left": 2247.541259765625,
+              "top": 412.15093994140625,
+              "right": 2472.552001953125,
+              "bottom": 471.471923828125
+            },
+            "overflow": []
+          }
+        ],
+        "blocks": [
+          {
+            "box": {
+              "left": 2248.564208984375,
+              "top": 755.803466796875,
+              "right": 2275.15625,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2248.564208984375,
+              "top": 723.07470703125,
+              "right": 2275.15625,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2281.29296875,
+              "top": 755.803466796875,
+              "right": 2307.885009765625,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2281.29296875,
+              "top": 723.07470703125,
+              "right": 2307.885009765625,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2281.29296875,
+              "top": 690.3458862304688,
+              "right": 2307.885009765625,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2281.29296875,
+              "top": 657.6170654296875,
+              "right": 2307.885009765625,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2281.29296875,
+              "top": 624.8882446289062,
+              "right": 2307.885009765625,
+              "bottom": 653.5259399414062
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2281.29296875,
+              "top": 592.159423828125,
+              "right": 2307.885009765625,
+              "bottom": 620.797119140625
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2281.29296875,
+              "top": 559.4306030273438,
+              "right": 2307.885009765625,
+              "bottom": 588.068359375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2314.021728515625,
+              "top": 755.803466796875,
+              "right": 2340.61376953125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2314.021728515625,
+              "top": 723.07470703125,
+              "right": 2340.61376953125,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2314.021728515625,
+              "top": 690.3458862304688,
+              "right": 2340.61376953125,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2314.021728515625,
+              "top": 657.6170654296875,
+              "right": 2340.61376953125,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2314.021728515625,
+              "top": 624.8882446289062,
+              "right": 2340.61376953125,
+              "bottom": 653.5259399414062
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2314.021728515625,
+              "top": 592.159423828125,
+              "right": 2340.61376953125,
+              "bottom": 620.797119140625
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2346.75048828125,
+              "top": 755.803466796875,
+              "right": 2373.3427734375,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2346.75048828125,
+              "top": 723.07470703125,
+              "right": 2373.3427734375,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2346.75048828125,
+              "top": 690.3458862304688,
+              "right": 2373.3427734375,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2346.75048828125,
+              "top": 657.6170654296875,
+              "right": 2373.3427734375,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2379.479248046875,
+              "top": 755.803466796875,
+              "right": 2406.071533203125,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2379.479248046875,
+              "top": 723.07470703125,
+              "right": 2406.071533203125,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2379.479248046875,
+              "top": 690.3458862304688,
+              "right": 2406.071533203125,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2379.479248046875,
+              "top": 657.6170654296875,
+              "right": 2406.071533203125,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2379.479248046875,
+              "top": 624.8882446289062,
+              "right": 2406.071533203125,
+              "bottom": 653.5259399414062
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2379.479248046875,
+              "top": 592.159423828125,
+              "right": 2406.071533203125,
+              "bottom": 620.797119140625
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2379.479248046875,
+              "top": 559.4306030273438,
+              "right": 2406.071533203125,
+              "bottom": 588.068359375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2379.479248046875,
+              "top": 526.7017822265625,
+              "right": 2406.071533203125,
+              "bottom": 555.3394775390625
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2412.208251953125,
+              "top": 755.803466796875,
+              "right": 2438.80029296875,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2412.208251953125,
+              "top": 723.07470703125,
+              "right": 2438.80029296875,
+              "bottom": 751.71240234375
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2412.208251953125,
+              "top": 690.3458862304688,
+              "right": 2438.80029296875,
+              "bottom": 718.9835815429688
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2412.208251953125,
+              "top": 657.6170654296875,
+              "right": 2438.80029296875,
+              "bottom": 686.2547607421875
+            },
+            "opacity": 1
+          },
+          {
+            "box": {
+              "left": 2444.93701171875,
+              "top": 755.803466796875,
+              "right": 2471.529052734375,
+              "bottom": 784.4412231445312
+            },
+            "opacity": 1
+          }
+        ]
       }
     ],
-    "textOverflows": [],
-    "currentVersion": "v6Current\nHardest-remainder gates & coevolution",
+    "currentVersion": "v8.1Current\nResearch follow-ups & sharper verification",
     "currentRow": {
-      "left": 1508.15625,
-      "top": 668.71875,
-      "right": 1742.078125,
-      "bottom": 770.21875
+      "left": 2241.40625,
+      "top": 827.375,
+      "right": 2478.703125,
+      "bottom": 928.875
     },
     "futureRow": {
-      "left": 1742.078125,
-      "top": 668.71875,
-      "right": 1976,
-      "bottom": 770.21875
-    },
-    "dd": {
-      "text": "Degree–DiameterImproved(11,5) 37,631 → 37,632(12,5) 42,402 → 42,433Run: v4 + local updates",
-      "visible": true,
-      "opacity": "1",
-      "box": {
-        "left": 1280.2889404296875,
-        "top": 271.48297119140625,
-        "right": 1502.100341796875,
-        "bottom": 352.14166259765625
-      }
-    },
-    "q7_v5": {
-      "text": "Ruskey–SavageImprovedQ₇ · ≥57 edges128 vertices · Run: v3",
-      "visible": true,
-      "opacity": "1",
-      "box": {
-        "left": 1290.3712158203125,
-        "top": 356.1745910644531,
-        "right": 1492.0179443359375,
-        "bottom": 414.6521301269531
-      }
-    },
-    "e86_v6": {
-      "text": "Erdős 86ImprovedQ₇ 304 · Q₈ 682–683Q∞ ≤ 0.5912405943≤304 source · 682 open · Run: v3",
-      "visible": true,
-      "opacity": "1",
-      "box": {
-        "left": 1514.1990966796875,
-        "top": 176.70901489257812,
-        "right": 1736.010498046875,
-        "bottom": 257.3677062988281
-      }
-    },
-    "q7_v6": {
-      "text": "Ruskey–SavageImprovedQ₇ · every matchingAuthor working proof · v3",
-      "visible": true,
-      "opacity": "1",
-      "box": {
-        "left": 1524.281494140625,
-        "top": 261.400634765625,
-        "right": 1725.9281005859375,
-        "bottom": 319.878173828125
-      }
-    },
-    "he_v6": {
-      "text": "Happy EndingImprovedN(8,6,6) ≤ 61 · ES(9) ≤ 1148m = 7–9 working · Run: v3",
-      "visible": true,
-      "opacity": "1",
-      "box": {
-        "left": 1514.1990966796875,
-        "top": 323.9111328125,
-        "right": 1736.010498046875,
-        "bottom": 382.388671875
-      }
+      "left": 2478.703125,
+      "top": 827.375,
+      "right": 2716,
+      "bottom": 928.875
     }
   },
   "page_errors": [],
@@ -381,27 +2026,27 @@
   "exports": {
     "mp4": {
       "codec_name": "h264",
-      "width": 2000,
-      "height": 792,
-      "r_frame_rate": "50/1",
-      "nb_read_frames": "655",
-      "duration_seconds": 13.1,
-      "bytes": 556937
+      "width": 2740,
+      "height": 950,
+      "r_frame_rate": "25/1",
+      "nb_read_frames": "431",
+      "duration_seconds": 17.24,
+      "bytes": 688036
     },
     "gif": {
       "codec_name": "gif",
-      "width": 1400,
-      "height": 554,
-      "r_frame_rate": "50/1",
-      "nb_read_frames": "655",
-      "duration_seconds": 13.1,
-      "bytes": 1640544
+      "width": 1800,
+      "height": 624,
+      "r_frame_rate": "25/1",
+      "nb_read_frames": "431",
+      "duration_seconds": 17.24,
+      "bytes": 1642082
     }
   },
   "poster_resolution": [
-    2000,
-    792
+    2740,
+    950
   ],
-  "intermediates": ".local/evolution-media-v6-q7-20261120",
-  "verification": "MP4 final frame decoded as poster; last GIF frame decoded separately; 900px README preview rendered. All 24 v6 outcome blocks are opaque, inside the crop and below all three v6 bubble surfaces with zero text overflow. Q7 full author working proof is shown, preserving E16 and earlier results as timeline milestones."
+  "intermediates": ".local/evolution-media-v8-1-20261220",
+  "verification": "MP4 final frame decoded as poster; last GIF frame decoded separately; 900px README preview rendered. Every visible outcome and callout is inside the crop; each callout is above its column outcomes with no text overflow. v8.1 includes AJT, ECC, DD and Q7 follow-ups."
 }

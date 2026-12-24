@@ -1,0 +1,24 @@
+\section{Introduction}
+\label{sec:intro}
+
+A finite simple $k$-uniform hypergraph $H=(V,E)$ has \emph{Property~B} if there is a vertex $2$-coloring under which no edge is monochromatic. Determining $m(k)$, the minimum number of edges in such a hypergraph without Property~B, is a classical problem in extremal combinatorics. Even at small uniformities, the universal coloring guarantee is delicate: the exact value $m(4)=23$ combines an explicit upper-bound construction with a computer-assisted lower bound~\cite{Ostergard2014,Aglave2020}. For general $k$, Radhakrishnan and Srinivasan~\cite{RS2000} used delayed recoloring to establish the lower-bound order $2^k\sqrt{k/\log k}$. The greedy coloring argument of Pluh\'ar~\cite{Pluhar2009} isolates singly intersecting edge pairs as the obstruction to a successful vertex order. Cherkashin and Kozik~\cite{CK2015} obtain the same asymptotic order through a simpler random-greedy analysis, while Grill and Linzmayer~\cite{GL2024} exploit discrete permutation estimates and fixed vertex positions for small parameters.
+
+Our results improve the finite bounds for $5\le k\le12$ and give a uniform additive improvement for every $k\ge12$ (Figure~\ref{fig:hero_overview}). These regimes pose different challenges. At small $k$, a few edges can change which degree and intersection patterns survive a counting bound. A uniform theorem must instead turn structural information into slack that remains usable throughout an infinite parameter range.
+
+\paragraph{Pointwise bounds.}
+Theorem~\ref{thm:smallk} proves the eight bounds in Table~\ref{tab:small-results}. For $5\le k\le9$, the reference values are the bounds reported in Grill and Linzmayer~\cite[Theorem~1]{GL2024}. For $10\le k\le12$, they are certified evaluations of $B_{\mathrm{RS}}(k)+1$, where $B_{\mathrm{RS}}$ denotes the maximum integer edge budget accepted by our combination of the RS positive-association residual estimate and exact pair integral. Section~\ref{sec:uniform} defines this criterion precisely. The gains over these references are $3,3,3,4,5,27,30,31$ edges. All eight bounds apply to arbitrary finite simple hypergraphs.
+
+\paragraph{A uniform growing gain.}
+Theorem~\ref{thm:uniform} proves
+\[
+m(k)\ge B_{\mathrm{RS}}(k)+
+\left\lfloor\frac{\sqrt{B_{\mathrm{RS}}(k)}}{8(1+\log k)}\right\rfloor+1
+\qquad(k\ge12).
+\]
+Because Theorem~\ref{thm:uniform} also establishes $B_{\mathrm{RS}}(k)\ge 2^k$, the added integer satisfies $\Delta(k)\ge \lfloor 2^{k/2}/(8(1+\log k))\rfloor\ge 2$ (in particular $\Delta(32)\ge 1{,}834$ and $\Delta(64)>10^8$), growing exponentially in $k$ as a lower-order additive term that preserves the leading asymptotic order $2^k\sqrt{k/\log k}$ and constant. Appendix~\ref{app:comparison} compares the result to five explicit finite reference bounds, whose maximum is $B_{\mathrm{RS}}(k)+1$ throughout this range.
+
+The proofs share a principle: retain compatibility constraints from the \emph{same actual hypergraph} (Figure~\ref{fig:proof-routes}). In the uniform route, a counterexample with the fewest vertices must cover every pair of vertices, since identifying an uncovered pair would produce a smaller counterexample. This bounds the vertex count. A family of edges intersecting pairwise in one vertex then has a restricted size, giving a clique bound for the actual single-intersection graph. A graph-counting inequality turns it into a deficit of single-intersection pairs. The resulting saving absorbs extra edges while keeping the original accepting recoloring parameter.
+
+In the finite route, selected vertices are forced to specified positions of a random permutation. Their edge traces determine exact conditional probabilities. Incident edge pairs that must share more than one vertex cannot cause a greedy-coloring failure, so their contributions can be subtracted. Retaining the same bad pairs while changing lock layouts prevents separate worst-case choices from discarding useful shared constraints. Complete local classifications and exact certificates finish the remaining arithmetic.
+
+The uniform theorem has a complete original-statement proof in Lean~4, whereas the pointwise bounds combine mathematical reductions with finite arithmetic certificates. Section~\ref{sec:verification} details the verification interfaces, exact replay scopes, and formal audit statements that establish these conclusions.

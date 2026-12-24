@@ -1,0 +1,88 @@
+\section{Verification Interfaces and Reproduction}\label{app:reproduce}
+
+The commands below are run from the project root, the directory containing \path{formal/}, \path{context/}, and \path{paper-propertyb-20261106/}. The latter directory contains the manuscript evidence packet. Its three source maps, \path{evidence/GENERAL_FACTS.md}, \path{evidence/SMALL_K_FACTS.md}, and \path{evidence/AI_PROCESS_FACTS.md}, link each claim to the underlying source and execution records. Dependencies and inputs remain pinned; the replay launchers copy computational sources into isolated working directories.
+
+\subsection{Lean Interface and Original-Statement Audit}\label{sec:reproduce-lean}
+
+The principal export is
+\begin{center}
+\path{Aris4Math.General.RS.propertyB_of_general_growth_twelve}.
+\end{center}
+It is defined in \path{formal/Aris4Math/General/Growth/Twelve.lean}. The audit declaration
+\begin{center}
+\path{GeneralGrowthTwelveAudit.original_complete_statement}
+\end{center}
+in \path{formal/ReviewAuditGeneralGrowth12.lean} expands the accepted-budget maximum, exact integral and floor defining the gain. For every integer $k\ge12$, it states the existence of the maximal accepted integer $B$, proves $2^k\le B<k2^k$ and $\gain(k)\ge2$, and returns a Boolean coloring for arbitrary finite $V$ and $E:\operatorname{Finset}(\operatorname{Finset} V)$ satisfying the uniformity and edge-budget assumptions. A second audit statement gives the equivalent noncolorable edge-count bound.
+
+The project uses Lean~4.24.0 and the \texttt{mathlib} revision recorded in \path{formal/lake-manifest.json}. To use its existing local toolchain:
+\begin{lstlisting}
+export ELAN_HOME="$PWD/.tools/elan"
+export PATH="$ELAN_HOME/bin:$PATH"
+(
+  cd formal
+  lake build Aris4Math.General.Growth.Twelve
+  lake env lean ReviewAuditGeneralGrowth12.lean
+)
+\end{lstlisting}
+The explicit target matters: the default build still selects the earlier five-uniform theorem. The recorded cached build and original-statement audit both completed successfully. The audit outputs show dependency only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The companion README links the toolchain metadata, theorem types and execution records under \path{paper-propertyb-20261106/evidence/general/fresh-build-20261106/}.
+
+For the earlier $m(5)\ge34$ theorem, the corresponding target and audit are \path{Aris4Math.ThirtyThree.Main} and \path{ReviewAudit33.lean}. The later \path{Aris4Math/ThirtyFour/} directory is partial work toward $m(5)\ge35$; its assembly file is not an unconditional proof. Its precise branch status is recorded in \path{context/propertyb34/round02/PAUSE_CHECKPOINT_20261015.md}.
+
+\subsection{Finite Certificates and Their Coverage}\label{sec:reproduce-m5}
+
+The five-uniform proof is collected in \path{M5_GE35.md}. Its artifact inventory is \path{paper-propertyb-20261106/evidence/smallk/M5_CERTIFICATE_INDEX.json}. It covers $19$--$25$ vertices, including all degree branches; the mathematical selection and reduction arguments are part of the proof. The saved witnesses use four forms:
+\begin{itemize}[leftmargin=*,nosep]
+\item Direct layouts record trace counts, lock degrees and positions, capacities, quotas, and a rational bound. Exact checkers restore degrees and multiplicities and recompute the conditional probabilities.
+\item Bare or nested-quota witnesses recompute the appropriate minimum of the one-edge and pair bounds, with certified deletions where applicable.
+\item Shared-layout witnesses record rational mixture weights and nonnegative quota multipliers. Checkers recompute the probability coefficients and capacity penalties in the weak-duality inequality, including normalization and strictness.
+\item Unique-bad-slot certificates retain the actual pair data while averaging or choosing layouts.
+\end{itemize}
+The existing paper audit includes critical joint-certificate replays and all $45$ tenth-lock orbit certificates. This manuscript-preparation pass did not regenerate every five-uniform table. The inventory locates the files; the links alongside each branch in \path{M5_GE35.md} identify its actual input, residual list, witness and verifier. These branch-specific checks establish the finite statements used in Appendix~\ref{app:five}.
+
+\subsection{Executed Numerical Replays}\label{sec:reproduce-smallk}
+
+The portable launcher checks the already supplied inputs and writes separate logs. To preserve the manuscript's archived outputs, choose a new destination when rerunning:
+\begin{lstlisting}
+python3 -B context/collaborator-handoff-20261030/scripts/replay.py \
+  --case m6,m7,m8,m9,m12,m12-author \
+  --output /absolute/path/to/new-replay-directory
+
+python3 -B paper-propertyb-20261106/evidence/smallk/k10-k11-replay-20261106/run_bounded.py
+python3 -B paper-propertyb-20261106/evidence/smallk/k10-k11-replay-20261106/independent_checks.py
+
+.tools/math-python/bin/python -B context/propertyb-general/locks-vs-uniform-20261021/baselines/matched_baselines.py --verify
+.tools/math-python/bin/python -B context/propertyb-general/bridge-12-16-20261021/numeric_bridge.py --verify
+\end{lstlisting}
+The $k=10,11$ drivers write their logs alongside the copied scripts. The full driver has a combined $45$-second cap and limits numerical-library threads to one. It requires the complete copied dependency directory, including the certified probability kernel.
+
+All recorded numerical replays and baseline verifications completed successfully. The companion README and \path{evidence/smallk/REPLAY_SUMMARY.md} provide the execution logs and timing records. The following distinctions determine what was actually verified:
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textcolor{mrsinavy}{\textbf{Target}} & \textcolor{mrsinavy}{\textbf{Scope of the recorded replay}}\\
+\midrule
+$k=6$ & All used arithmetic branches, including the $44$-vertex endpoint; structural selection remains a mathematical argument.\\
+\rowcolor{mrsizebra} $k=7,8,9$ & Independent injection-probability recomputation of all $424$, $2{,}094$, $3{,}450$ types; associated domain, shared-vector, component-quota and decision-tree checks.\\
+$k=10,11$ & Complete original $2^{52}$-scaled calculations of $28{,}545$ and $70{,}472$ types, plus independent rational checks of the two tight boundary cases.\\
+\rowcolor{mrsizebra} $k=12$ & Complete original-implementation rerun of $664{,}355$ types and exact archived-row agreement; independent reconstruction of the full domain and trace data, with $20$ rational probability checks.\\
+Baselines & Accepted-budget witnesses and all-parameter rejection at the next budget; $226$, $260$, $292$ rational rejection intervals at $k=10,11,12$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The $k=12$ domain has $692$ vertex values and $9{,}869$ conditional third-lock parent branches. Domain reconstruction and complete original-code replay serve different purposes: neither enlarges the $20$-case independent probability sample. All executions used the same local machine; no second-machine replication is claimed.
+
+\subsection{Provenance of the AI Interventions}\label{sec:reproduce-ai}
+
+The evidence map \path{evidence/AI_PROCESS_FACTS.md} gives dated source locations, mathematical details and actual review scopes for Appendix~\ref{sec:ai-process}. Its four entries lead to:
+\begin{enumerate}[leftmargin=*,nosep]
+\item October~8 shared-pair notes \path{context/propertyb33/round01/large-math/AVERAGED_LOCK_ORDER.md} and the corresponding adaptive route, implementations and rational outputs. The averaging certificate and finite slot certificate are kept distinct.
+\item The matching-selection proof \path{context/propertyb34/round01/high-math/EIGHT_MATCHING_SELECTION.md}, its actual-input Lean interfaces, and the scoped Grok/Gemini review packet.
+\item The October~20/21 pause and \path{context/general-method-discussion-20261021/}, containing the human-selected scope, inventory, follow-up prompts and raw model corrections.
+\item The original-statement audit logs for the completed five-uniform and uniform theorems. Grok and Gemini statically reviewed the $k\ge17$ stage; Grok reviewed the final $k\ge12$ extension. The earlier Gemini review is not reassigned to the enlarged range.
+\end{enumerate}
+These records establish chronology and roles. The mathematical proofs, arithmetic outputs and Lean dependencies provide the corresponding theorem evidence.

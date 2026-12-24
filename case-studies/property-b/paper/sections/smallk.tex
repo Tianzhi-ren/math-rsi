@@ -1,0 +1,182 @@
+\section{Local Certificates for Small Uniformities}\label{sec:smallk}
+
+For small uniformities, we strengthen the greedy coloring method of
+Pluh\'ar~\cite{Pluhar2009} and Grill and Linzmayer~\cite{GL2024} by conditioning on the positions of
+vertices chosen from the hypergraph. These vertices, called \emph{locks},
+expose local edge intersections that the unconditioned estimate loses.
+We use this information both to subtract unavoidable noncritical edge
+pairs and to combine several layouts of the same locks.
+
+\begin{theorem}[Small-parameter lower bounds]\label{thm:smallk}
+For each $k\in\{5,\ldots,12\}$, every finite simple $k$-uniform hypergraph
+with at most $L_k-1$ edges has Property~B, where
+\[
+(L_5,\ldots,L_{12}) = (35,67,131,267,543,1112,2275,4664).
+\]
+Equivalently, $m(k)\ge L_k$.
+\end{theorem}
+
+The theorem allows arbitrary finite vertex sets and imposes no degree or
+codegree conditions. Relative to the comparisons in \cref{tab:small-results},
+the gains are $3,3,3,4,5,27,30,31$.
+The first five comparisons are the values reported by Grill and Linzmayer~\cite[Theorem~1]{GL2024};
+the last three use the evaluated reference budgets discussed in
+\cref{sec:verification}. The proof has three parts: reduce a hypothetical
+counterexample, select actual locks and classify their traces, and verify
+a strict coloring bound for every resulting case. The complete probability
+and counting arguments are in Appendix~\ref{app:local}; Section~\ref{app:five} gives the
+five-uniform branch proof.
+
+\subsection{From a Counterexample to a Conditional Coloring Bound}
+
+Fix $M=L_k-1$ and choose a counterexample with as few vertices as possible.
+If two vertices never occur in a common edge, identifying them preserves
+uniformity and lets every quotient coloring pull back. Thus this
+counterexample covers every vertex pair. Writing $v$ for its number of
+vertices and $\lambda(x,y)$ for pair codegrees gives
+\[
+(k-1)d(x)=\sum_{y\ne x}\lambda(x,y)\ge v-1,
+\qquad
+v\ceil{\frac{v-1}{k-1}}\le kM.
+\]
+A balanced random coloring eliminates the small vertex counts. For
+$k=5,M=34$, the union bound equals one at $v=17,18$; combining two
+monochromatic-edge events first subtracts a positive intersection and
+makes it strict. The remaining windows appear in
+\cref{tab:smallk-coverage}. Each permits padding to exactly $M$ distinct
+edges while preserving noncolorability (\cref{lem:counterexample-reduction}).
+
+Now process a vertex order with every vertex initially red, flipping a
+vertex blue when it ends a currently all-red edge. No red edge survives.
+If a blue edge $B$ survives, its earliest vertex $z$ was flipped by an edge
+$A$ ending there, so
+\begin{equation}\label{eq:single-overlap-obstruction}
+A\cap B=\{z\},\qquad \max A=z=\min B.
+\end{equation}
+Fix distinct actual vertices $x_1,\ldots,x_s$ at distinct order positions
+and uniformly permute the others. Let $\mu_T$ count all edges with exact
+lock trace $T\subseteq[s]$, including the empty trace. For each position
+$h$, let $A_h,B_h$ be the ending- and starting-edge probability sums, and
+$C_h$ the ordered-pair sum using the exact single-intersection sampling
+weight. If $D_h$ lower-bounds the weight of noncritical pairs already
+included in $C_h$, then
+\begin{equation}\label{eq:pointwise-failure-bound}
+\Prob(\mathrm{failure})
+\le U:=\sum_{h=1}^v\min\{A_h,B_h,C_h-D_h\}.
+\end{equation}
+The conditional weights in \cref{lem:cond-greedy} count the free positions
+on both sides jointly, without replacement. Hence $U<1$ supplies a
+successful order and a coloring of the whole hypergraph.
+
+This last point is useful when a smaller lock set already succeeds.
+Deleting a lock projects traces and adds multiplicities with the same
+image; all $M$ edges remain in the profile. A strict projected bound
+therefore colors the original hypergraph as well.
+
+\subsection{Unavoidable Intersections and Shared Layouts}
+
+Consider the edges through a lock $x_j$ that avoid a specified set $R$ of
+other locks. Deleting $x_j$ leaves $f$ distinct $(k-1)$-sets on at most
+$n=v-1-|R|$ vertices. If $Q$ unordered pairs of these sets intersect,
+incidence counting gives
+\[
+(k-1)f-n\le
+\sum_{\{L,L'\}}|L\cap L'|\le(k-2)Q.
+\]
+The resulting integer quota forces a minimum number of incident edge
+pairs to share another vertex. Such pairs cannot witness
+\eqref{eq:single-overlap-obstruction}, and their weight can be subtracted
+from $C_{p_j}$. The six- and eight-uniform proofs strengthen selected
+quotas using support bounds for components of the link intersection graph
+(\cref{lem:component-quota}).
+
+Different avoiding families overlap, so their deductions must respect
+one common bad-pair count vector. We place its coordinates in unordered
+trace-pair cells, with capacities $\binom{\mu_T}{2}$ or $\mu_T\mu_U$.
+The cell's cost is the sum of its two ordered-direction weights.
+Minimizing this cost under valid quotas gives a deletion lower bound;
+nonnegative rational quota multipliers give the finite weak-dual
+certificate in \cref{lem:weak-duality}.
+
+The same vector also persists when the lock positions change. For
+layouts $\ell$ and rational weights $\gamma_\ell\ge0$ summing to one,
+we certify an upper bound below one on
+$\sum_\ell\gamma_\ell U_\ell(z)$ for the actual vector $z$.
+At least one layout then succeeds. Their conditional probability spaces
+may differ: it is the underlying hypergraph and its bad pairs that are
+shared. This supplies stronger bounds than allowing each layout an
+unrelated worst-case allocation.
+
+To obtain the locks, total degree bounds the least-degree vertex and its
+unit-codegree neighbors. Repeating the degree argument in a common
+unit-neighbor pool supplies a third lock when the two-lock bound is
+insufficient. Near the upper vertex endpoints, an independent set in the
+conflict graph of low-degree vertices supplies several pairwise-unit
+locks (\cref{lem:lock-selection}). Their high traces partition the lock
+pairs into cliques. More general prescribed codegrees are handled by
+spending pair budgets recursively; actual extra vertices split existing
+trace counts. \Cref{lem:trace-recurrence} proves that these finite
+classifications contain every actual input.
+
+\subsection{A Representative Endpoint and Complete Coverage}
+
+The five-uniform endpoint illustrates how structural selection and finite
+certificates fit together. Suppose $v=25,M=34$. A degree-six vertex has
+codegree excess $4\cdot6-24=0$, so it is unit-codegree to every other
+vertex. If $r,t$ count vertices of degrees six and seven, then
+$r\ge5$ and $t\ge30-2r$. The non-unit graph on the sevens has maximum
+degree four. Greedy independent-set selection therefore produces nine
+unit locks with degrees $6^5 7^4$, $6^8 7$, or $6^9$.
+
+Their complete degree-labelled trace catalogues have $11\,692$, $840$,
+and $147$ orbits. Every profile in the first catalogue has a strict
+certificate, with maximum $12869/12870$. The other two leave only two
+and three residual profiles. Degree counts provide a tenth actual unit
+vertex of degree six or seven; all $45$ resulting extension orbits are
+strict. The first catalogue also proves a conditional nine-lock lemma
+without global pair coverage, which closes a branch at $v=24$ by adding
+an isolated vertex (\cref{lem:nine-lock-universal}).
+
+The intermediate five-uniform branches require additional arguments:
+an internally minimum-weight six-set controls codegree excess at
+$v=23$, and a minimum-weight three-partition supplies eight locks with a
+matching of non-unit pairs at $v=24$. Residual profiles are restrictions
+on every corresponding subset of the same hypergraph; incidence counts
+and matching contradictions exclude their simultaneous occurrence.
+These arguments, including all actual-vertex selections, are given in
+\cref{app:five}.
+
+\begin{table}[t]
+\caption{Complete vertex windows and local certificate coverage for
+\cref{thm:smallk}. Counts enumerate local inputs, not whole hypergraphs.
+The detailed degree branches and exact finite artifacts are given in
+Appendix~\ref{app:local} and Section~\ref{app:five}.}
+\label{tab:smallk-coverage}
+\centering\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}rrrrX@{}}
+\toprule
+\textcolor{mrsinavy}{\textbf{$k$}} & \textcolor{mrsinavy}{\textbf{$L_k$}} & \textcolor{mrsinavy}{\textbf{$M$}} & \textcolor{mrsinavy}{\textbf{$v$-window}} & \textcolor{mrsinavy}{\textbf{Complete regimes or final type counts}}\\
+\midrule
+5 &35&34&19--25&Minimum-degree and codegree splits; actual extensions and shared-layout certificates with up to ten locks.\\
+\rowcolor{mrsizebra} 6 &67&66&27--44&Zero-lock bounds; adaptive one- through five-lock branches; component quotas and actual-vertex replacements.\\
+7 &131&130&37--73&$17+337+64+6=424$ zero-, two- and three-lock types.\\
+\rowcolor{mrsizebra} 8 &267&266&47--120&$36+89+795+508+660+6=2094$ types, including six four-lock endpoint profiles.\\
+9 &543&542&57--195&$78+287+1629+480+976=3450$ leaves of the complete adaptive tree.\\
+\rowcolor{mrsizebra} 10&1112&1111&67--316&$141+588+8516+19300=28545$ zero- through three-lock types.\\
+11&2275&2274&79--500&$254+1315+23409+45494=70472$ zero- through three-lock types.\\
+\rowcolor{mrsizebra} 12&4664&4663&91--782&$407+3914+94640+489700+75694=664355$ types; fixed adaptive/uniform split at $693/694$.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For the larger small parameters, low-order locks already suffice for
+most of the domain; the full regime counts are in
+\cref{tab:smallk-coverage}. For $k=12$, the adaptive branches cover every actual minimum degree and unit-partner degree, while the final interval uses a uniform three-lock selection. Each count comes with a proved selection
+rule, an exhaustive local domain and a strict numerical bound.
+The rational computations for $k\le9$ and outward-rounded integer
+certificates for $k=10,11,12$ are described in
+\cref{sec:verification}. Together with the reduction and the successful
+greedy-order implication, they complete \cref{thm:smallk}.
+

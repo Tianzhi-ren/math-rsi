@@ -11,7 +11,12 @@ const HE_V6_TIME = 11180;
 const Q7_FULL_TIME = 12600;
 const HE_V7_TIME = 12900;
 const ECC_V8_TIME = 14600;
-const AJT_V8_TIME = 15200;
+const AJT_V8_TIME = 16800;
+const DD_DEC_TIME = 17400;
+const ECC_251_TIME = 17700;
+const Q7_DEC_TIME = 18150;
+const DD_PAPER = REPO + 'case-studies/degree-diameter/paper/main.pdf';
+const Q7_PAPER = REPO + 'papers/ruskey-savage-q6-q7-20261220.pdf';
 const AJT_PAPER = REPO + 'case-studies/ajt/paper.pdf';
 const AJT_LEAN = GH + '/blob/main/case-studies/ajt/formal/README.md';
 const AJT_CASE = GH + '/blob/main/case-studies/ajt/README.md';
@@ -39,26 +44,26 @@ const CASES = [
   { id: 'pb', short: 'Property B', title: 'Stronger guarantees for hypergraph coloring',
     status: 'Uniform k ≥ 12 theorem in Lean · small k scoped per parameter',
     read: REPO + 'case-studies/property-b/index.html', plugin: GH + '/tree/main/plugins/propertyb',
-    quant: () => `<div class="qrow">${[35,67,131,267,543,1112,2275,4664].map((v,i)=>`<span><b>${v}</b><i>k = ${i+5}</i></span>`).join('')}</div><p class="qnote">Lower bounds on m(k), plus a uniform gain for every k ≥ 12.</p>` },
-  { id: 'ecc', short: 'ECC', title: () => t >= ECC_V8_TIME ? '251 stronger binary codes & 13 exact distances' : 'From three exact code distances to four',
-    status: () => t >= ECC_V8_TIME ? 'v8 + 2026-12-18 report · 191 Tier-1 / 60 Tier-2 · 2 pending upper bounds' : 'Exact distances · 45/11 remains open',
-    read: () => t >= ECC_V8_TIME ? ECC_251_PAPER : ECC_PAPER,
-    readLabel: () => t >= ECC_V8_TIME ? '251-bound report (PDF) ↗' : null,
-    readLanguage: () => t >= ECC_V8_TIME ? 'EN' : null,
+    quant: () => `<div class="qrow">${[35,67,131,267,543,1112,2275,4664].map((v,i)=>`<span><b>${v}</b><i>k = ${i+5}</i></span>`).join('')}</div><p class="qnote">Lower bounds on m(k), plus a uniform gain for every k ≥ 12.</p><p class="qnote">Explicit lower-order gain: at least 2 for every k ≥ 12 and more than 100 million at k = 64, from the closed-form floor in the uniform theorem.</p><p class="p-links"><a href="../../../case-studies/property-b/paper/paper-propertyb-mathrsi.pdf">Property B report (PDF) ↗</a></p>` },
+  { id: 'ecc', short: 'ECC', title: () => t >= ECC_251_TIME ? '251 stronger binary codes & 13 exact distances' : t >= ECC_V8_TIME ? '18 stronger codes & 13 exact distances' : 'From three exact code distances to four',
+    status: () => t >= ECC_251_TIME ? 'v8 + 2026-12-18 report · 191 Tier-1 / 60 Tier-2 · 2 pending upper bounds' : t >= ECC_V8_TIME ? 'Fixed v8 · 18 constructions · 2 pending upper bounds' : 'Exact distances · 45/11 remains open',
+    read: () => t >= ECC_251_TIME ? ECC_251_PAPER : t >= ECC_V8_TIME ? 'ecc-intervals.html' : ECC_PAPER,
+    readLabel: () => t >= ECC_251_TIME ? '251-bound report (PDF) ↗' : null,
+    readLanguage: () => t >= ECC_251_TIME ? 'EN' : null,
     plugin: GH + '/tree/main/plugins/ecc',
-    quant: () => t >= ECC_V8_TIME ? `<div class="qrow"><span><b>251</b><i>improved lower bounds</i></span><span><b>32</b><i>new upper-bound deductions</i></span><span><b>13</b><i>settled optimal distances</i></span></div><p class="qnote">In v8, MathRSI took settled optimal distances from 4 to 13 (+ 2 pending) and shipped 18 constructive lower bounds. On 2026-12-18, graded Construction X, parity extensions, and shared-check puncturing expanded that constructive ledger to 251 improved bounds (72 ≤ n ≤ 240, 191 Tier-1 standalone / 60 Tier-2 Duplichan-conditional, +37 by +2 vs. Ext., 0/251 cyclic-attainable), subsuming all 18 v8 settings. <a href="ecc-intervals.html">v8 57-entry ledger ↗</a> · <a href="${ECC_PAPER}">Five-parameter paper (PDF) ↗</a></p>` : `<p class="q-closed">${t >= 3400 ? '4' : '3'} exact optimal distances</p><div class="qrow">${[['43,10','16'],['44,10','17'],['44,11','16'],...(t >= 3400 ? [['42,16','12']] : [])].map(([p,v])=>`<span><b>${v}</b><i>d₂(${p})</i></span>`).join('')}<span class="open"><b>16–17</b><i>d₂(45,11) · open</i></span></div><p class="qnote">For each code length n and dimension k, d₂(n,k) is the largest achievable minimum distance. “Exact” means a construction meets the upper bound. ${t >= 3400 ? 'The fourth value, d₂(42,16)=12, applies a published 2020 theorem.' : 'The original exclusion fixes the three values shown.'}</p>` },
+    quant: () => t >= ECC_251_TIME ? `<div class="qrow"><span><b>251</b><i>improved lower bounds</i></span><span><b>32</b><i>new upper-bound deductions</i></span><span><b>13</b><i>settled optimal distances</i></span></div><p class="qnote">In v8, MathRSI took settled optimal distances from 4 to 13 (+ 2 pending) and shipped 18 constructive lower bounds. On 2026-12-18, graded Construction X, parity extensions, and shared-check puncturing expanded that constructive ledger to 251 improved bounds (72 ≤ n ≤ 240, 191 Tier-1 standalone / 60 Tier-2 Duplichan-conditional, +37 by +2 vs. Ext., 0/251 cyclic-attainable), subsuming all 18 v8 settings. <a href="ecc-intervals.html">v8 57-entry ledger ↗</a> · <a href="${ECC_PAPER}">Five-parameter paper (PDF) ↗</a></p>` : t >= ECC_V8_TIME ? `<div class="qrow"><span><b>18</b><i>constructive lower bounds</i></span><span><b>32</b><i>new upper-bound deductions</i></span><span><b>13</b><i>settled optimal distances</i></span></div><p class="qnote">Fixed v8: eighteen generator matrices and nine newly settled optima. Two proposed upper bounds await acceptance.</p>` : `<p class="q-closed">${t >= 3400 ? '4' : '3'} exact optimal distances</p><div class="qrow">${[['43,10','16'],['44,10','17'],['44,11','16'],...(t >= 3400 ? [['42,16','12']] : [])].map(([p,v])=>`<span><b>${v}</b><i>d₂(${p})</i></span>`).join('')}<span class="open"><b>16–17</b><i>d₂(45,11) · open</i></span></div><p class="qnote">For each code length n and dimension k, d₂(n,k) is the largest achievable minimum distance. “Exact” means a construction meets the upper bound. ${t >= 3400 ? 'The fourth value, d₂(42,16)=12, applies a published 2020 theorem.' : 'The original exclusion fixes the three values shown.'}</p>` },
   { id: 'dd', short: 'Degree–Diameter', title: 'Our best constructions by setting',
-    status: () => t >= DD_TIME ? 'Four showcased settings · D5 end-to-end Lean open' : t >= 6750 ? 'New (10,4) result produced with MathRSI v2 + DD' : 'Three dated table comparisons from earlier research',
+    status: () => t >= DD_DEC_TIME ? '12 later constructions · dated comparisons' : t >= DD_TIME ? 'Four showcased settings · D5 end-to-end Lean open' : t >= 6750 ? 'New (10,4) result produced with MathRSI v2 + DD' : 'Three dated table comparisons from earlier research',
     read: () => t >= DD_TIME ? 'dd-latest.html' : 'dd-10-4.html', plugin: GH + '/tree/main/plugins/degree-diameter',
-    quant: () => t >= DD_TIME ? `<div class="qlist">${[['(10,4)','','2,567'],['(11,5)','37,631','37,632'],['(12,5)','42,402','42,433'],['(16,4)','','16,416']].map(([p,a,b])=>`<div${a ? ' class="is-new"' : ''}><i>${p}</i><span class="prev">${a}</span><span>${a ? '→' : ''}</span><b>${b}</b></div>`).join('')}</div><p class="qnote">D5 local increases: (11,5) +1; (12,5) +31.</p><p class="qnote">D5 Comellas comparison, 2026-11-16: (11,5) 37,631 → 37,632 (+1); (12,5) 42,352 → 42,433 (+81).</p><p class="qnote">Latest D5 run: v4 + local updates → v5 main maintenance.</p>` : `<div class="qlist">${[...(t >= 6750 ? [['(10,4)','2,566','2,567',true]] : []),['(11,5)','37,628','37,631'],['(12,5)','42,342','42,402'],['(16,4)','16,384','16,416']].map(([p,a,b,n])=>`<div${n ? ' class="is-new"' : ''}><i>${p}</i><span class="prev">${a}</span><span>→</span><b>${b}</b></div>`).join('')}</div><p class="qnote">${t >= 6750 ? 'Comellas comparisons rechecked 2026-11-05. Historical catalogue: 163 graphs / 44 parameter pairs / 49 concrete-graph Lean instances.' : 'Comellas comparisons rechecked 2026-11-05. Earlier catalogue: 153 graphs / 43 parameter pairs / 47 concrete-graph Lean instances.'}</p>` },
+    quant: () => t >= DD_DEC_TIME ? `<div class="qlist"><div><i>(10,4)</i><span></span><span></span><b>2,567</b></div><div><i>(11,5)</i><span></span><span></span><b>37,632</b></div><div><i>(12,5)</i><span></span><span></span><b>42,438</b></div><div><i>(16,4)</i><span></span><span></span><b>16,416</b></div><div><i>(15,6)</i><span></span><span></span><b>1,428,363</b></div></div><p class="qnote">12 follow-up constructions; nine appear in the 8 December table history.</p><p class="qnote">Our (12,5) construction grew from 42,433 to 42,438 (+5); the 22 November table entry was 42,352 (+86).</p><p class="qnote">Six diameter-six constructions include 1,428,363 vertices at (15,6).</p><p class="p-links"><a href="dd-latest.html">All dated settings ↗</a><a href="${DD_PAPER}">DD preprint (PDF) ↗</a></p>` : t >= DD_TIME ? `<div class="qlist">${[['(10,4)','','2,567'],['(11,5)','37,631','37,632'],['(12,5)','42,402','42,433'],['(16,4)','','16,416']].map(([p,a,b])=>`<div${a ? ' class="is-new"' : ''}><i>${p}</i><span class="prev">${a}</span><span>${a ? '→' : ''}</span><b>${b}</b></div>`).join('')}</div><p class="qnote">D5 local increases: (11,5) +1; (12,5) +31.</p><p class="qnote">D5 Comellas comparison, 2026-11-16: (11,5) 37,631 → 37,632 (+1); (12,5) 42,352 → 42,433 (+81).</p><p class="qnote">Latest D5 run: v4 + local updates → v5 main maintenance.</p>` : `<div class="qlist">${[...(t >= 6750 ? [['(10,4)','2,566','2,567',true]] : []),['(11,5)','37,628','37,631'],['(12,5)','42,342','42,402'],['(16,4)','16,384','16,416']].map(([p,a,b,n])=>`<div${n ? ' class="is-new"' : ''}><i>${p}</i><span class="prev">${a}</span><span>→</span><b>${b}</b></div>`).join('')}</div><p class="qnote">${t >= 6750 ? 'Comellas comparisons rechecked 2026-11-05. Historical catalogue: 163 graphs / 44 parameter pairs / 49 concrete-graph Lean instances.' : 'Comellas comparisons rechecked 2026-11-05. Earlier catalogue: 153 graphs / 43 parameter pairs / 47 concrete-graph Lean instances.'}</p>` },
   { id: 'e86', short: 'Erdős 86', title: () => t >= E86_V6_TIME ? 'Finite and asymptotic bounds for C₄-free cubes' : 'A tighter ceiling for square-free hypercube graphs',
     status: () => t >= E86_V6_TIME ? 'Computer-assisted bounds · no Lean' : 'Exact certificate · no Lean',
     read: () => t >= E86_V6_TIME ? 'erdos-86-latest.html' : REPO + 'plugins/hypercube-extremal/archive/source/START_HERE.html', plugin: GH + '/tree/main/plugins/hypercube-extremal',
     quant: () => t >= E86_V6_TIME ? `<div class="qrow"><span><b>304</b><i>Q₇ · ≤304 source</i></span><span><b>682–683</b><i>Q₈ · 682 open</i></span><span><b>≤ 0.5912405943</b><i>Q∞ (T3)</i></span></div><p class="qnote">Q₇: 304-edge construction verified; 304 upper bound as reported in the source package, not re-verified in this pass. Q₈: four 682-edge constructions + Theorem B (refereeing pending). Q∞: T3 and T4 ≤ 0.5912405942 proved. Limit 1/2 remains open.</p>` : `<div class="qbig"><span class="prev">0.60318</span><span>→</span><b>≤ 0.59155154</b></div><p class="qnote">Asymptotic edge density of C₄-free subgraphs of Qₙ; the conjectured 1/2 remains open.</p>` },
   { id: 'q6', short: 'Ruskey–Savage', title: () => t >= Q7_FULL_TIME ? 'Every matching in Q₇ extends' : t >= Q7_TIME ? 'From Q₆ to dense Q₇ matchings' : 'Every matching in Q₆ extends to a Hamilton cycle',
-    status: () => t >= Q7_FULL_TIME ? 'Full author working proof · external review pending' : t >= Q7_E16_TIME ? 'Q₇ ≥56-edge theorem (E16) · full Q₇ open' : t >= Q7_TIME ? 'Q₇ ≥57-edge theorem · full Q₇ open' : 'Computational proof · refereeing pending',
+    status: () => t >= Q7_DEC_TIME ? '20 December report · exact maximal-matching minimum · review pending' : t >= Q7_FULL_TIME ? 'Full author working proof · external review pending' : t >= Q7_E16_TIME ? 'Q₇ ≥56-edge theorem (E16) · full Q₇ open' : t >= Q7_TIME ? 'Q₇ ≥57-edge theorem · full Q₇ open' : 'Computational proof · refereeing pending',
     read: () => t >= Q7_TIME ? 'q7.html' : REPO + 'plugins/hypercube-hamilton/archive/source/Ruskey-Savage_Q6_研究报告.html', plugin: GH + '/tree/main/plugins/hypercube-hamilton',
-    quant: () => `${t >= Q7_FULL_TIME ? '<div class="qbig"><b>Q₇ · every matching</b></div><p class="qnote">128 vertices; every matching size, including empty and perfect matchings. Full R7 author working proof accepted in the source project on 2026-11-19; external peer review pending, no Lean. Run: v3 (local adaptation) → v6 main follow-up.</p><a href="q7.html">Q7 result & methods ↗</a><p class="p-eye">Q₆ evidence</p>' : t >= Q7_E16_TIME ? '<div class="qbig"><b>Q₇ · ≥56 edges</b></div><p class="qnote">128 vertices; complete E16 across all 16-hole classes μ ∈ {0,1,2,3,4}. Run: v3 (local adaptation) → informs v5 & v6. Matchings with ≤55 edges and full Q₇ remain open.</p><a href="q7.html">Q7 result & methods ↗</a><p class="p-eye">Q₆ evidence</p>' : t >= Q7_TIME ? '<div class="qbig"><b>Q₇ · ≥57 edges</b></div><p class="qnote">128 vertices; every prescribed edge retained. Run: v3 (local adaptation) → informs v5. Full Q₇ remains open.</p><a href="q7.html">Q7 result & methods ↗</a><p class="p-eye">Q₆ evidence</p>' : ''}<div class="qrow"><span><b>64</b><i>vertices</i></span><span><b>1024</b><i>forests</i></span><span><b>1024</b><i>rank</i></span></div><p class="qnote">The prescribed-endpoint P₆ path theorem and published lifting results cover matchings using ≤ 6 directions in any dimension.</p>` },
+    quant: () => `${t >= Q7_DEC_TIME ? `<div class="qbig"><b>47</b></div><p class="qnote">The minimum size of an inclusion-maximal matching in Q₇ is exactly 47.</p><p class="qnote">With exactly two or four uncovered vertices in any Qₙ (n ≥ 2), an uncovered root can reach any opposite-parity target along a Hamilton path retaining the matching.</p><p class="qnote">Every matching in Q₇ extends; the earlier full R7 working proof is retained.</p><p class="p-links"><a href="q7.html">Q7 result & methods ↗</a><a href="${Q7_PAPER}">Q6/Q7 report (PDF) ↗</a></p><p class="p-eye">Q₆ evidence</p>` : t >= Q7_FULL_TIME ? '<div class="qbig"><b>Q₇ · every matching</b></div><p class="qnote">128 vertices; every matching size, including empty and perfect matchings. Full R7 author working proof accepted in the source project on 2026-11-19; external peer review pending, no Lean. Run: v3 (local adaptation) → v6 main follow-up.</p><a href="q7.html">Q7 result & methods ↗</a><p class="p-eye">Q₆ evidence</p>' : t >= Q7_E16_TIME ? '<div class="qbig"><b>Q₇ · ≥56 edges</b></div><p class="qnote">128 vertices; complete E16 across all 16-hole classes μ ∈ {0,1,2,3,4}. Run: v3 (local adaptation) → informs v5 & v6. Matchings with ≤55 edges and full Q₇ remain open.</p><a href="q7.html">Q7 result & methods ↗</a><p class="p-eye">Q₆ evidence</p>' : t >= Q7_TIME ? '<div class="qbig"><b>Q₇ · ≥57 edges</b></div><p class="qnote">128 vertices; every prescribed edge retained. Run: v3 (local adaptation) → informs v5. Full Q₇ remains open.</p><a href="q7.html">Q7 result & methods ↗</a><p class="p-eye">Q₆ evidence</p>' : ''}<div class="qrow"><span><b>64</b><i>vertices</i></span><span><b>1024</b><i>forests</i></span><span><b>1024</b><i>rank</i></span></div><p class="qnote">The prescribed-endpoint P₆ path theorem and published lifting results cover matchings using ≤ 6 directions in any dimension.</p>` },
   { id: 'he', short: 'Happy Ending', title: () => t >= HE_V7_TIME ? 'Signotope capacities and planar bounds across m = 7–10' : t >= HE_V6_TIME ? 'Signotope capacities and m = 7–9 thresholds' : 'A tighter upper bound for convex heptagons',
     status: () => t >= HE_V7_TIME ? 'Bounded macOS replay passed · mathematical review pending' : t >= HE_V6_TIME ? 'Replayed duals/DRAT · assembly review pending' : '75/76/77 working manuscripts · independent review pending',
     read: () => t >= HE_V6_TIME ? 'happy-ending-latest.html' : REPO + 'case-studies/happy-ending/n7-20261103/START_HERE.html', plugin: GH + '/tree/main/plugins/happy-ending',
@@ -117,10 +122,14 @@ const MS = [
   {"c": "q6", "v": 7, "intake": true, "k": "result", "e": "drop", "t": 12600, "tag": "Q₇ · full R7 author working proof", "text": "Every ordinary short-edge matching in Q₇, including empty and perfect matchings, extends to a 128-vertex Hamilton cycle retaining all its edges. E36 covers ≥46 edges; double counting gives ≥45 for maximal matchings, and E38 excludes exactly 45; add free edges to reach a maximal matching. Source acceptance: 2026-11-19, sound-modulo-imports / same-family / provisional; external review pending, no Lean. Run: v3 local adaptation → v6 main follow-up, 2026-11-20."},
   {"c": "q6", "v": 7, "intake": true, "k": "evidence", "e": "grow", "t": 12800, "tag": "E38 local C++ recomputation", "text": "Two original C++ programs run on Mac: 35,360 legal single faces and 18,237,120 ordered face pairs; zero pairs satisfy the directional necessary conditions for a maximal 45-edge matching. Some large older-layer certificates are omitted; the full imported proof chain was not replayed end to end."},
   {"c": "he", "v": 7, "intake": true, "k": "draft", "e": "drop", "t": HE_V7_TIME, "tag": "Same-input sector deficits", "text": "Working ES(7) ≤ 77 unchanged; ES(8) ≤ 294 versus Schroeder 319, ES(9) ≤ 1100 versus previous working 1148, ES(10) ≤ 3980. Bounded macOS finite replay passed; independent mathematical review pending, no Lean."},
-  {"c": "ajt", "v": 8, "maintenance": true, "k": "result", "e": "grow", "tag": "All primes p ≥ 5 through dimension 13", "text": "For every prime p ≥ 5 and invertible n × n matrix A with n ≤ 13, there is a vector x with every coordinate of both x and Ax nonzero. TCSExam reported the five-element result through dimension 9. The paper now proves dimensions 10–13, with colleague contributions for 12 and 13. For p ≥ 7, Yu’s bound and later work already cover the range through dimension 13.", "t": AJT_V8_TIME},
-  {"c": "ajt", "v": 8, "maintenance": true, "k": "evidence", "e": "grow", "tag": "Full Lean ≤ 12; conditional certificate at 13", "text": "The dimension-13 mathematical proof combines the written no-weight-seven lemma with a checked integer certificate. Lean verifies the certificate implication conditional on that lemma; it is not yet an end-to-end Lean proof for dimension 13.", "t": AJT_V8_TIME + 200},
-  {"c": "ajt", "v": 8, "maintenance": true, "k": "open", "e": "fade", "tag": "General F₅ dimension 14 remains open", "text": "Over F₅, dimension 13 has a mathematical proof and a checked integer certificate. Full Lean covers n ≤ 12; at n = 13 the Lean certificate step assumes the written no-weight-seven lemma. Affine matrices through 13 and symmetric matrices through 27 inherit this paper/conditional status. General dimension 14 remains open. Exact rational tables in dimensions 12 and 16 show the limits of the specified unmarked real-valued relaxation; they are not counterexamples to the AJT conjecture.", "t": AJT_V8_TIME + 400},
-  {"c": "ecc", "v": 8, "maintenance": true, "k": "result", "e": "grow", "bound": "lower", "tag": "251 improved lower bounds (72 ≤ n ≤ 240)", "text": "2026-12-18 report: graded Construction X, parity extensions, and shared-check puncturing establish 251 improved lower bounds across 72 ≤ n ≤ 240, 16 ≤ k ≤ 113 (191 Tier-1 standalone including all 37 +2 jumps over the external baseline; 60 Tier-2 conditional on Duplichan’s cyclic database; 8 pending candidates excluded), with four fixed-interface optimality theorems (μ = 4, μ = 23, m = 17, m = 15) and a 0/251 cyclic non-attainability census. Subsumes the 18 v8 lower bounds (retaining 15 and raising [76,45], [77,46], [79,47] from 11 to 12). No Lean formalization for this 251-bound report.", "t": AJT_V8_TIME + 500}
+  {"c": "ajt", "v": 9, "maintenance": true, "k": "result", "e": "grow", "tag": "All primes p ≥ 5 through dimension 13", "text": "For every prime p ≥ 5 and invertible n × n matrix A with n ≤ 13, there is a vector x with every coordinate of both x and Ax nonzero. TCSExam reported the five-element result through dimension 9. The paper now proves dimensions 10–13, with colleague contributions for 12 and 13. For p ≥ 7, Yu’s bound and later work already cover the range through dimension 13.", "t": AJT_V8_TIME},
+  {"c": "ajt", "v": 9, "maintenance": true, "k": "evidence", "e": "grow", "tag": "Full Lean ≤ 12; conditional certificate at 13", "text": "The dimension-13 mathematical proof combines the written no-weight-seven lemma with a checked integer certificate. Lean verifies the certificate implication conditional on that lemma; it is not yet an end-to-end Lean proof for dimension 13.", "t": AJT_V8_TIME + 200},
+  {"c": "ajt", "v": 9, "maintenance": true, "k": "open", "e": "fade", "tag": "General F₅ dimension 14 remains open", "text": "Over F₅, dimension 13 has a mathematical proof and a checked integer certificate. Full Lean covers n ≤ 12; at n = 13 the Lean certificate step assumes the written no-weight-seven lemma. Affine matrices through 13 and symmetric matrices through 27 inherit this paper/conditional status. General dimension 14 remains open. Exact rational tables in dimensions 12 and 16 show the limits of the specified unmarked real-valued relaxation; they are not counterexamples to the AJT conjecture.", "t": AJT_V8_TIME + 400},
+  {"c": "ecc", "v": 9, "maintenance": true, "k": "result", "e": "grow", "bound": "lower", "tag": "251 improved lower bounds (72 ≤ n ≤ 240)", "text": "2026-12-18 report: graded Construction X, parity extensions, and shared-check puncturing establish 251 improved lower bounds across 72 ≤ n ≤ 240, 16 ≤ k ≤ 113 (191 Tier-1 standalone including all 37 +2 jumps over the external baseline; 60 Tier-2 conditional on Duplichan’s cyclic database; 8 pending candidates excluded), with four fixed-interface optimality theorems (μ = 4, μ = 23, m = 17, m = 15) and a 0/251 cyclic non-attainability census. Subsumes the 18 v8 lower bounds (retaining 15 and raising [76,45], [77,46], [79,47] from 11 to 12). No Lean formalization for this 251-bound report.", "t": ECC_251_TIME},
+  {"c": "dd", "v": 9, "maintenance": true, "k": "result", "e": "grow", "t": DD_DEC_TIME, "tag": "12 later degree–diameter constructions", "text": "12 follow-up constructions; nine appear in the 8 December table history. Our (12,5) construction grew from 42,433 to 42,438 (+5); the 22 November table entry was 42,352 (+86). Six diameter-six constructions include 1,428,363 vertices at (15,6)."},
+  {"c": "dd", "v": 9, "maintenance": true, "k": "evidence", "e": "grow", "t": DD_DEC_TIME + 200, "tag": "Rebuilds and distance certificates", "text": "The preprint records distance checks and Lean import logs with different scopes. At (15,6), the checked source and 844 affected old roots plus two new roots cover all final pairs. The 42,438-vertex extension inherits old distances and checks each new vertex; no complete Lean proof is claimed for that extension."},
+  {"c": "q6", "v": 9, "maintenance": true, "k": "result", "e": "grow", "t": Q7_DEC_TIME, "tag": "Exact maximal-matching minimum · 47", "text": "The minimum size of an inclusion-maximal matching in Q₇ is exactly 47. The 20 December report gives a combinatorial proof of the exact minimum, with an attaining matching, and computer-assisted finite classifications for path and cycle extension. External peer review is pending; no new replay package or Lean formalization accompanies this report."},
+  {"c": "q6", "v": 9, "maintenance": true, "k": "result", "e": "grow", "t": Q7_DEC_TIME + 220, "tag": "Hamilton paths with two or four uncovered vertices", "text": "With exactly two or four uncovered vertices in any Qₙ (n ≥ 2), an uncovered root can reach any opposite-parity target along a Hamilton path retaining the matching."}
 ];
 const isOutcome = m => m.k === 'result' || m.k === 'draft';
 const CALLOUTS = [
@@ -142,7 +151,10 @@ const CALLOUTS = [
   {"c": "he", "v": 6, "t": 11180, "row": 2, "kind": "delta", "value": "N(8,6,6) ≤ 61 · ES(9) ≤ 1148", "detail": "m = 7–9 working · Run: v3"},
   {"c": "q6", "v": 7, "t": 12600, "row": 0, "kind": "delta", "value": "Q₇ · every matching", "detail": "v6 main result → v7 method intake"},
   {"c": "he", "v": 7, "t": HE_V7_TIME, "row": 1, "kind": "delta", "value": "ES(8) ≤ 294 · ES(9) ≤ 1100", "value2": "ES(10) ≤ 3980", "detail": "Working manuscripts · review pending"},
-  { c:'ajt', v:8, t:AJT_V8_TIME, row:1, kind:'intro', value:'9 → 13 dimensions over F₅', detail:'For every invertible A, choose x so', detail2:'that x and Ax have no zero entries' }
+  { c:'ajt', v:9, t:AJT_V8_TIME, row:0, kind:'intro', value:'9 → 13 dimensions over F₅', detail:'For every invertible A, choose x so', detail2:'that x and Ax have no zero entries' },
+  {"c": "dd", "v": 9, "t": DD_DEC_TIME, "row": 1, "kind": "delta", "value": "12 later constructions", "detail": "9 listed on 8 December", "value2": "(15,6) 1,428,363"},
+  {"c": "ecc", "v": 9, "t": ECC_251_TIME, "row": 2, "kind": "delta", "value": "251 lower bounds", "detail": "191 standalone · 60 conditional"},
+  {"c": "q6", "v": 9, "t": Q7_DEC_TIME, "row": 3, "kind": "delta", "value": "Q₇ · 47-edge minimum", "detail": "Exact maximal-matching size"}
 ];
 
 const VERS = [
@@ -287,12 +299,62 @@ const VERS = [
     "pluginNote": "Q7 maximal completion; Happy Ending same-input sector budgets.",
     "sum": "Full Q7 R7 was already received in v6 main maintenance; v7 distills its terminal-completion method. Happy Ending retains ES(7) ≤ 77 and adds working ES(8) ≤ 294 (Schroeder comparator 319), ES(9) ≤ 1100 (previous working 1148), and ES(10) ≤ 3980. Bounded macOS finite replay passed; independent mathematical review pending, no Lean."
   },
-  { tag:'v8', state:'Current', name:'Constructions, exclusions & exact closures',
-    base:[["Carry witnesses and test rejection paths", 'ecc', "Carry verified constructions through transformations and independently exercise rarely triggered rejection branches."], ['Propagate exclusions with exact premises', 'ecc', 'Derive upper bounds from published exclusions while preserving each theorem’s precise assumptions.'], ["Test the first open dimension", 'ajt', "Use exact counterexample tables to test a statistical relaxation before scaling it; recover a missing common constraint when the table still permits failure."]],
-    fullBase:['Carry constructive witnesses through transformations; deduplicate each setting by its strongest verified bound.', 'Independently test rarely triggered rejection branches, rather than relying on successful runs alone.', 'Propagate published upper exclusions with exact premises; separate established results from source-pending claims.', "v8 main follow-up · 2026-11-27: test exact counterexample tables at the first open dimension; if products preserve the obstruction, recover missing shared structure before extending the same relaxation."],
-    plug:[['deep','ECC','ecc'],['deep','AJT · ECC methods','ajt'],['note','Other 5 domains retained']],
-    pluginNote:"Seven research cases; AJT deepens the shared Base and ECC graph-code methods.",
-    sum:'MathRSI went from four settled code distances to thirteen. This round alone settled nine by matching known codes with tighter upper bounds. New constructions improved the lower bound at 18 other settings. Two further upper bounds await final acceptance. Main follow-ups: the 2026-12-02 AJT preprint proves all prime fields p ≥ 5 through dimension 13 (full Lean ≤ 12; conditional integer certificate step at 13 assuming the written weight-7 lemma; colleague supplements for 12 and 13), and the 2026-12-18 ECC report establishes 251 improved binary-code lower bounds across 72 ≤ n ≤ 240 (191 Tier-1 standalone, 60 Tier-2 conditional, +37 by +2 vs. Ext., subsuming the 18 v8 lower bounds). The fixed v8 release remains unchanged; v9+ is future work.' },
+  { tag:'v8', state:'Release', name:'Constructions, exclusions & exact closures',
+    base:[["Carry witnesses and test rejection paths", 'ecc', "Carry verified constructions through transformations and independently exercise rarely triggered rejection branches."], ['Propagate exclusions with exact premises', 'ecc', 'Derive upper bounds from published exclusions while preserving each theorem’s precise assumptions.']],
+    fullBase:['Carry constructive witnesses through transformations; deduplicate each setting by its strongest verified bound.', 'Independently test rarely triggered rejection branches, rather than relying on successful runs alone.', 'Propagate published upper exclusions with exact premises; separate established results from source-pending claims.'],
+    plug:[['deep','ECC','ecc'],['note','Other 5 domains retained']],
+    sum:"Fixed v8: eighteen new constructive settings, 32 upper-bound deductions and nine newly settled exact distances. Two proposed upper bounds await acceptance." },
+  {
+  "tag": "v8.1",
+  "state": "Current",
+  "name": "Research follow-ups & sharper verification",
+  "base": [
+    [
+      "Escape competing repairs",
+      "dd",
+      "Trace the shared resource behind recurring failures, then change the blocking choice and dependent assignments together."
+    ],
+    [
+      "Use surviving obstructions",
+      "q6",
+      "Choose the next proof gate from actual remaining failures; reserve costly checks for the residual domain."
+    ],
+    [
+      "Verify only provably affected inputs",
+      "dd",
+      "Prove which obligations a local edit can change, reuse the verified remainder and check every affected and new input."
+    ]
+  ],
+  "fullBase": [
+    "v8 main follow-up · 2026-11-27: test exact counterexample tables at the first open dimension; if products preserve the obstruction, recover missing shared structure before extending the same relaxation.",
+    "Use a concrete conflict to identify a frozen choice; try a coupled change without dropping original constraints.",
+    "Choose the next proof gate using surviving obstructions; reserve expensive checks for the remaining domain.",
+    "Prove that all new failures lie in an affected set; evaluate candidates and verify the final combined edit on that set and new inputs."
+  ],
+  "plug": [
+    [
+      "deep",
+      "AJT · ECC methods",
+      "ajt"
+    ],
+    [
+      "deep",
+      "DD",
+      "dd"
+    ],
+    [
+      "deep",
+      "Hamilton",
+      "q6"
+    ],
+    [
+      "note",
+      "Other domains retained"
+    ]
+  ],
+  "pluginNote": "DD and Hamilton incorporate the December reports; AJT and ECC retain their dated main follow-ups.",
+  "sum": "v8.1 collects the research received since v8: AJT through dimension 13 (2 December), 12 degree–diameter follow-ups (15 December), 251 improved binary-code lower bounds (18 December), and the Q₇ exact 47-edge maximal-matching minimum and unified path/cycle report (20 December)."
+},
   { tag:'v9+', state:'Future', name:'Next research, next evolution',
     base:[["Learn from the next problem", "", "Use new research successes and failures to identify the next concrete workflow improvement."]],
     fullBase:['Open continuation — next research cycle feeds the next workflow evolution'],
@@ -314,10 +376,10 @@ const HEADROOM = Math.max(0, ...Array.from({ length: LAST + 1 }, (_, v) =>
 const H = 326 + HEADROOM, GUT = 80, COL = 232, W = GUT + COL * VERS.length;
 const SPINE = 296 + HEADROOM, BASE = 284 + HEADROOM;
 const cx = i => GUT + COL * i + COL / 2;
-const R = [300, 1700, 3600, 5000, 6600, 8000, 10200, 12400, 14200], STOP = [1100, 2400, 4400, 6000, 7400, 9600, 12200, 14000, 16400], T = STOP[LAST];
-const MOVE = [null, [1100, 600], [2400, 600], [4400, 600], [6000, 600], [7400, 600], [9600, 600], [12200, 200], [14000, 200]];
-const KEYS = [[0,0],[1100,0],[1700,1],[2400,1],[3600,2],[4400,2],[5000,3],[6000,3],[6600,4],[7400,4],[8000,5],[9600,5],[10200,6],[12200,6],[12400,7],[14000,7],[14200,8],[T,8]];
-const SEGS = [[1100,1700],[2400,3600],[4400,5000],[6000,6600],[7400,8000],[9600,10200],[12200,12400],[14000,14200]];
+const R = [300, 1700, 3600, 5000, 6600, 8000, 10200, 12400, 14200, 16600], STOP = [1100, 2400, 4400, 6000, 7400, 9600, 12200, 14000, 16400, 19300], T = STOP[LAST];
+const MOVE = [null, [1100, 600], [2400, 600], [4400, 600], [6000, 600], [7400, 600], [9600, 600], [12200, 200], [14000, 200], [16400, 200]];
+const KEYS = [[0,0],[1100,0],[1700,1],[2400,1],[3600,2],[4400,2],[5000,3],[6000,3],[6600,4],[7400,4],[8000,5],[9600,5],[10200,6],[12200,6],[12400,7],[14000,7],[14200,8],[16400,8],[16600,9],[T,9]];
+const SEGS = [[1100,1700],[2400,3600],[4400,5000],[6000,6600],[7400,8000],[9600,10200],[12200,12400],[14000,14200],[16400,16600]];
 
 // Only a domain's first outcome opens a horizontal slot. Later outcomes grow upward.
 const domainDebuts = CASES.map(c => MS.filter(m => m.c === c.id && isOutcome(m)).sort((a, b) => a.t - b.t)[0]);
@@ -618,11 +680,13 @@ function paintTraceHint(id) {
   if (overview) { overview.classList.toggle('on', !focus); overview.setAttribute('aria-pressed', String(!focus)); }
   if (!hint) return;
   if (!id) hint.textContent = 'Choose a case to follow its results across versions.';
-  else if (id === 'ecc' && t >= ECC_V8_TIME) hint.textContent = 'ECC · 251 improved lower bounds (2026-12-18 report) + 13 settled optimal distances (v8). Select a block for details.';
+  else if (id === 'ecc' && t >= ECC_251_TIME) hint.textContent = 'ECC · 251 improved lower bounds (2026-12-18 report) + 13 settled optimal distances (v8). Select a block for details.';
   else if (id === 'he') hint.textContent = t >= HE_V7_TIME ? 'Happy Ending · ES(7) ≤ 77 unchanged; working ES(8) ≤ 294, ES(9) ≤ 1100, ES(10) ≤ 3980. Same-input deficits → v7.' : t >= HE_V6_TIME ? 'Happy Ending · fixed v6: m = 7–9 capacities, working ES(9) ≤ 1148; later sector deficits appear in v7.' : 'Happy Ending · ES(7) upper bound 78 → 77; the 25-point witness is separate.';
+  else if (id === 'q6' && t >= Q7_DEC_TIME) hint.textContent = 'Ruskey–Savage · full Q₇ result retained; exact maximal-matching minimum 47 in the December report.';
   else if (id === 'q6') hint.textContent = 'Ruskey–Savage · Q₆ → Q₇ ≥57 (v5) → ≥56 (fixed v6) → every matching (v6 main author working proof). Run: v3 local adaptation.';
   else if (id === 'e86') hint.textContent = 'Erdős 86 · v3 asymptotic Q₄ bound → v6 Q₇ 304 (≤ source), Q₈ 682–683 & Q∞ ≤ 0.5912405943. Run: v3 + coevolution.';
   else if (id === 'ajt') hint.textContent = "AJT · F₅ 9 → 13; full Lean ≤ 12, conditional certificate at 13. Run: v8 → main follow-up; paper revised 2026-12-02 from the 2026-12-01 package.";
+  else if (id === 'dd' && t >= DD_DEC_TIME) hint.textContent = 'Degree–Diameter · 12 later constructions; each setting retains its own best project result.';
   else if (id === 'dd') hint.textContent = 'Degree–Diameter · v2 historical results → v4 + local DD updates → two D5 improvements feeding v5 maintenance.';
   else hint.textContent = `${CN[id]} · follow this case; repeated blocks carry earlier results forward.`;
 }
@@ -635,7 +699,7 @@ function focusCase(id, mi = null, force = false) {
   if (!focus) fline.setAttribute('points', '');
   panelKey = ''; apply();
 }
-function vlabel(m) { return m.maintenance ? 'v8 main' : m.intake ? `${VERS[m.v].tag} intake` : m.span ? 'v1–v2' : VERS[m.v].tag; }
+function vlabel(m) { return m.maintenance ? VERS[m.v].tag : m.intake ? `${VERS[m.v].tag} intake` : m.span ? 'v1–v2' : VERS[m.v].tag; }
 function ddPath() {
   const later = t < 6750 ? ' later' : '';
   return `<ol class="p-path" aria-label="Degree–diameter research and harness feedback">
@@ -659,14 +723,14 @@ function renderPanel(sel) {
   if (key === panelKey) return; panelKey = key;
   if (!focus) {
     const V = VERS[sel];
-    panel.innerHTML = `<div><p class="p-eye">MathRSI harness · ${V.tag} · ${V.state}</p><h3>${V.name}</h3><p class="p-sum">${V.sum}</p>${sel === 4 ? eccMaintenance() : sel === 5 ? '<p class="p-links"><a href="q7.html">Q7 result & methods ↗</a> · <a href="dd-latest.html">DD latest results ↗</a></p>' : V.tag === 'v6' ? '<p class="p-links"><a href="erdos-86-latest.html">Erdős 86 results & methods ↗</a> · <a href="q7.html">Q7 result & methods ↗</a> · <a href="happy-ending-latest.html">Happy Ending results & methods ↗</a></p>' : V.tag === 'v8' ? `<p class="p-links"><a href="${ECC_251_PAPER}">251-bound report (PDF) ↗</a><a href="ecc-intervals.html">ECC intervals & methods ↗</a><a href="${ECC_PAPER}">Five-parameter paper ↗</a><a href="${AJT_PAPER}">AJT preprint ↗</a><a href="${AJT_LEAN}">Lean project ↗</a><a href="${GH}/pull/67">AJT workflow uptake (#67) ↗</a></p>` : V.tag === 'v7' ? '<p class="p-links"><a href="happy-ending-latest.html">Happy Ending results & methods ↗</a> · <a href="q7.html">Q7 result & methods ↗</a></p>' : ''}${V.tag === 'v8' ? ajtMaintenance() : ''}</div>
+    panel.innerHTML = `<div><p class="p-eye">MathRSI harness · ${V.tag} · ${V.state}</p><h3>${V.name}</h3><p class="p-sum">${V.sum}</p>${sel === 4 ? eccMaintenance() : sel === 5 ? '<p class="p-links"><a href="q7.html">Q7 result & methods ↗</a> · <a href="dd-latest.html">DD latest results ↗</a></p>' : V.tag === 'v6' ? '<p class="p-links"><a href="erdos-86-latest.html">Erdős 86 results & methods ↗</a> · <a href="q7.html">Q7 result & methods ↗</a> · <a href="happy-ending-latest.html">Happy Ending results & methods ↗</a></p>' : V.tag === 'v8.1' ? `<p class="p-links"><a href="${DD_PAPER}">DD preprint (PDF) ↗</a><a href="${Q7_PAPER}">Q6/Q7 report (PDF) ↗</a><a href="dd-latest.html">DD latest results ↗</a><a href="q7.html">Q7 result & methods ↗</a><a href="${ECC_251_PAPER}">251-bound report (PDF) ↗</a><a href="ecc-intervals.html">ECC intervals & methods ↗</a><a href="${ECC_PAPER}">Five-parameter paper ↗</a><a href="${AJT_PAPER}">AJT preprint ↗</a><a href="${AJT_LEAN}">Lean project ↗</a><a href="${GH}/pull/67">AJT workflow uptake (#67) ↗</a></p>` : V.tag === 'v8' ? '<p class="p-links"><a href="ecc-intervals.html">ECC intervals & methods ↗</a></p>' : V.tag === 'v7' ? '<p class="p-links"><a href="happy-ending-latest.html">Happy Ending results & methods ↗</a> · <a href="q7.html">Q7 result & methods ↗</a></p>' : ''}${V.tag === 'v8.1' ? ajtMaintenance() : ''}</div>
       <div><p class="p-eye">Shared base &amp; workflow details in ${V.tag}</p>
       <ul class="p-vlist">${V.fullBase.map(item => `<li>${item}</li>`).join('')}</ul>
       <p class="p-foot">Choose a change label or colored result block to inspect its conclusions and proof evidence.</p></div>`;
     return;
   }
   const c = CASES[CI[focus]];
-  const currentReader = (c.id === 'ecc' && t >= ECC_V8_TIME) || (c.id === 'q6' && t >= Q7_TIME) || (c.id === 'dd' && t >= DD_TIME) || (c.id === 'e86' && t >= E86_V6_TIME);
+  const currentReader = (c.id === 'ecc' && t >= ECC_251_TIME) || (c.id === 'q6' && t >= Q7_TIME) || (c.id === 'dd' && t >= DD_TIME) || (c.id === 'e86' && t >= E86_V6_TIME);
   const readLabelRaw = typeof c.readLabel === 'function' ? c.readLabel() : c.readLabel;
   const readLanguageRaw = typeof c.readLanguage === 'function' ? c.readLanguage() : c.readLanguage;
   const readLabel = readLabelRaw || (currentReader ? 'Result & methods ↗' : 'Read the proof ↗');
@@ -839,7 +903,7 @@ function bind() {
   if (overview) overview.addEventListener('click', () => focusCase(null, null, true));
   document.addEventListener('click', e => {
     const tr = e.target.closest('.trace');
-    if (tr) { if ((tr.dataset.case === 'ajt' && t < AJT_V8_TIME) || (tr.dataset.case === 'ecc' && t < ECC_V8_TIME)) goTo(LAST); focusCase(tr.dataset.case, null, true); $('#evolution').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; }
+    if (tr) { if ((tr.dataset.case === 'ajt' && t < AJT_V8_TIME) || (tr.dataset.case === 'ecc' && t < ECC_251_TIME) || (tr.dataset.case === 'dd' && t < DD_DEC_TIME) || (tr.dataset.case === 'q6' && t < Q7_DEC_TIME)) goTo(LAST); focusCase(tr.dataset.case, null, true); $('#evolution').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; }
     const b = e.target.closest('button[data-case]'); if (b) { focusCase(b.dataset.case); return; }
     const g = e.target.closest('[data-goto]'); if (g) { goTo(+g.dataset.goto); return; }
     if (e.target.closest('[data-close]')) focusCase(null, null, true);

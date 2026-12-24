@@ -1,0 +1,24 @@
+% From the project root: pdflatex -output-directory=figures figures/construction_map.tex
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\input{math_commands}
+\begin{document}
+\begin{tikzpicture}[
+ ddstage/.style={ddnode,text width=4.62cm,minimum height=15mm,fill=ddblue,text=white},
+ ddstep/.style={ddnode,text width=4.62cm,minimum height=14mm,fill=ddblue!4},
+ node distance=5mm]
+\node[ddstage] (aff) {\textbf{1. Affine construction}\\Controller + field coordinates};
+\node[ddstage,right=5mm of aff] (gq) {\textbf{2. Geometric augmentation}\\$7{,}242$ vertices at degree 25};
+\node[ddstage,right=5mm of gq] (ins) {\textbf{3. Insertion and repair}\\Existing graph};
+\node[ddstep,below=7mm of aff] (aroute) {Compatible edge maps\\Three-step coverage};
+\node[ddstep,below=7mm of gq] (groute) {Copy 289 neighborhoods\\Omit 17 of the proposed edges};
+\node[ddstep,below=7mm of ins] (iroute) {Choose new neighbors\\Preserve or repair paths};
+\node[ddstep,below=7mm of aroute,fill=ddgreen!11] (aresult) {Diameter-three graphs\\Neighborhood cloning};
+\node[ddstep,below=7mm of groute,fill=ddgreen!11] (gresult) {Add one more vertex\\$7{,}532$ vertices at degree 26};
+\node[ddstep,below=7mm of iroute,fill=ddgreen!11] (iresult) {Verified extensions\\Diameter-five instances};
+\foreach \a/\b in {aff/aroute,aroute/aresult,gq/groute,groute/gresult,ins/iroute,iroute/iresult}
+ \draw[ddarrow] (\a)--(\b);
+\end{tikzpicture}
+\end{document}

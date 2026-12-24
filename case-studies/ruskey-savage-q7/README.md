@@ -4,6 +4,10 @@
 
 **The complete R7 author working proof covers every ordinary short-edge matching in the 128-vertex $Q_7$, of any size from 0 to 64, including empty and perfect matchings.** A Hamilton cycle contains all its prescribed edges. The source project accepted this working proof on **2026-11-19**, with status `sound-modulo-imports · same-family · provisional`. External peer review is pending; there is no Lean formalization.
 
+## December report
+
+[Prescribed Endpoints in Q6 and Hamiltonian Cycles in Q7 (PDF)](../../papers/ruskey-savage-q6-q7-20261220.pdf), 20 December 2026, gives a combinatorial proof that the minimum size of an inclusion-maximal matching in $Q_7$ is exactly **47** (Proposition 3), including a witness with 7 + 33 + 7 edges. Proposition 4 proves extension for every matching of at least 47 edges; monotone completion then gives full R7. Proposition 2 covers an uncovered root and any opposite-parity target when exactly two or four vertices are uncovered in $Q_n$, $n\ge2$. Its small-dimensional imports and the finite classifications for the extension results remain as specified in the report. No new end-to-end replay accompanies this PDF. The November proof and its evidence below retain their separate scope.
+
 ## From dense layers to every matching
 
 1. **E36:** every $Q_7$ matching with at least 46 edges extends to a Hamilton cycle retaining all its edges.

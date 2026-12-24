@@ -82,6 +82,8 @@ prove ──局部提前验证──→ verify ──该义务结论──→ �
 | [mathrsi-verify](../mathrsi-verify/SKILL.md) | [assemble](../mathrsi-assemble/SKILL.md)、独核、proof-checker、按需Lean | 正文、真实audit、计算/形式证据和scope |
 | [mathrsi-handoff](../mathrsi-handoff/SKILL.md) | 阅读交付、引用、复现、ARIS渲染和wiki | 可读解答、复现入口、HANDOFF和恢复页 |
 
+遇到反复局部修补、全称覆盖停滞或大对象重验昂贵时，按 [route-loop 的冲突驱动联动](../mathrsi-route-loop/SKILL.md#when-one-repair-keeps-undoing-another)、[prove 的剩余障碍选择](../mathrsi-prove/references/actual-input-coverage.md#用存活障碍选择下一项工具) 与 [verify 的精确增量检查](../mathrsi-verify/SKILL.md#checking-a-local-edit) 交当前义务，收回原失败对象、改变的选择和真实核验范围，再更新当前路线。已确认的反例与未改变的证据继续使用。
+
 默认文件名由子技能说明，已有任务沿用原名。一次调用传清任务目录、原规格入口、本次实际输入、具体义务、允许假设、输出路径与归属、完成条件和适用预算。只给当前动作需要的上下文，完整历史通过相关原件链接取用；复杂步骤按子技能执行，不把所有技能全文塞进每个worker。
 
 **同级阶段只由一个调度者启动。** 本入口的执行者是当前研究的阶段调度者；调用任一子工作流时，明确“完成指定scope后返回产物和下一动作，不自行启动同级下一阶段”。Root收到后读取并启动下一步一次，worker不能先启动它、Root又重复启动。子流程内部真正需要的动作照常执行，例如prepare调用specify/survey、route-loop调用探针或survey、prove提前调用局部verify、verify调用assemble/checker/Lean；每个内层调用都返回直接调用方。发生跨阶段数学回流时，由持有该义务的调用者决定并执行一次，不让多层同时接管同一队列。

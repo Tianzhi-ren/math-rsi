@@ -1,0 +1,61 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage{mathtools,multirow,tabularx,needspace}
+% Let cleveref see the shared theorem counters when the report style defines them.
+\AddToHook{package/hyperref/after}{\RequirePackage[capitalize,noabbrev]{cleveref}}
+\usepackage[sectionthm]{mathrsi_report}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\input{math_commands}
+\BeforeBeginEnvironment{mrsithmbar}{\Needspace{7\baselineskip}}
+
+\renewcommand{\mrsirunningtitle}{The degree--diameter problem}
+\mrsibadgelabel{MATH RESULT REPORT}
+\mrsidate{November 17, 2026 \enspace|\enspace Revised December 15, 2026}
+\mrsirepo{https://github.com/lisresearchgroup/math-rsi}{github.com/lisresearchgroup/math-rsi}
+\mrsititle{Explicit Constructions and Augmentations\\for the Degree--Diameter Problem}
+\mrsisubtitle{Affine constructions, geometric augmentation, and vertex insertion}
+\mrsiauthors{SII Math RSI team}
+\mrsikeywords{Degree--diameter problem, generalized quadrangles, affine lifts, graph augmentation.}
+\mrsipdfmeta{Explicit Constructions and Augmentations for the Degree--Diameter Problem}{SII Math RSI team}
+
+\mrsiherofigure[width=\linewidth]{figures/construction_map.pdf}{fig:construction-map}{%
+  Each column traces a construction from its starting graph to its outcome. In the middle example,
+  copying the same 289 neighborhoods in full gives $7{,}531$ vertices at degree 26.
+  See \cref{tab:main-results}.}
+
+\begin{document}
+\captionsetup{hypcap=false}
+\begin{mrsicover}
+\input{sections/00_abstract}
+\end{mrsicover}
+
+\input{sections/results_page}
+\captionsetup{hypcap=true}
+
+\input{sections/01_introduction}
+\input{sections/06_verification}
+\input{sections/02_background}
+\input{sections/03_affine}
+\input{sections/04_geometry}
+\input{sections/05_insertion_and_repair}
+\input{sections/07_discussion}
+\label{main-text-end}
+
+\clearpage
+\appendix
+\input{sections/A_geometry}
+\input{sections/B_affine_data}
+\input{sections/C_recipes}
+\input{sections/D_inventory}
+\input{sections/E_evidence}
+\clearpage
+\input{sections/F_followup}
+
+\mrsibackmattersection{Writing and review}
+The human authors and AI systems worked together to write and review this manuscript.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\markright{References}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

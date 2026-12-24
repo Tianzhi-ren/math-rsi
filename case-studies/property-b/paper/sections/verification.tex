@@ -1,0 +1,22 @@
+\section{Computation and Formal Verification}\label{sec:verification}
+
+The two proof routes use complementary verification mechanisms. The uniform theorem for all $k\ge12$ (\cref{thm:uniform}) is proved end-to-end in Lean~4~\cite{Lean4} using \texttt{mathlib}~\cite{mathlib}. The small-parameter bounds (\cref{thm:smallk}) combine the mathematical reductions with finite arithmetic certificates. Their common acceptance condition is a coloring of every original edge; their computational evidence has different scopes.
+
+\subsection{The Original Statement in Lean}
+
+The uniform development has three layers. The probability layer formalizes delayed recoloring, positive association for the residual monochromatic-edge event, and the exact integral for ordered single-intersection blame events. The structural layer constructs a vertex-minimal pair-covering counterexample, bounds the clique number of its actual single-intersection graph, and applies Tur\'an's theorem to its directed pair count. The growth layer proves that the accepted integer budgets have a maximum, controls an accepted parameter, and transfers its slack to the larger budget $\brs(k)+\gain(k)$. Five exact rational seed inequalities handle $12\le k\le16$; the remaining range is treated analytically.
+
+A separate post-build audit restates the result directly for an arbitrary finite type $V$ and edge family $E:\operatorname{Finset}(\operatorname{Finset} V)$. It expands the interval integral, unrestricted integer maximum and gain, then returns a Boolean coloring attaining both colors on every original edge. Thus the exported conclusion does not require a certificate or structural hypothesis supplied by the caller. The core exports and audit statements have only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} as transitive axioms; no unfinished proof axiom is present.
+
+The earlier five-uniform bounds $m(5)\ge33,34$ also have complete original-statement Lean proofs. The new pointwise bounds use the full mathematical and computational arguments below; Lean work toward $m(5)\ge35$ currently covers selected branches and selection interfaces.
+
+\subsection{Exact Arithmetic and Independent Replay}
+
+For $k=5$, floating-point optimization proposes layouts and dual multipliers; acceptance recomputes the saved certificates using rational arithmetic and checks the weak-duality inequalities. For $k=6,7,8,9$, independent implementations reconstruct the required local domains and compute conditional probabilities from falling-factorial injection counts. They cover all used six-uniform arithmetic branches, all $424$, $2{,}094$, and $3{,}450$ final types for $k=7,8,9$, respectively, and the associated common-pair constraints and component quotas. Domain coverage is connected to actual hypergraphs by the selection and trace lemmas, rather than inferred from successful table entries alone.
+
+For $k=10,11,12$, the full calculations use directed integer scaling with $S=2^{52}$. Positive coefficients are rounded upward and subtraction coefficients downward. Assertions bound the nonnegative fixed-width intermediate contractions, and final sums use unbounded Python integers. All $28{,}545$, $70{,}472$, and $664{,}355$ parameter cases pass strictly. Independent rational checks cover the two tight two-lock cases at $k=10,11$; at $k=12$ a separate program reconstructs the full domain and trace data and recomputes $20$ tight or endpoint probability cases. These checks complement complete replays of the original probability implementations; they are not second full probability implementations over all three tables.
+
+The reference values $\brs(10)=1084$, $\brs(11)=2244$, and $\brs(12)=4632$ are certified integer maxima: rational witnesses establish acceptance, and analytic bounds together with gapless rational interval covers exclude the next budget for every parameter. During manuscript preparation, the portable numerical checks, both larger-parameter drivers, the baseline verifiers, and a fresh cached Lean build followed by the original-statement audit all exited successfully. Appendix~\ref{app:reproduce} gives reproduction commands and precise replay scopes.
+
+\paragraph{Tool use.}
+AI agents assisted with proof representations, exact certificate checkers, and Lean implementations under human-specified objectives; Grok and Gemini reviewed selected arguments and interfaces. Appendix~\ref{sec:ai-process} records these contributions and their source evidence.

@@ -1,0 +1,114 @@
+% Sources: proofs/propertyb-general/CORE_THEOREM.md, UNIFORM_INTEGER_GAIN.md,
+% CLIQUE_REFINEMENT.md, final Theorem C (k>=12); exact proofs follow in
+% appendix_probability.tex and appendix_growth.tex. No theorem E is used.
+\section{A Uniform Structural Improvement}
+\label{sec:uniform}
+
+For a finite simple $k$-uniform hypergraph $H=(V,E)$ with $k\ge2$, let $\gamma(H)$ count
+the \emph{ordered} pairs of distinct edges whose intersection has size one.
+These pairs govern the creation of new monochromatic edges in delayed
+recoloring. Write
+\begin{equation}
+ d_k = 2^{k-1},\qquad
+ a_k(p) = 1-(1-p)^k,\qquad
+ J_k(p) = \int_0^p (1-y^2)^{k-1}\,dy.
+ \label{eq:uniform-analytic-quantities}
+\end{equation}
+For $0<p\le1$, the delayed-recoloring process satisfies
+\begin{equation}
+ \Pr(\mathrm{failure})\le
+ 1-a_k(p)^{|E|/d_k}+\frac{\gamma(H)}{d_k^2}J_k(p).
+ \label{eq:uniform-failure-bound}
+\end{equation}
+The residual term is the positive-association estimate of
+Radhakrishnan and Srinivasan~\cite[Appendix~A, Claim~A.1]{RS2000}; the integral is retained from their
+Claim~2.4 proof (author-manuscript p.~7). Appendix~\ref{app:probability}
+derives their combination for the same actual process, including the
+ordered-pair factor.
+
+For every integer $k\ge2$, define
+\begin{equation}
+ \mathcal A_k = \left\{M\in\mathbb Z_{\ge1}:\ \exists p\in[0,1],\ \frac{M(M-1)}{d_k^2}J_k(p)<a_k(p)^{M/d_k}\right\},
+ \qquad
+ B_{\mathrm{RS}}(k) = \max\mathcal A_k.
+ \label{eq:uniform-budget}
+\end{equation}
+This maximal integer budget is our definition, combining the two RS
+estimates with $\gamma(H)\le M(M-1)$. It is not a quantity named in the
+original paper. The maximum is well defined for every $k\ge2$, as proved
+below; this also fixes the notation for the finite evaluations at $k=10,11$.
+
+\begin{theorem}[Uniform growing gain]
+\label{thm:uniform}
+For every integer $k\ge12$,
+\begin{gather*}
+ 2^k\le B_{\rm RS}(k)<k2^k,\\
+ \Delta(k)=\left\lfloor
+ \frac{\sqrt{B_{\rm RS}(k)}}{8(1+\log k)}\right\rfloor.
+\end{gather*}
+Then $\Delta(k)\ge2$.
+Every finite simple $k$-uniform hypergraph with at most
+$B_{\mathrm{RS}}(k)+\Delta(k)$ edges has Property~B. Hence
+\begin{equation}
+ m(k)\ge B_{\mathrm{RS}}(k)+\Delta(k)+1.
+ \label{eq:uniform-result}
+\end{equation}
+\end{theorem}
+
+The structural gain comes from applying
+\eqref{eq:uniform-failure-bound} to a minimum-vertex counterexample.
+Identifying vertices which never share an edge shows that such a
+counterexample covers every vertex pair. If its edge budget is $N$, its
+vertex count is at most
+\[
+ v_k(N)=\left\lfloor
+ \frac{1+\sqrt{1+4k(k-1)N}}2\right\rfloor.
+\]
+Now form the graph whose vertices are its actual edges, adjacent when they
+intersect in one vertex. A clique with a common point has disjoint petals;
+one without a common point has at most $k^2-k+1$ members. Together with a
+Gram rank bound, these facts give the clique cap
+\begin{equation}
+ r_k(N) = \min\left\{v_k(N),\ \max\left\{k^2-k+1,\ \left\lfloor\frac{v_k(N)-1}{k-1}\right\rfloor\right\}\right\}.
+ \label{eq:uniform-clique-cap}
+\end{equation}
+A Tur\'an-type inequality therefore bounds the same directed count by
+\begin{equation}
+ g_k^*(N)=\min\{N(N-1),\ N^2(1-1/r_k(N))\}.
+ \label{eq:uniform-gamma-cap}
+\end{equation}
+
+\begin{corollary}[Refined finite criterion]
+\label{cor:refined-criterion}
+Let $k\ge2$ and $N\ge1$ be integers, with $v_k,r_k,g_k^*$ defined as above.
+If some $p\in(0,1]$ satisfies
+\begin{equation}
+ \frac{g_k^*(N)}{4^{k-1}}J_k(p)<a_k(p)^{N/2^{k-1}},
+ \label{eq:uniform-refined-criterion}
+\end{equation}
+then every finite simple $k$-uniform hypergraph with at most $N$ edges has
+Property~B, and $m(k)\ge N+1$.
+\end{corollary}
+
+\begin{remark}[Exponential growth of the lower-order additive gain]
+\label{rem:uniform-growth}
+Substituting the Lean-verified bound $B_{\mathrm{RS}}(k)\ge 2^k$ from Theorem~\ref{thm:uniform} directly into the definition of $\Delta(k)$ yields the explicit floor
+\[
+ \Delta(k)\ge \left\lfloor\frac{2^{k/2}}{8(1+\log k)}\right\rfloor
+ = \Omega\!\left(\frac{2^{k/2}}{\log k}\right)
+ \qquad(k\ge 12),
+\]
+where $\log$ denotes the natural logarithm. Elementary evaluation gives $\Delta(12)\ge 2$, $\Delta(17)\ge 11$, $\Delta(32)\ge 1{,}834$, and $\Delta(64)\ge 104{,}067{,}276 > 10^8$ without any computation external to Theorem~\ref{thm:uniform}. Because $B_{\mathrm{RS}}(k)<k2^k$, the gain satisfies $\Delta(k)=o(B_{\mathrm{RS}}(k))$: it is an exponentially growing lower-order additive improvement over the five-bound reference envelope $B_{\mathrm{RS}}(k)+1$ and preserves the leading Radhakrishnan--Srinivasan order $2^k\sqrt{k/\log k}$ and constant.
+\end{remark}
+
+Appendix~\ref{app:growth} proves the reductions and the corollary, then
+transfers the \emph{same} accepting parameter in
+\eqref{eq:uniform-budget} to $N=M+\lfloor\sqrt M/[8(1+\log k)]\rfloor$.
+The saving in the actual single-intersection count absorbs the increase
+in the edge budget. The full theorem quantifies over arbitrary finite
+simple hypergraphs; pair coverage and the vertex restriction are internal
+reductions. Its complete original-statement form is verified in Lean.
+Appendix~\ref{app:comparison} also proves that $B_{\rm RS}(k)+1$ dominates
+the five explicit finite reference bounds defined there. The improvement
+in \eqref{eq:uniform-result} is additive and does not change their leading
+asymptotic scale or constant.

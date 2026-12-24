@@ -22,6 +22,8 @@ Two tracks evolve together: shared **Base behavior** and broader/deeper **domain
 | v7 | Count all compatible choices on one input and compare maximal extensions with the proved dense range. | Full Q₇ author working proof and Happy Ending bounds for convex 8-, 9- and 10-gons. [Integration](evolution/v7-q7-happy-ending/EVOLUTION.md) · [Release notes](../docs/V7_CHANGES.md) |
 | v8 | Export the strongest witness for each setting, exercise rare rejection paths and retain the premises of each exclusion. | 18 constructive lower bounds, 32 new upper-bound deductions and two entries awaiting source acceptance. [Release notes](../docs/V8_CHANGES.md) · [Verification](../plugins/ecc/evidence/v8-20261123/REVIEW.md) |
 
+| v8.1 · minor update | Jointly change conflicting choices, select gates from the surviving obstruction, and prove the exact affected domain for incremental checks. | December DD/Q7 reports and methods, cumulative AJT and ECC follow-ups. [Changes and scope](../docs/V8_1_CHANGES.md) |
+
 Each release tag fixes the corresponding snapshot. Development continues on `main`. The [evolution workflow](../docs/EVOLUTION_WORKFLOW.md) explains how to make a scoped maintenance request.
 
 ## Validation and implementation

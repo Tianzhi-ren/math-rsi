@@ -1,0 +1,241 @@
+% Source map: proofs/propertyb-general/BASELINE_COMPARISON.md,
+% Definition D.1, Lemmas D.1--D.3 and Theorem D; the k>=12 endpoint
+% argument also appears in context/propertyb-general/bridge-12-16-20261021/
+% ANALYTIC_EXTENSION.md, Lemma 4 and Theorem 2.
+% Citation locations checked in evidence/CITATIONS.md and GENERAL_FACTS.md.
+% The separate zero-lock relaxation theorem E is intentionally not included.
+\section{Comparison with Five Explicit Finite Reference Bounds}
+\label{app:comparison}
+
+We compare the uniform result with a specified collection of finite
+criteria. All hypergraphs in this appendix are finite, simple and
+$k$-uniform, and all logarithms are natural. Fix an integer $k\ge12$ and write
+\[
+ d=2^{k-1},\qquad \kappa=\frac{M}{d},\qquad
+ a_k(p)=1-(1-p)^k,\qquad
+ J_k(p)=\int_0^p(1-y^2)^{k-1}\,dy.
+\]
+The budget $B_{\rm RS}(k)$ is the maximum positive integer $M$ for which
+some $p\in[0,1]$ satisfies
+\begin{equation}
+ \frac{M(M-1)}{d^2}J_k(p)<a_k(p)^{M/d}.
+ \label{eq:comparison-rs-acceptance}
+\end{equation}
+As proved for this budget, its maximum exists and
+$2^k\le B_{\rm RS}(k)<k2^k$. This definition combines the residual estimate
+in Appendix~A, Claim~A.1 of Radhakrishnan and Srinivasan~\cite{RS2000} (author-manuscript pp.~26--27)
+with the exact integral retained
+in the proof of their Claim~2.4 (author-manuscript p.~7), using the
+directed-pair bound $M(M-1)$. The name and integer-maximization convention
+are ours.
+
+\subsection{The Reference Functions}
+
+The linear criterion of Cherkashin and Kozik~\cite[\S2, Eqs.~(2.1)--(2.3)]{CK2015} gives the
+budget
+\begin{equation}
+ B_{\rm lin}(k)=\max\left\{M\in\mathbb Z_{\ge1}:
+ \exists p\in[0,1],\quad
+ \frac{M}{d}(1-p)^k+\left(\frac{M}{d}\right)^2p<1\right\}.
+ \label{eq:comparison-linear}
+\end{equation}
+For the continuous criterion of Grill and Linzmayer~\cite[\S2, Eqs.~(6)--(7)]{GL2024}, put
+\begin{align}
+ C_k(M,\gamma)
+ &=\int_0^1\min\{Mkx^{k-1},\ Mk(1-x)^{k-1},
+       \gamma[x(1-x)]^{k-1}\}\,dx, \label{eq:comparison-continuous}\\
+ B_{\rm cont}(k)
+ &=\max\{M\in\mathbb Z_{\ge1}: C_k(M,M(M-1))<1\}.
+ \label{eq:comparison-cont-budget}
+\end{align}
+Here $\gamma$ counts ordered singly intersecting edge pairs. The exact
+ordering probability in the proof of Claim~1 of Pluh\'ar~\cite{Pluhar2009}
+(author-manuscript pp.~2--3) gives
+\begin{equation}
+ \beta_k=\int_0^1[x(1-x)]^{k-1}\,dx
+       =\frac{((k-1)!)^2}{(2k-1)!},\qquad
+ B_{\rm pair}(k)=\max\{M\in\mathbb Z_{\ge1}:M(M-1)\beta_k<1\}.
+ \label{eq:comparison-pair}
+\end{equation}
+The factorial identity follows by repeated integration by parts. The
+maxima in these definitions are shown to exist below. Each is a
+colorable-edge budget, so the resulting lower bound on $m(k)$ is $B+1$.
+
+For the covering and balanced-coloring bound, define, for integers
+$v\ge2k-1$,
+\begin{align}
+ S_k(v)=\left\lceil\frac vk
+                \left\lceil\frac{v-1}{k-1}\right\rceil\right\rceil,
+ \qquad
+ R_k(v)=\frac{\binom vk}
+ {\binom{\lfloor v/2\rfloor}k+\binom{\lceil v/2\rceil}k},
+ \notag\\
+ L_{\rm GR}(k)=\min_{v\in\mathbb Z,\ v\ge2k-1}
+       \max\{S_k(v),\lceil R_k(v)\rceil\}.
+ \label{eq:comparison-gr}
+\end{align}
+This is the Goldberg--Russell-type bound as restated in
+Grill and Linzmayer~\cite[\S1, Eqs.~(3)--(5)]{GL2024}; see also
+Aglave et~al.~\cite[p.~83, Lemma~4.3]{Aglave2020}. Its minimum exists because its values
+are positive integers. To recall why $m(k)\ge L_{\rm GR}(k)$, choose a
+non-Property-B hypergraph with $m(k)$ edges and, among these, the fewest
+vertices. Two vertices which never share an edge could be identified,
+preserving edge sizes and noncolorability while not increasing the edge
+count. Thus every vertex pair is covered, and every vertex has degree at
+least $\lceil(v-1)/(k-1)\rceil$, giving $m(k)\ge S_k(v)$. Uniformly choosing
+the red class to have size $\lfloor v/2\rfloor$ makes a specified edge
+monochromatic with probability $1/R_k(v)$. Every such coloring has a
+monochromatic edge, so $m(k)\ge\lceil R_k(v)\rceil$. A noncolorable
+hypergraph has $v\ge2k-1$, since otherwise both color classes can have
+fewer than $k$ vertices. Taking the minimum over $v$ proves the claim.
+In particular, the ceiling in \eqref{eq:comparison-gr} is not replaced by
+$\lfloor R_k(v)\rfloor+1$ when $R_k(v)$ is an integer.
+
+Define the five-reference envelope by
+\begin{equation}
+ L_{\rm ref}(k)=\max\{B_{\rm RS}(k)+1,\ B_{\rm lin}(k)+1,
+ B_{\rm cont}(k)+1,\ B_{\rm pair}(k)+1,\ L_{\rm GR}(k)\}.
+ \label{eq:comparison-envelope}
+\end{equation}
+
+\subsection{Dominance of the Exact Combined Budget}
+
+\begin{lemma}[Continuous threshold identity]
+\label{lem:comparison-threshold}
+For $M\ge1$ and $\gamma\ge0$,
+\begin{equation}
+ C_k(M,\gamma)=\min_{0\le p\le1}
+ \left\{\frac{M}{d}(1-p)^k+\frac{\gamma}{d^2}J_k(p)\right\}.
+ \label{eq:comparison-threshold}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $r=k-1$. On $[0,1/2]$, the smaller endpoint term is $Mkx^r$.
+For $x>0$, the ratio of the pair term to it is
+$\gamma(1-x)^r/(Mk)$, which is nonincreasing. Consequently the pointwise
+minimum uses the endpoint term before a threshold $b\in[0,1/2]$ and the
+pair term after it, allowing either interval to be empty. Symmetry gives
+\[
+ C_k(M,\gamma)=2\int_0^b Mkx^{k-1}\,dx+
+              2\int_b^{1/2}\gamma[x(1-x)]^{k-1}\,dx.
+\]
+For any other threshold, integrating these two chosen terms is at least
+the integral of their pointwise minimum. The minimum over thresholds is
+therefore attained at $b$. Write $b=(1-p)/2$. The first integral is
+$(M/d)(1-p)^k$; in the second, the substitution $y=1-2x$ gives
+$(\gamma/d^2)J_k(p)$. This proves the identity, including the boundary
+choices $p=0,1$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:comparison-budget-dominance}
+For every integer $k\ge12$, the three auxiliary budget maxima exist, and
+\[
+ B_{\rm pair}(k)\le B_{\rm cont}(k)\le B_{\rm RS}(k),\qquad
+ B_{\rm lin}(k)\le B_{\rm RS}(k).
+\]
+\end{lemma}
+\begin{proof}
+First suppose $M\ge d$, so $\kappa=M/d\ge1$. Convexity gives
+$1-(1-z)^\kappa\le\kappa z$ for $0\le z\le1$. With $z=(1-p)^k$, the
+RS failure expression satisfies
+\begin{align*}
+ 1-a_k(p)^\kappa+\frac{M(M-1)}{d^2}J_k(p)
+ &\le\kappa(1-p)^k+\frac{M(M-1)}{d^2}J_k(p)\\
+ &\le\kappa(1-p)^k+\kappa^2p.
+\end{align*}
+Here $0\le J_k(p)\le p$. Thus every parameter accepted by the linear
+criterion is accepted by \eqref{eq:comparison-rs-acceptance}.
+By Lemma~\ref{lem:comparison-threshold}, an accepted continuous criterion
+also supplies such a parameter: its continuous expression attains its
+minimum on $[0,1]$. Budgets $M<d$ already lie below
+$B_{\rm RS}(k)\ge2^k$. Hence every integer accepted by either criterion
+is at most $B_{\rm RS}(k)$.
+
+The integrand in \eqref{eq:comparison-continuous} is at most its pair
+term, so $C_k(M,M(M-1))\le M(M-1)\beta_k$. Every accepted pair budget is
+therefore accepted by the continuous criterion. All three acceptance
+sets are nonempty: $M=1$ gives zero for the pair and continuous criteria,
+while for the linear criterion $p=1$ gives $1/d^2<1$. They consist of
+positive integers bounded above by the finite number $B_{\rm RS}(k)$,
+so their maxima exist and have the asserted order.
+\end{proof}
+
+\begin{lemma}
+\label{lem:comparison-gr-cap}
+For every integer $k\ge12$, $L_{\rm GR}(k)\le2^k$.
+\end{lemma}
+\begin{proof}
+Choose
+\[
+ q=2^{\lfloor k/2\rfloor},\qquad v=(k-1)q.
+\]
+We first show $v>4k^2$. At the two parity starting points,
+\[
+ 11\cdot2^6=704>576=4\cdot12^2,\qquad
+ 12\cdot2^6=768>676=4\cdot13^2.
+\]
+For $F(k)=(k-1)2^{\lfloor k/2\rfloor}/k^2$,
+\[
+ \frac{F(k+2)}{F(k)}=
+ \frac{2(k+1)k^2}{(k-1)(k+2)^2}>1,
+\]
+since the numerator minus the denominator is $k^3-k^2+4>0$.
+Induction by two proves the claim for all $k\ge12$. In particular,
+$v\ge2k-1$ is admissible in \eqref{eq:comparison-gr}. Moreover,
+$\lceil(v-1)/(k-1)\rceil=q$, whence
+\[
+ S_k(v)=\left\lceil\frac{(k-1)q^2}{k}\right\rceil
+        \le q^2\le2^k.
+\]
+Let $a=\lfloor v/2\rfloor$ and $b=\lceil v/2\rceil$. For
+$t\in\{a,b\}$ and $0\le j\le k-1$, we have
+\[
+ \frac{t-j}{v-j}\ge\frac12\left(1-\frac{2k}{v}\right).
+\]
+Indeed, $t\ge(v-1)/2$, $t-j\ge(v-2k)/2>0$, and $v-j\le v$.
+The monochromatic probability of a fixed edge in the balanced coloring
+therefore obeys
+\[
+ \frac1{R_k(v)}
+ =\frac{\binom ak+\binom bk}{\binom vk}
+ \ge2^{1-k}\left(1-\frac{2k}{v}\right)^k
+ \ge2^{1-k}\left(1-\frac{2k^2}{v}\right)>2^{-k}.
+\]
+The second inequality is Bernoulli's inequality, and the last uses
+$v>4k^2$. Thus $R_k(v)<2^k$ and $\lceil R_k(v)\rceil\le2^k$.
+Both terms at this one admissible $v$ are at most $2^k$, proving the
+claimed upper bound on their outer minimum.
+\end{proof}
+
+\begin{theorem}[Five-reference envelope]
+\label{thm:reference-envelope}
+For every integer $k\ge12$, the envelope
+\eqref{eq:comparison-envelope} satisfies
+\[
+ L_{\rm ref}(k)=B_{\rm RS}(k)+1.
+\]
+Consequently the uniform growth bound gives
+\[
+ m(k)\ge L_{\rm ref}(k)+
+ \left\lfloor\frac{\sqrt{B_{\rm RS}(k)}}{8(1+\log k)}\right\rfloor,
+ \qquad k\ge12,
+\]
+with the displayed additive gain at least two.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:comparison-budget-dominance} bounds the other three
+budgets by $B_{\rm RS}(k)$. Lemma~\ref{lem:comparison-gr-cap} gives
+$L_{\rm GR}(k)\le2^k\le B_{\rm RS}(k)$. Hence the largest term in
+\eqref{eq:comparison-envelope} is $B_{\rm RS}(k)+1$. Substitution into
+the uniform growth bound proves the final assertion.
+\end{proof}
+
+The comparison is with these five explicit finite reference bounds.
+The locked-vertex numerical theorem of Grill and Linzmayer~\cite{GL2024} concerns
+$k=5,\ldots,9$, while their fixed-vertex Catalan theorem concerns
+$v=2k+1$; neither supplies an additional bound of the same form in this
+range. The asymptotic RS/CK statements allow each fixed
+$c<1/\sqrt2$ for sufficiently large $k$. They do not assert the endpoint
+constant or a specified finite starting point for each such $c$.
+The theorem above compares the stated finite criteria directly.

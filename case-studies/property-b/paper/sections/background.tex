@@ -1,0 +1,19 @@
+\section{Background and Prior Techniques}
+\label{sec:background}
+
+\subsection{Coloring and Ordered Edge Pairs}
+Throughout, hypergraphs are finite and simple, each edge has size $k\ge2$, and logarithms are natural. A proper coloring is a function $\chi:V\to\{0,1\}$ taking both values on every edge. A uniform random coloring makes a fixed edge monochromatic with probability $2^{1-k}$, yielding the elementary bound $m(k)\ge2^{k-1}$.
+
+A useful refinement exposes the order in which vertices receive colors. In the greedy process of Pluh\'ar~\cite{Pluhar2009}, all vertices start red; a vertex is changed to blue when processing it would otherwise leave an all-red edge ending there. A surviving blue edge $B$ has an earliest vertex $x$, whose flip was triggered by an edge $A$. Necessarily $A\cap B=\{x\}$ and $\max A=x=\min B$. For a specified ordered singly intersecting pair, the exact probability is
+\[
+\beta_k=\frac{((k-1)!)^2}{(2k-1)!}.
+\]
+Thus both the number of such pairs and their placement in the order matter. Cherkashin and Kozik~\cite[\S2]{CK2015} divide the order into regions and combine single-edge and pair estimates to obtain a short proof of the RS asymptotic order.
+
+\subsection{Delayed Recoloring and Finite Conditioning}
+Delayed recoloring~\cite{RS2000} begins with independent unbiased colors, eligibility bits, and processing times. An eligible vertex flips when an initially monochromatic incident edge still retains its initial color. Positive association controls initial monochromatic edges that survive, while an exact integral controls newly monochromatic edges through singly intersecting triggering pairs. We retain both estimates before their later relaxations. Their combination defines the finite reference budget used in this paper.
+
+For small parameters, Grill and Linzmayer~\cite{GL2024} evaluate discrete-position probabilities and fix selected vertices at prescribed positions, which we call \emph{locks}. This conditions the ordering without changing the desired conclusion: one successful conditioned order already gives a proper coloring. Edge traces on the selected vertices describe which conditional events can occur. The known bounds in their Theorem~1 provide our references for $k=5,\ldots,9$.
+
+Our structural contribution acts on the objects entering these estimates. In the uniform proof, it reduces the directed single-intersection count of a minimum-vertex counterexample. In the finite proof, it controls lock selection, trace multiplicities, and common bad-pair allocations across layouts. The following sections develop these two routes; the appendices contain the complete probability, selection, comparison, and branch arguments.
+

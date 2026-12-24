@@ -1713,3 +1713,121 @@ Object.assign(window.MATHRSI_ZH, {
   "ECC · 251 improved lower bounds (2026-12-18 report) + 13 settled optimal distances (v8). Select a block for details.": "ECC · 251 项下界改进（2026-12-18 报告）+ 13 组已确定最优距离（v8）。选择方块查看详情。",
   "251 improved binary-code lower bounds for 72 ≤ n ≤ 240 (191 Tier-1 standalone, 60 Tier-2 conditional; +37 by +2 over the external baseline) alongside 13 settled exact optimal distances from the v8 ledger. Inspect this result.": "72 ≤ n ≤ 240 上 251 项二元码下界改进（191 项 Tier-1 独立核验、60 项 Tier-2 条件核验；相对外部基线 37 项 +2），连同 v8 账本中 13 组已确定的精确最优距离。查看此成果。"
 });
+
+/* v8.1 · December research follow-ups */
+Object.assign(window.MATHRSI_ZH, {
+  "12 follow-up constructions; nine appear in the 8 December table history.": "12 项后续构造；其中 9 项载于 12 月 8 日公开表历史。",
+  "Our (12,5) construction grew from 42,433 to 42,438 (+5); the 22 November table entry was 42,352 (+86).": "本项目 (12,5) 构造由 42,433 增至 42,438（+5）；相对 11 月 22 日表值 42,352 增加 86 点。",
+  "Six diameter-six constructions include 1,428,363 vertices at (15,6).": "六项直径 6 构造包括 (15,6) 的 1,428,363 点图。",
+  "The minimum size of an inclusion-maximal matching in Q₇ is exactly 47.": "Q₇ 中按包含关系极大的匹配，其最少边数恰为 47。",
+  "With exactly two or four uncovered vertices in any Qₙ (n ≥ 2), an uncovered root can reach any opposite-parity target along a Hamilton path retaining the matching.": "任意 Qₙ（n ≥ 2）恰有两个或四个未覆盖顶点时，从未覆盖根点到任一异奇偶目标均存在保留匹配的 Hamilton 路。",
+  "The preprint records distance checks and Lean import logs with different scopes. At (15,6), the checked source and 844 affected old roots plus two new roots cover all final pairs. The 42,438-vertex extension inherits old distances and checks each new vertex; no complete Lean proof is claimed for that extension.": "预印本记录了各自范围的距离核验与 Lean 导入日志。(15,6) 利用已核源图及 844 个受影响旧起点和两个新增起点覆盖最终全部点对。42,438 点扩展继承旧点距离并核验每个新增点，无完整 Lean 证明。",
+  "The 20 December report gives a combinatorial proof of the exact minimum, with an attaining matching, and computer-assisted finite classifications for path and cycle extension. External peer review is pending; no new replay package or Lean formalization accompanies this report.": "12 月 20 日报告以组合证明确定精确最小值并给出达到该值的匹配，路径和圈延拓使用计算机辅助有限分类。待外部同行评议；报告未附新的重放程序包或 Lean 形式化。",
+  "DD preprint (PDF) ↗": "度直径预印本（PDF）↗",
+  "Q6/Q7 report (PDF) ↗": "Q6/Q7 报告（PDF）↗",
+  "All dated settings ↗": "全部参数及日期对照 ↗",
+  "18 stronger codes & 13 exact distances": "18 组更强编码与 13 组精确距离",
+  "Fixed v8 · 18 constructions · 2 pending upper bounds": "固定 v8 · 18 组构造 · 2 项待验上界",
+  "constructive lower bounds": "构造下界",
+  "Fixed v8: eighteen generator matrices and nine newly settled optima. Two proposed upper bounds await acceptance.": "固定 v8：十八组生成矩阵，新增九组精确最优距离。另有两项上界待验收。",
+  "12 later constructions · dated comparisons": "12 项后续构造 · 历史表值对照",
+  "Every matching in Q₇ extends; the earlier full R7 working proof is retained.": "Q₇ 任意匹配均可延拓；此前完整 R7 工作证明继续保留。",
+  "20 December report · exact maximal-matching minimum · review pending": "12 月 20 日报告 · 极大匹配精确最小值 · 待独立审阅",
+  "12 later degree–diameter constructions": "12 项度直径后续构造",
+  "12 follow-up constructions; nine appear in the 8 December table history. Our (12,5) construction grew from 42,433 to 42,438 (+5); the 22 November table entry was 42,352 (+86). Six diameter-six constructions include 1,428,363 vertices at (15,6).": "12 项后续构造；其中 9 项载于 12 月 8 日公开表历史。 本项目 (12,5) 构造由 42,433 增至 42,438（+5）；相对 11 月 22 日表值 42,352 增加 86 点。 六项直径 6 构造包括 (15,6) 的 1,428,363 点图。",
+  "Degree–Diameter · 12 later degree–diameter constructions — 12 follow-up constructions; nine appear in the 8 December table history. Our (12,5) construction grew from 42,433 to 42,438 (+5); the 22 November table entry was 42,352 (+86). Six diameter-six constructions include 1,428,363 vertices at (15,6).": "度直径 · 12 项度直径后续构造 — 12 项后续构造；其中 9 项载于 12 月 8 日公开表历史。 本项目 (12,5) 构造由 42,433 增至 42,438（+5）；相对 11 月 22 日表值 42,352 增加 86 点。 六项直径 6 构造包括 (15,6) 的 1,428,363 点图。",
+  "Rebuilds and distance certificates": "构造复生与距离证书",
+  "Degree–Diameter · Rebuilds and distance certificates — The preprint records distance checks and Lean import logs with different scopes. At (15,6), the checked source and 844 affected old roots plus two new roots cover all final pairs. The 42,438-vertex extension inherits old distances and checks each new vertex; no complete Lean proof is claimed for that extension.": "度直径 · 构造复生与距离证书 — 预印本记录了各自范围的距离核验与 Lean 导入日志。(15,6) 利用已核源图及 844 个受影响旧起点和两个新增起点覆盖最终全部点对。42,438 点扩展继承旧点距离并核验每个新增点，无完整 Lean 证明。",
+  "Exact maximal-matching minimum · 47": "极大匹配精确最小值 · 47",
+  "The minimum size of an inclusion-maximal matching in Q₇ is exactly 47. The 20 December report gives a combinatorial proof of the exact minimum, with an attaining matching, and computer-assisted finite classifications for path and cycle extension. External peer review is pending; no new replay package or Lean formalization accompanies this report.": "Q₇ 中按包含关系极大的匹配，其最少边数恰为 47。 12 月 20 日报告以组合证明确定精确最小值并给出达到该值的匹配，路径和圈延拓使用计算机辅助有限分类。待外部同行评议；报告未附新的重放程序包或 Lean 形式化。",
+  "Ruskey–Savage · Exact maximal-matching minimum · 47 — The minimum size of an inclusion-maximal matching in Q₇ is exactly 47. The 20 December report gives a combinatorial proof of the exact minimum, with an attaining matching, and computer-assisted finite classifications for path and cycle extension. External peer review is pending; no new replay package or Lean formalization accompanies this report.": "Ruskey–Savage · 极大匹配精确最小值 · 47 — Q₇ 中按包含关系极大的匹配，其最少边数恰为 47。 12 月 20 日报告以组合证明确定精确最小值并给出达到该值的匹配，路径和圈延拓使用计算机辅助有限分类。待外部同行评议；报告未附新的重放程序包或 Lean 形式化。",
+  "Hamilton paths with two or four uncovered vertices": "两孔或四孔下的 Hamilton 路",
+  "Ruskey–Savage · Hamilton paths with two or four uncovered vertices — With exactly two or four uncovered vertices in any Qₙ (n ≥ 2), an uncovered root can reach any opposite-parity target along a Hamilton path retaining the matching.": "Ruskey–Savage · 两孔或四孔下的 Hamilton 路 — 任意 Qₙ（n ≥ 2）恰有两个或四个未覆盖顶点时，从未覆盖根点到任一异奇偶目标均存在保留匹配的 Hamilton 路。",
+  "12 later constructions": "12 项后续构造",
+  "9 listed on 8 December": "9 项载于 12 月 8 日表史",
+  "251 lower bounds": "251 项下界",
+  "191 standalone · 60 conditional": "191 项独立 · 60 项条件",
+  "Q₇ · 47-edge minimum": "Q₇ · 最少 47 条边",
+  "Exact maximal-matching size": "极大匹配的精确最小边数",
+  "Degree–Diameter: 12 later constructions; (15,6) 1,428,363, 9 listed on 8 December. Inspect this result.": "Degree–Diameter：12 项后续构造；(15,6) 1,428,363，9 项载于 12 月 8 日表史。查看此成果。",
+  "ECC: 251 lower bounds, 191 standalone · 60 conditional. Inspect this result.": "ECC：251 项下界，191 项独立 · 60 项条件。查看此成果。",
+  "Ruskey–Savage: Q₇ · 47-edge minimum, Exact maximal-matching size. Inspect this result.": "Ruskey–Savage：Q₇ · 最少 47 条边，极大匹配的精确最小边数。查看此成果。",
+  "Fixed v8: eighteen new constructive settings, 32 upper-bound deductions and nine newly settled exact distances. Two proposed upper bounds await acceptance.": "固定 v8：18 组新构造、32 项上界推论与 9 组新确定最优距离。另有两项上界待验收。",
+  "Research follow-ups & sharper verification": "研究进展与精细验证",
+  "DD and Hamilton incorporate the December reports; AJT and ECC retain their dated main follow-ups.": "DD 与 Hamilton 吸收 12 月报告；AJT、ECC 保留各自日期的主线进展。",
+  "v8.1 collects the research received since v8: AJT through dimension 13 (2 December), 12 degree–diameter follow-ups (15 December), 251 improved binary-code lower bounds (18 December), and the Q₇ exact 47-edge maximal-matching minimum and unified path/cycle report (20 December).": "v8.1 汇集 v8 后接收的研究进展：AJT 至 13 维（12 月 2 日）、度直径 12 项后续构造（12 月 15 日）、二元码 251 项下界改进（12 月 18 日），以及 Q₇ 极大匹配最小值 47 与路径／圈统一报告（12 月 20 日）。",
+  "Other domains retained": "其他领域保留",
+  "Ruskey–Savage · full Q₇ result retained; exact maximal-matching minimum 47 in the December report.": "Ruskey–Savage · 保留完整 Q₇ 结果；12 月报告确定极大匹配最小值 47。",
+  "Degree–Diameter · 12 later constructions; each setting retains its own best project result.": "度直径 · 12 项后续构造；各组参数保留本项目最佳结果。",
+  "Twelve later degree–diameter constructions": "十二项度直径后续构造",
+  "Q₇: exact 47-edge minimum for maximal matchings": "Q₇：极大匹配最少恰为 47 条边",
+  "MathRSI v8.1 brings the latest results together: AJT through dimension 13, 251 stronger binary-code bounds, twelve later degree–diameter constructions and a sharp 47-edge maximal-matching theorem for Q₇.": "MathRSI v8.1 汇集最新成果：AJT 至 13 维、251 项二元码下界改进、十二项度直径后续构造及 Q₇ 极大匹配的精确 47 边定理。",
+  "Seven research cases across v0–v8.1 and future v9+, with fixed v8 and December follow-ups in separate columns.": "七个研究案例从 v0 演进至 v8.1；固定 v8、12 月后续更新与未来 v9+ 分列。",
+  "Q₇: every matching extends; exact maximal-matching minimum 47.": "Q₇：任意匹配均可延拓；极大匹配最小值恰为 47。",
+  "DD: 12 later constructions, including (12,5) 42,438 and (15,6) 1,428,363.": "DD：12 项后续构造，包括 (12,5) 42,438 与 (15,6) 1,428,363。",
+  "Latest project constructions by setting; twelve December follow-ups are listed in the reader.": "各组参数下的最新构造；阅读页列出十二项 12 月后续成果。",
+  "Reassign geometric blocks and their connections jointly; identify all affected distance checks after sparse edits.": "联合重排几何块与连接；稀疏编辑后确定所有受影响的距离检查。",
+  "Degree–diameter · December 2026 update": "度直径 · 2026 年 12 月更新",
+  "Degree–diameter constructions by setting": "各组参数下的度直径构造",
+  "Twelve later constructions ↗": "十二项后续构造 ↗",
+  "+16 over 715 · 2026-12-08": "较 715 增 16 · 2026-12-08",
+  "+3 over 810 · 2026-12-08": "较 810 增 3 · 2026-12-08",
+  "+16 over 975 · 2026-12-08": "较 975 增 16 · 2026-12-08",
+  "+5 over 1,781 · 2026-12-08": "较 1,781 增 5 · 2026-12-08",
+  "+1 over 3,783 · 2026-12-09": "较 3,783 增 1 · 2026-12-09",
+  "+86 over 42,352 · 2026-11-22": "较 42,352 增 86 · 2026-11-22",
+  "+3 over 40,637 · 2026-12-06": "较 40,637 增 3 · 2026-12-06",
+  "+40 over 77,418 · 2026-12-06": "较 77,418 增 40 · 2026-12-06",
+  "+1 over 137,234 · 2026-12-06": "较 137,234 增 1 · 2026-12-06",
+  "+8 over 191,656 · 2026-11-28": "较 191,656 增 8 · 2026-11-28",
+  "+120 over 364,272 · 2026-12-06": "较 364,272 增 120 · 2026-12-06",
+  "+2 over 1,428,361 · 2026-12-06": "较 1,428,361 增 2 · 2026-12-06",
+  "Our best constructions across the displayed settings": "各展示参数下的最佳构造",
+  "The twelve follow-ups extend the November catalog of 44 parameter pairs. Comparisons are dated; later public entries may be larger.": "十二项后续构造延续 11 月的 44 组参数目录。对照值以当时记录为准；公开表后续条目可能更大。",
+  "December construction methods and verification": "12 月构造方法与核验",
+  "Jointly rearrange clique positions and internal incidences when a fixed placement blocks required short routes. For sparse edge deletions, prove which old roots may lose a short path and check those roots in the final graph, together with all new roots.": "固定团位使所需短路径受阻时，联合重选团位置与内部关联。稀疏删边时先证明哪些旧起点可能失去短路径，再在最终图中检查这些起点和全部新起点。",
+  "November record timeline": "11 月历史记录",
+  "November D5 record improvements · reported 2026-11-16": "11 月 D5 历史改进 · 2026-11-16",
+  "20 December report: the exact minimum is 47": "12 月 20 日报告：精确最小值为 47",
+  "The attaining matching has 7 + 33 + 7 edges. The report excludes size 46 combinatorially and rules out smaller maximal matchings by its cardinality argument. Its dense theorem covers every matching of at least 47 edges. Adding edges to an inclusion-maximal supermatching preserves the original edges and connects the threshold to full R7.": "达到下界的匹配由 7 + 33 + 7 条边组成。报告以组合论证排除 46 条边，并通过基数论证排除更小的极大匹配。新的稠密定理覆盖至少 47 条边的所有匹配；保留原边补到极大超匹配后，即回接完整 R7。",
+  "November proof: how every matching is covered": "11 月证明：如何覆盖所有匹配",
+  "v8.1: 20 December unified report; exact 47-edge minimum and the two/four-hole path theorem.": "v8.1：12 月 20 日统一报告；精确 47 边最小值与两孔／四孔路径定理。",
+  "Our highlighted constructions: (10,4) 2,567; (11,5) 37,632; (12,5) 42,438; (16,4) 16,416; (15,6) 1,428,363 vertices.": "本项目展示构造：(10,4) 2,567；(11,5) 37,632；(12,5) 42,438；(16,4) 16,416；(15,6) 1,428,363 点。",
+  "Five highlighted settings": "五组展示参数",
+  "12 follow-ups · all settings in the reader": "12 项后续构造 · 全部参数见阅读页",
+  "Ruskey–Savage: Q7 every matching extends; 47 is the exact minimum maximal-matching size. Q6 theorem and at-most-six-direction corollary retained.": "Ruskey–Savage：Q7 任意匹配均可延拓；极大匹配最少恰为 47 条边。保留 Q6 定理与至多六方向推论。",
+  "Results · Q₇ exact minimum 47; full extension theorem retained": "成果 · Q₇ 极大匹配精确最小值 47；保留完整延拓定理",
+  "Q₇ maximal matching · exact minimum": "Q₇ 极大匹配 · 精确最小值",
+  "edges · attained (20 Dec. report)": "条边 · 可达到（12 月 20 日报告）",
+  "Q₆ theorem & six-direction corollary retained": "保留 Q₆ 定理与六方向推论"
+});
+
+Object.assign(window.MATHRSI_ZH, {
+  "Escape competing repairs": "跳出相互冲突的修补",
+  "Trace the shared resource behind recurring failures, then change the blocking choice and dependent assignments together.": "追踪反复失败所争用的共同资源，联合调整阻塞选择与下层分配。",
+  "Verify only provably affected inputs": "精确核验受影响输入",
+  "Prove which obligations a local edit can change, reuse the verified remainder and check every affected and new input.": "证明局部修改会影响哪些义务，复用已核余域，检查全部受影响和新增输入。",
+  "Use a concrete conflict to identify a frozen choice; try a coupled change without dropping original constraints.": "以具体冲突定位冻结选择，在保留原约束下尝试联动修改。",
+  "Choose the next proof gate using surviving obstructions; reserve expensive checks for the remaining domain.": "按存活障碍选择下一个证明工具，将高成本检查留给真正剩余的域。",
+  "Prove that all new failures lie in an affected set; evaluate candidates and verify the final combined edit on that set and new inputs.": "证明所有新增失败均落入受影响集合，在该集合与新增输入上评价候选并核验最终联合修改。"
+});
+
+Object.assign(window.MATHRSI_ZH, {"Use surviving obstructions": "利用存活障碍", "Choose the next proof gate from actual remaining failures; reserve costly checks for the residual domain.": "根据真实剩余障碍选择下一项证明工具，将高成本检查留给剩余域。"});
+
+/* Property B December technical report */
+Object.assign(window.MATHRSI_ZH, {
+  "Property B: eight finite bounds and a uniform Lean theorem": "Property B：八项有限下界与统一 Lean 定理",
+  "The December technical report presents eight improved lower bounds for k = 5–12 and a Lean-verified, exponentially growing lower-order additive gain for every k ≥ 12.": "12 月技术报告给出 5–12 元的八项下界改进，以及所有 k ≥ 12 随参数指数增长的低阶加性增益；统一定理通过 Lean 验证。",
+  "Property B report (PDF) ↗": "Property B 论文（PDF）↗",
+  "Explicit lower-order gain: at least 2 for every k ≥ 12 and more than 100 million at k = 64, from the closed-form floor in the uniform theorem.": "显式低阶加性增益：对所有 k ≥ 12 至少为 2；由统一定理给出的闭式下界，k = 64 时超过 1 亿。"
+});
+
+/* Cubic multigraph bisections report */
+Object.assign(window.MATHRSI_ZH, {
+  "Cubic multigraph bisections: 0.1202 → 0.117730590": "三正则多重图等分割：0.1202 → 0.117730590",
+  "The R153 working report bounds the bisection width by 0.117730590N for every cubic multigraph on N ≥ 23,148,096 vertices, a 2.054% reduction in the coefficient.": "R153 工作报告证明，对顶点数 N ≥ 23,148,096 的任意三正则多重图，等分割宽度至多为 0.117730590N，上界系数降低 2.054%。",
+  "R153 report (PDF) ↗": "R153 论文（PDF）↗",
+  "Proof and replay package ↗": "证明与复验包 ↗",
+  "LaTeX source ↗": "LaTeX 源码 ↗",
+  "Interactive research rounds ↗": "交互迭代图 ↗"
+});

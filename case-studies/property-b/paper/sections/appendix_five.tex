@@ -1,0 +1,548 @@
+\subsection{Complete Branch-by-Branch Proof of \texorpdfstring{$m(5) \ge 35$}{m(5) >= 35} (\texorpdfstring{$M = 34$}{M = 34}, \texorpdfstring{$19 \le v \le 25$}{19 <= v <= 25})}\label{app:five}
+
+Throughout this subsection, $H = (V,E)$ denotes a padded simple $5$-uniform hypergraph on $v \in \{19,\dots,25\}$ vertices with $|E| = 34$ edges and pair coverage ($\lambda(x,y) \ge 1$ for all $x \ne y$) obtained from \cref{lem:counterexample-reduction}. Consequently,
+\[
+\sum_{x \in V} d(x) = 170, \qquad 4d(x) = \sum_{y \in V \setminus \{x\}} \lambda(x,y) \ge v - 1.
+\]
+We write $\delta = \min_{x \in V} d(x)$ for the minimum degree of $H$ and $\tau(x,y,z) = |\{e \in E : \{x,y,z\} \subseteq e\}|$ for the common triple count of $x,y,z$ (which sums $\mu_T$ over all lock traces $T \supseteq \{x,y,z\}$, whereas an \emph{exact trace} count means $\mu_T$ itself). Assuming for contradiction that $H$ is not 2-colorable, every choice of distinct vertices $x_1,\dots,x_s \in V$ must avoid all strict finite profiles (\cref{lem:cond-greedy,lem:weak-duality}) and therefore belong to the explicitly listed residual profiles for that branch. We show that for every $v\in\{19,\dots,25\}$, this forces a combinatorial contradiction. Each finite profile claim below means exhaustive pair-budget recursion or the exact vertex-splitting recurrence of \cref{lem:trace-recurrence}, with degrees, codegrees and additional restrictions stated at its use. Rejection by a strict projection retains all $34$ edges. The finite input tables, residual lists, saved rational witnesses and their exact checkers are mapped branch by branch in \cref{sec:reproduce-m5}; their role is to establish the specified finite inequalities, while the arguments below connect them to actual vertices of $H$.
+
+\subsubsection{Nineteen Vertices (\texorpdfstring{$v = 19$}{v = 19})}\label{sec:m5-v19}
+
+Pair coverage gives $d(x) \ge \ceil{18/4} = 5$, and $\sum_x d(x) = 170 < 19 \cdot 9 = 171$ implies $5 \le \delta \le 8$. Fixing a single lock of degree $5, 6$, or $7$ at position $10$ gives failure bounds $23{,}003/24{,}310$, $896/935$, and $23{,}589/24{,}310$, all strictly below $1$.
+
+Assume $\delta = 8$, and let $r = |\{x \in V : d(x) = 8\}|$. Since $8r + 9(19-r) \le 170$, we have $r \ge 1$.
+\begin{itemize}[leftmargin=*,nosep]
+\item If $r \le 2$, every vertex of degree $\ge 9$ has degree at most $8 + r \le 10$. A degree-$8$ vertex $x$ has codegree excess $4\cdot 8 - 18 = 14$, hence at least $18 - 14 = 4$ unit-codegree neighbors, at least one of which has degree $9$ or $10$. Placing $(x,y)$ at positions $(7,8)$ yields strict bounds $95{,}881/97{,}240$ (for $(8,9)$) and $94{,}049/97{,}240$ (for $(8,10)$).
+\item If $r \ge 3$ and two degree-$8$ vertices have codegree $\lambda \in \{3,\dots,8\}$, placing them at positions $(1,11)$ gives six strict two-lock profiles. Otherwise, select three degree-$8$ vertices $x_1,x_2,x_3$ with pairwise codegrees $a,b,c \in \{1,2\}$ and common triple count $t = \tau(x_1,x_2,x_3)$. By \eqref{eq:trace-restoration},
+\[
+\begin{aligned}
+&\mu_{123}=t,\quad\mu_{12}=a-t,\quad\mu_{13}=b-t,\quad\mu_{23}=c-t,\\
+&\mu_1=8-a-b+t,\quad\mu_2=8-a-c+t,\quad\mu_3=8-b-c+t,\\
+&\mu_\emptyset=10+a+b+c-t.
+\end{aligned}
+\]
+Up to relabeling, the nonnegativity constraints $0 \le t \le \min(a,b,c)$ leave nine explicit profiles $(a,b,c;t) \in \{(1,1,1;0,1),\, (1,1,2;0,1),\, (1,2,2;0,1),\, (2,2,2;0,1,2)\}$, all nine of which have strict certificates. Thus $v=19$ is impossible.
+\end{itemize}
+
+\subsubsection{Twenty Vertices (\texorpdfstring{$v = 20$}{v = 20})}\label{sec:m5-v20}
+
+At $v=20$, $5 \le \delta \le 8$, and any vertex of degree $d$ has codegree excess $4d - 19$ and at least $19 - (4d-19) = 38 - 4d$ unit-codegree neighbors.
+
+\paragraph{Case 1: $\delta \in \{5,6\}$.}
+If $\delta = 5$, a degree-$5$ vertex $x$ has at least $18$ unit neighbors; they cannot all have degree $\ge 9$ because $5 + 18\cdot 9 + 5 = 172 > 170$. Choosing a unit neighbor of degree $d_2 \in \{5,6,7,8\}$ and placing the pair at $(10,11)$ gives four strict two-lock profiles. If $\delta = 6$ and a second vertex of degree $6$ or $7$ exists, all $12$ possible pair profiles with codegree $1 \le \lambda \le 6$ are strict. Otherwise, the remaining $19$ vertices have degree $\ge 8$; since $6 + 19\cdot 8 = 158$ leaves excess $12$, at least $19 - 12 = 7$ vertices have degree $8$. Because $x$ has codegree excess $4\cdot 6 - 19 = 5$, at least two degree-$8$ vertices are unit neighbors of $x$, and this $(6,8)$ unit profile is strict. Across all $17$ profiles for $\delta \in \{5,6\}$, the maximum bound is $23{,}921/24{,}310 < 1$.
+
+\paragraph{Case 2: $\delta = 7$ with $r \ge 3$ degree-seven vertices.}
+Let $r$ be the number of degree-$7$ vertices and $L$ be the set of degree-$8$ vertices. Two-lock certificates exclude unit $(7,7)$ pairs and any $(7,7)$ or $(7,8)$ pair of codegree $\ge 4$; three-lock certificates exclude all $(7,7,7)$ triples with codegrees in $\{2,3\}$ containing at least one $3$. Thus every pair of degree-$7$ vertices has codegree $2$.
+\begin{itemize}[leftmargin=*,nosep]
+\item If $r \ge 4$, four degree-$7$ locks have all six pair budgets equal to $2$. Enumerating the exact common quadruple count $q \in \{0,1,2\}$ and the four exact triple counts yields $20 + 5 + 1 = 26$ profiles, all strict.
+\item If $r = 3$, then $3\cdot 7 + 17\cdot 8 = 157$ leaves degree excess $13$, so $|L| \ge 4$. Choosing any $z \in L$, the $(7,7,8)$ triple tables exclude codegree $3$ and any mixed codegree pattern containing both $1$ and $2$, forcing $z$ to have codegrees either $(1,1,1)$ or $(2,2,2)$ to the three degree-$7$ vertices. The resulting $(7,7,7,8)$ four-lock domains contain $11$ and $26$ profiles, respectively, all strict (maximum $12{,}107/12{,}155 < 1$).
+\end{itemize}
+
+\paragraph{Case 3: $\delta = 7$ with $r = 2$ degree-seven vertices.}
+Write $x,y$ for the two degree-$7$ vertices; since $2\cdot 7 + 18\cdot 8 = 158$, we have $|L| \ge 6$. If $\lambda(x,y) = 3$, adjoining any $z \in L$ produces a strict two- or three-lock profile, so $\lambda(x,y) = 2$. For each $z \in L$, the $(7,7,8)$ triple table leaves only two residual patterns: (i) $\lambda(x,z) = \lambda(y,z) = 1$ with $\tau(x,y,z) = 0$, or (ii) $\lambda(x,z) = \lambda(y,z) = 2$. Pattern~(ii) together with any second vertex $w \in L \setminus \{z\}$ yields a strict $(7,7,8,8)$ four-lock profile (or a strict pair of codegree $\ge 4$), so every $z \in L$ satisfies~(i). For any distinct $z,w \in L$, the only non-strict $(7,7,8,8)$ profile has $\lambda(x,y)=\lambda(z,w)=2$, all four cross-codegrees equal to $1$, and all common triple and quadruple counts equal to $0$. Consequently, the two $xy$-edges contain no vertex of $L$, and each of the remaining $5$ edges incident to $x$ contains at most one vertex of $L$, covering at most $5 < |L|$ vertices of $L$, a contradiction. (Strict maximum: $11{,}437/11{,}440 < 1$.)
+
+\paragraph{Case 4: $\delta = 7$ with $r = 1$ degree-seven vertex.}
+Let $x$ be the unique degree-$7$ vertex, so $|L| \ge 8$. Pair and triple tables restrict all codegrees within $\{x\} \cup L$ to $\{1,2\}$. The $674$ labeled $(7,8,8,8)$ profiles reduce to $6$ residual orbits up to permuting the three degree-$8$ locks $a,b,c$: in every residual orbit, $\lambda(a,b)=\lambda(a,c)=\lambda(b,c)=2$, the common quadruple count is $0$, and $((\lambda(x,a),\lambda(x,b),\lambda(x,c));\, (\tau_{xab},\tau_{xac},\tau_{xbc},\tau_{abc}))$ is one of
+\[
+\begin{gathered}
+(1,1,1;\,0,0,0,0),\quad(2,2,1;\,0,0,0,0),\quad(2,2,2;\,0,0,0,0),\\
+(2,2,2;\,0,0,0,1),\quad(2,2,2;\,0,0,1,0),\quad(2,2,2;\,0,0,2,0).
+\end{gathered}
+\]
+Partition $L = A \sqcup B$ by $A = \{z \in L : \lambda(x,z)=1\}$ and $B = \{z \in L : \lambda(x,z)=2\}$. Because $(1,1,2)$ does not appear among the residual $x$-codegree triples, if $B \ne \emptyset$ then $|A| \le 1$.
+\begin{itemize}[leftmargin=*,nosep]
+\item If $|A| = 1$, then $|B| \ge 7$; the $(2,2,1;\, 0,0,0,0)$ residual implies $\tau(x,b_1,b_2) = 0$ and $\tau(x,a,b_1) = 0$ for all $a \in A$ and $b_1 \ne b_2 \in B$, so the $x$-incidences with $A \cup B$ are pairwise edge-disjoint, requiring $2|B| + 1 \ge 15 > 7 = d(x)$ edges, impossible.
+\item If $B = \emptyset$, then $|A| \ge 8$ and the $(1,1,1;\, 0,0,0,0)$ residual forces every $x$-edge to contain at most one vertex of $A$, covering at most $7 < 8$ vertices.
+\item If $A = \emptyset$, then $|B| \ge 8$ and the four $(2,2,2)$ residuals have $\tau_{xab} + \tau_{xac} + \tau_{xbc} \le 2$, which forbids any $x$-edge from containing three vertices of $B$ (a common quadruple $\{x,a,b,c\}$ would give $\tau_{xab}+\tau_{xac}+\tau_{xbc} \ge 3$). Hence each of the $7$ edges incident to $x$ contains at most $2$ vertices of $B$, giving $16 \le 2|B| = \sum_{z \in B} \lambda(x,z) \le 2\cdot 7 = 14$, a contradiction. (Strict maximum: $4289/4290 < 1$.)
+\end{itemize}
+
+\paragraph{Case 5: $\delta = 8$.}
+Here $|L| \ge 10$. Two-lock profiles exclude codegrees $\ge 4$. On four degree-$8$ locks with pairwise codegrees in $\{1,2,3\}$, there are $12{,}103$ labeled profiles; strict three-lock projections leave $976$ labeled profiles ($95$ orbits), and strict four-lock certificates leave $16$ residual orbits. Every residual containing a codegree-$3$ pair has all common triple and quadruple counts equal to $0$. If $\lambda(p,q) = 3$ for some $p,q \in L$, applying this to $\{p,q,u,v\}$ for all $u,v \in L \setminus \{p,q\}$ shows that no $p$-edge contains two vertices of $L \setminus \{p\}$, so $8$ edges through $p$ cannot cover $|L|-1 \ge 9$ vertices. Thus all codegrees in $L$ lie in $\{1,2\}$.
+
+Let $G$ be the unit-codegree graph on $L$ ($u \sim v \iff \lambda(u,v)=1$). Strict unit-triangle profiles make $G$ triangle-free, and the $16$ residual four-lock orbits restrict every induced $4$-vertex subgraph of $G$ to $\overline{K_4}$, $K_2 + 2K_1$, $P_4$, $K_{1,3}$, or $C_4$ (in particular, $P_3 + K_1$ is forbidden); moreover, a $C_4$ has common quadruple count $1$, while all other allowed $4$-vertex shapes have common quadruple count $0$.
+\begin{itemize}[leftmargin=*,nosep]
+\item Any two vertices $u,v \in L$ have at most $2$ common neighbors in $G$: if $a,b,c$ were three common neighbors, triangle-freeness makes $\{a,b,c\}$ independent, so $\{u,v,a,b\}$ and $\{u,v,a,c\}$ induce $C_4$'s with common quadruple count $1$. Since $\lambda(u,a) = 1$, the unique $ua$-edge in $H$ must contain both $\{u,v,a,b\}$ and $\{u,v,a,c\}$, hence contains $\{u,a,b,c\}$, which induces $K_{1,3}$ with positive common quadruple count, a contradiction.
+\item If some $x \in L$ has $d_G(x) \ge 3$ with neighbors $a,b,c$, then $\{a,b,c\}$ is independent. Any $z \notin N_G[x]$ must be adjacent to at least two of $a,b,c$ (otherwise $z$ and two non-neighbors in $\{a,b,c\}$ with $x$ induce $P_3 + K_1$). If $z$ is adjacent to all three, $x$ and $z$ share $3$ common neighbors, impossible; if $z$ is adjacent to $a,b$ and not $c$, then $\{a,b,z,c\}$ induces $P_3 + K_1$, also impossible. Thus $N_G[x] = L$ and $G$ is a star centered at $x$. Choosing a leaf $p \in L \setminus \{x\}$ and $S = L \setminus \{x,p\}$ ($|S| \ge 8$), every $p$-edge contains at most $2$ vertices of $S$ (since $4$ leaves induce $\overline{K_4}$ with quadruple count $0$) and the unique $px$-edge contains at most $1$ vertex of $S$ (since $K_{1,3}$ has quadruple count $0$), giving $17 \le 2|S| + 1 = \sum_{z \in S}\lambda(p,z) + \lambda(p,x) \le 2d(p)=16$, impossible.
+\item Hence $\Delta(G) \le 2$. If $b$ has two neighbors $a,c$, every $z \notin \{a,b,c\}$ must be adjacent to $a$ or $c$ to avoid $P_3 + K_1$, so $|L| \le 5 < 10$. Thus $\Delta(G) \le 1$, so $G$ contains no $C_4$ and every $4$-subset of $L$ has common quadruple count $0$. For any $p \in L$, each of its $8$ incident edges contains at most $2$ vertices of $L \setminus \{p\}$, contradicting $\sum_{z \in L \setminus \{p\}} \lambda(p,z) \ge 2(|L|-1) - 1 \ge 17 > 16$. This closes $v=20$.
+\end{itemize}
+
+\subsubsection{Twenty-One Vertices (\texorpdfstring{$v = 21$}{v = 21})}\label{sec:m5-v21}
+
+At $v=21$, $5 \le \delta \le 8$, and vertices of degrees $5,6,7,8$ have codegree excesses $0,4,8,12$. Let $L = \{x \in V : d(x)=8\}$. We first record two reusable unit-neighbor lemmas.
+
+\begin{lemma}[Six-center and seven-center unit-neighbor lemmas at $v=21$]\label{lem:v21-centers}
+In a non-2-colorable padded $34$-edge $H$ on $21$ vertices:
+\begin{enumerate}[leftmargin=*,nosep]
+\item If $d(x)=6$ and $U \subseteq L$ is a set of at least $7$ unit-codegree degree-$8$ neighbors of $x$, then every pair in $U$ has codegree $2$ and every $x$-edge contains at most $2$ vertices of $U$.
+\item If $d(x)=7$ and $U \subseteq L$ is a set of at least $3$ unit-codegree degree-$8$ neighbors of $x$, then every pair in $U$ has codegree $2$ and every $x$-edge contains at most $2$ vertices of $U$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The $11$ $(6,8,8)$ profiles with $\lambda(u,v) \ge 3$ are all strict, so $\lambda(u,v) \in \{1,2\}$ on $U$. Among the $62$ $(6,8,8,8)$ profiles on $x$ and three vertices of $U$, $50$ are strict (maximum $934/935$), leaving $12$ residuals, all with common quadruple count $0$ and $U$-codegrees either $(2,2,2)$ or $(1,1,2)$ (with all common triples $0$ in the $(1,1,2)$ case). Thus in the unit graph $G_U$ on $U$, every induced $3$-subset is $\overline{K_3}$ or $P_3$ (no $K_3$ and no $K_2 + K_1$). If $G_U$ contains an edge $ab$, every other vertex joins exactly one of $a,b$: joining neither gives $K_2+K_1$ and joining both gives a triangle. Grouping vertices by this adjacency gives a complete bipartite graph, since same-side edges create triangles and missing cross-edges create $K_2+K_1$. Every pair extends to a $P_3$: add a vertex on the opposite side for same-side pairs, and on a side of size at least two for opposite-side pairs. Such a side exists since $|U|\ge7$. Therefore the $(1,1,2)$ residual has $\tau = 0$, preventing any $x$-edge from containing two vertices of $U$ and leaving $6$ edges unable to cover $|U| \ge 7$. Hence $G_U$ is edgeless, all $U$-pairs have codegree $2$, and vanishing common quadruples limit each $x$-edge to at most $2$ vertices of $U$. For part~(2), the eleven strong $(7,8,8)$ profiles first
+exclude codegree at least three between two unit eight-neighbors
+of the seven-centre. The resulting pair-codegrees are one or two;
+the complete $62$ $(7,8,8,8)$ profiles then apply. Their nine residuals all have $U$-codegrees $(2,2,2)$ and common quadruple $0$.
+\end{proof}
+
+\paragraph{Case 1: $\delta = 5$.}
+A degree-$5$ vertex $x$ has excess $0$, so its $5$ incident edges partition $V \setminus \{x\}$ into five $4$-sets. If another vertex $y$ of degree $5$ or $6$ exists, choosing $z \in V \setminus \{x,y\}$ of minimum degree gives $d(z) \le 8$ (as $5+5+19\cdot 9 = 181 > 170$), and all $(5,5/6,d_3)$ triples are strict. Thus $x$ is the unique vertex of degree $\le 6$, and the remaining $20$ vertices have degree $\ge 7$. Let $r$ count degree-$7$ vertices, so $|L| \ge 15 - 2r$.
+\begin{itemize}[leftmargin=*,nosep]
+\item $r \ge 3$: The only residual $(5,7,7)$ profile has $\lambda(y,z)=2$ and $\tau(x,y,z)=1$, forcing all degree-$7$ vertices into a single $x$-edge, so $r \le 4$. Taking $x$ and three such degree-$7$ vertices gives two $(5,7,7,7)$ profiles (with $0$ or $1$ extra exact seven-triple), both strict.
+\item $r = 2$: Here $|L| \ge 11$, and the unique $(5,7,7)$ residual places $y,z$ in a common $xyz$-edge $e$. Choosing $u \in L \setminus e$ gives $\lambda(x,u)=1$ and $\tau(x,y,u)=\tau(x,z,u)=0$. The strict $(5,7,8)$ triple profiles exclude $\lambda(y,u)\ge3$ and $\lambda(z,u)\ge3$, so both codegrees lie in $\{1,2\}$. All $8$ resulting $(5,7,7,8)$ profiles are strict.
+\item $r = 1$: Here $|L| \ge 13$. Removing the at most $3$ vertices of $L$ in the unique $xy$-edge leaves $S \subseteq L$ of size $|S| \ge 10$. The strict $(5,7,8)$ and $(5,8,8)$ triple profiles first exclude codegrees at least three from $y$ to $S$ and within $S$, respectively. For any $z,w \in S$, the sole remaining $(5,7,8,8)$ residual has $\lambda(y,z)=\lambda(y,w)=1$, $\lambda(z,w)=2$, and all common triples/quadruples $0$, so each of the $7$ edges on $y$ contains at most one vertex of $S$, impossible for $|S| \ge 10$.
+\item $r=0$: Here $|L|\ge15$. The strict $(5,8,8)$ triple
+profiles exclude every eight--eight codegree at least three
+(the centre's two codegrees are one and its common triple
+count is zero or one). Thus all eight-pair codegrees are
+one or two before the four-lock table is used. All five
+residuals among the $62$ $(5,8,8,8)$ profiles have common quadruple $0$, so each of the $5$ edges on $x$ contains at most $2$ vertices of $L$, covering at most $10 < 15$. (Strict maximum across $169$ certificates: $9723/9724 < 1$.)
+\end{itemize}
+
+\paragraph{Case 2: At least two degree-six vertices.}
+Select two degree-$6$ vertices $x,y$ and a minimum-degree $z \in V \setminus \{x,y\}$, so $d(z) \in \{6,7,8\}$. The excess four at each six-vertex bounds its codegrees by five;
+codegree-five pairs are strict. For the remaining codegrees one
+through four, each six-centre's two chosen codegrees have sum at
+most six. Under these proved budgets, the complete $(6,6,6)$,
+$(6,6,7)$, and $(6,6,8)$ domains contain $90, 103,$ and $105$ profiles; all $(6,6,6)$ and $(6,6,7)$ profiles are strict, and $(6,6,8)$ leaves only four residuals:
+\[
+(\lambda_{xy},\lambda_{xz},\lambda_{yz};\tau_{xyz}) \in \{(1,1,1;0),\, (2,1,1;0),\, (2,1,2;1),\, (2,2,1;1)\}.
+\]
+Thus $H$ has exactly two degree-$6$ vertices, no degree-$7$ vertices, and $|L| \ge 13$. If $\lambda(x,y)=1$, every $z \in L$ is unit to $x,y$ with $\tau(x,y,z)=0$, and four-lock tables force $\tau(x,z,w)=0$ for all $z,w \in L$, so $6$ edges on $x$ cover at most $6 < 13$ vertices of $L$. If $\lambda(x,y)=2$, $x$ and $y$ each have excess $3$ left outside $\{x,y\}$, so at least $13 - 6 = 7$ vertices $U \subseteq L$ are unit to both $x$ and $y$ and (by the $(2,1,1;0)$ residual) avoided by both $xy$-edges. By \cref{lem:v21-centers}(1), all pairs in $U$ have codegree $2$. Since $4$ non-$xy$ edges on $x$ cover $|U| \ge 7$, one contains distinct $u,v \in U$; adjoining $w \in U \setminus \{u,v\}$ gives $14$ five-lock $(6,6,8,8,8)$ profiles with $\tau(x,u,v)=1$, all strict (maximum $102{,}547/102{,}960 < 1$).
+
+\paragraph{Case 3: Unique degree-six vertex $x$ and $r = 0$ degree-seven vertices.}
+Here $|L| \ge 16$, and $x$ has at least $16 - 4 = 12$ unit neighbors $U \subseteq L$. By \cref{lem:v21-centers}(1), each of the $6$ edges on $x$ contains at most $2$ vertices of $U$, forcing equality: $|U| = 12$, every $x$-edge contains $2$ vertices of $U$, $L = U \sqcup B$ with $|B|=4$ and $\lambda(x,b)=2$ for all $b \in B$, and the remaining $4$ vertices $C$ have degree $9$ and $\lambda(x,c)=1$. For each $u \in U$, $\sum_{u' \in U \setminus \{u\}}\lambda(u,u') = 22$ and $\lambda(u,x)=1$, leaving $\sum_{z \in B \cup C}(\lambda(u,z)-1) = 32 - 23 - 8 = 1$, so $\lambda(u,z) \in \{1,2\}$ for all $z \in B \cup C$. Choosing $b \in B$ and an $xb$-edge containing $u,v \in U$, the $(6,8,8,8)$ profile on $(x,u,v,b)$ has common quadruple $1$ and $\lambda(u,b),\lambda(v,b) \in \{1,2\}$, yielding $5$ profiles, all strict (maximum $12{,}152/12{,}155 < 1$).
+
+\paragraph{Case 4: Unique degree-six vertex $x$ and $r \ge 1$ degree-seven vertices.}
+For any two degree-$7$ vertices $y,z$, the $120$ $(6,7,7)$ profiles leave only two residuals: $A = (1,1,2;1)$ and $B = (2,2,1;0)$.
+\begin{itemize}[leftmargin=*,nosep]
+\item If $r \ge 3$, all $x$-to-seven codegrees are equal (either all $1$ under $A$ or all $2$ under $B$), giving $4$ four-lock $(6,7,7,7)$ profiles on $x$ and three sevens, all strict.
+\item If $r = 2$, $|L| \ge 12$. Under $B$, choosing a unit neighbor $u \in L$ of $x$ gives $20$ strict $(6,7,7,8)$ profiles. Under $A$, removing $x$'s $\le 4$ non-unit neighbors and the $\le 2$ vertices of $L$ in the $xyz$-edge $e$ leaves $U \subseteq L$ with $|U| \ge 6$; four-lock tables force $U$ to be unit to $y,z$, and choosing $u,v \in U$ outside the second $yz$-edge yields $11$ strict $(6,7,7,8,8)$ profiles.
+\item If $r = 1$, let $y$ be the seven, so $|L| \ge 14$, $a = \lambda(x,y) \in \{1,2\}$, and $x$'s unit neighbors $U \subseteq L$ satisfy $|U| \ge 10$ (if $a=1$) or $|U| \ge 11$ (if $a=2$). By \cref{lem:v21-centers}(1), all $U$-pairs have codegree $2$ and at most $2$ lie in each $x$-edge. The $134$ $(6,7,8,8)$ profiles exclude $U$ from $xy$-edges when $a=2$ (leaving $4$ non-$xy$ edges unable to cover $11$ vertices) and force all $\lambda(y,u)$ equal with zero common quadruples when $a=1$. Since $y$ has excess $8 < 10 \le |U|$, $\lambda(y,u)=1$ for all $u \in U$. Removing the at most one $U$-vertex in the $xy$-edge leaves $S \subseteq U$ of size $\ge 9$; choosing $u,v \in S$ in a common $x$-edge and $w \in S \setminus \{u,v\}$ gives $14$ five-lock $(6,7,8,8,8)$ profiles ($9$ direct and $5$ shared-layout strict, maximum $169{,}595{,}751{,}971 / 171{,}600{,}000{,}000 < 1$).
+\end{itemize}
+
+\paragraph{Case 5: $\delta = 7$ with $r \ge 3$ degree-seven vertices.}
+Here $|L| \ge 19 - 2r$, and strong pair/triple tables restrict $(7,7)$ and $(7,8)$ codegrees to $\{1,2\}$. On four degree-$7$ locks, $674$ labeled profiles reduce (via $567$ direct and $71$ shared-layout certificates) to $36$ labeled residuals ($9$ orbits) whose unit graphs are $K_4, K_{1,3}, C_4,$ or $\overline{K_4}$.
+\begin{itemize}[leftmargin=*,nosep]
+\item If $r \ge 5$, a graph on at least five vertices whose induced four-sets lie in
+$\{K_4,K_{1,3},C_4,\overline{K_4}\}$ is complete or complete bipartite
+(allowing an empty part). A triangle forces every fourth point to
+complete a $K_4$, then any two outside points are adjacent. Otherwise,
+if there is an edge $ab$, every other point joins exactly one of
+$a,b$: joining both creates a triangle; joining neither is incompatible
+with any allowed four-set containing $ab$ and a fourth point.
+Same-side edges create triangles and missing cross-edges create
+a forbidden $P_4$. Thus any five chosen vertices have graph
+$K_5,\overline{K_5},K_{1,4}$ or $K_{2,3}$; filtering the $1{,}143$ five-lock profiles by residual four-lock projections leaves $55$ profiles, all strict.
+\item If $r = 4$, $|L| \ge 11$; extending the $9$ four-lock residual orbits by any $u \in L$ gives $2{,}000$ five-lock profiles ($1{,}993$ direct and $7$ shared-layout strict).
+\item If $r = 3$, $|L| \ge 13$. For $u \in L$, let $p(u) \in \{0,1,2,3\}$ be its number of codegree-$2$ connections to the three sevens; $\sum_{u \in L}(3 - p(u)) \ge 3|L| - 24 \ge 15 > 3 + 3\cdot 2 + 3\cdot 1 = 12$ forces two vertices of $L$ to share a non-$222$ pattern.
+They have a common unit seven-centre, so the strict $(7,8,8)$
+triple exclusion already used in \cref{lem:v21-centers}(2)
+bounds their mutual codegree by two. Thus these actual vertices
+satisfy the input conditions of the following five-lock table. The $1{,}722$ five-lock $(7,7,7,8,8)$ orbits ($1{,}707$ direct, $12$ shared-layout strict) leave only $3$ residuals, all with seven-seven codegrees $2$, eight-pattern $(1,1,1)$, and eight-eight codegree $2$. Thus each of the six nonconstant patterns occurs at most once.
+The seven--seven codegrees two consume six of the twenty-four excess,
+so $\sum_{u\in L}p(u)\le18$ and
+$\sum_{u\in L}(3-p(u))\ge21$. The six nonconstant patterns contribute
+at most nine to the latter sum, while pattern $222$ contributes zero;
+therefore at least four eights have pattern $111$; taking three of them with the three sevens yields $67$ labeled $(7,7,7,8,8,8)$ extensions ($66$ direct and $1$ shared-layout strict, maximum $5{,}550{,}369{,}862 / 5{,}561{,}110{,}555 < 1$).
+\end{itemize}
+
+\paragraph{Case 6: $\delta = 7$ with $r = 2$ degree-seven vertices.}
+Let $x,y$ be the two sevens, $|L| \ge 15$, and $a = \lambda(x,y) \in \{1,2\}$. Partition $L = A \sqcup B \sqcup C \sqcup D$ by $(\lambda(x,u),\lambda(y,u)) \in \{(1,1),(1,2),(2,1),(2,2)\}$, so $|B|+|C|+2|D| \le 18 - 2a$ and $2|A|+|B|+|C| \ge 12 + 2a$. By \cref{lem:v21-centers}(2), all pairs in $A \cup B$ and in $A \cup C$ have codegree $2$. Among the $565$ five-lock $(7,7,8,8,8)$ profiles on $x,y$ and three vertices from $A$ or $B$, $465$ direct and $34$ shared-layout certificates leave $66$ labeled residuals, with these precise consequences. For $a=2$, no three-$B$
+profile remains, so $|B|,|C|\le2$. For $a=1$, every selected
+$B$-triple has exactly one point in the unique $xy$-edge $e$;
+four such points would give $4=3|e\cap Q|$ by summing over their
+four triples, so $|B|,|C|\le3$. For $a=1$ on an $A$-triple,
+the sole residue has that exact triple once and every other
+higher trace zero. These facts and the two size inequalities imply $|A| \ge 4$ (for $a=1$) and $|A| \ge 6$ (for $a=2$). For $a=1$, four vertices of $A$ with $x,y$ give $2$ strict six-lock profiles. For $a=2$, let $I \subseteq A$ lie in the two $xy$-edges ($|I| \le 2$). Every $A$-point has a unique $x$-edge and a unique $y$-edge.
+The center lemma bounds each such edge to two $A$-points, so
+sharing an $x$-edge or a $y$-edge defines matchings $M_x,M_y$ on $A$.
+Each $xy$-edge contains at most one $A$-point by the residual
+table, making every point of $I$ isolated in both matchings.
+Write $N=A\setminus I$. On $x,y$ plus four vertices of $A$, $76$ direct and $19$ shared-layout certificates leave only $4$ residual matching configurations on $4$-subsets $Q \subseteq A$: $(\#I, \#M_x, \#M_y) \in \{(0,1,1\text{ sharing an endpoint}),\, (1,0,0),\, (0,1,1\text{ disjoint}),\, (1,1,1\text{ sharing an endpoint})\}$. If $|N| \ge 5$, every $4$-subset of $5$ vertices in $N$ contains $1$ edge of $M_x$, giving the impossible $5 = 3|M_x[Q_5]|$; thus $|N|=4, |I|=2$, $N$ has unique distinct edges $e \in M_x, f \in M_y$, and replacing $t \in f \setminus e$ by $i \in I$ produces $(1,1,0)$, outside the residual list.
+
+\paragraph{Case 7: $\delta = 7$ with $r = 1$ degree-seven vertex, and Case 8: $\delta = 8$.}
+When $r=1$, the seven $x$ has $|L| \ge 17$ and $|U| \ge 9$ unit eight-neighbors; by \cref{lem:v21-centers}(2), at least two $x$-edges contain disjoint pairs $\{u_1,u_2\},\{u_3,u_4\} \subseteq U$ and a third contains $u_5 \in U$. The seven $x$-edges have, on these five selected eight-vertices,
+the two designated pair traces once each, the $u_5$ singleton once,
+and the empty trace four times. This fixes their exact split.
+For $x$ and four selected eights at least one designated pair
+survives; the complete $27$ five-lock profiles have four strict
+shared-layout witnesses, leaving $23$ and their degree-preserving
+permutations. Enumerating five-eight traces admitting the fixed
+$x$-edge split gives $316$ profiles; filtering every one of the
+five projections by those $23$ residuals leaves $205$ profiles ($203$ direct and $2$ shared-layout strict, maximum $12{,}812{,}301{,}167 / 12{,}870{,}000{,}000 < 1$).
+
+When $\delta = 8$, $|L| \ge 19$. Pairs exclude codegrees $\ge 4$; the $63$ $(8,8,8)$ profiles ($38$ direct, $3$ shared-layout strict) force codegree-$3$ pairs to have $\tau = 0$, which would require $3$ vertices outside $L$ whereas $|V \setminus L| \le 2$. Thus $L$-codegrees lie in $\{1,2\}$, and the unit graph $G$ on $L$ is triangle-free with $\delta(G) \ge 18 - 12 = 6$. The $490$ triangle-free $(8^4)$ profiles ($356$ direct, $24$ shared-layout strict) forbid $P_3 + K_1$, give $C_4$ quadruple count $1$, and allow a positive-quadruple star only when its common
+edge $e$ has an additional leaf-triple edge $f$ avoiding the center.
+The two edges exhaust every leaf-pair codegree two. Choose a
+unit neighbor $w$ of the center outside $e$, possible since its
+unit degree is at least six and $e$ contains at most four neighbors.
+Triangle-freeness makes $w$ non-unit to the leaves. The only high
+traces on these five locks are the center-plus-three-leaves trace
+and either the leaf triple or leaf triple plus $w$: leaf pairs
+are saturated and the center's unit pairs forbid other high traces.
+Both profiles are strict, with bounds $99/104$ and
+$28464999941/28599997140$. Thus every surviving star has zero
+common quadruple count. As at $v=20$, two $C_4$'s sharing an edge would force a positive-quadruple star, so any pair in $G$ has $\le 2$ common neighbors, whereas any non-edge $xz$ avoids $P_3 + K_1$ only if $z$ is adjacent to at least $d_G(x)-1 \ge 5$ neighbors of $x$, a contradiction. If no non-edge exists, $G$ is complete, contrary to triangle-freeness and $|L|\ge19$. This closes $v=21$.
+
+\subsubsection{Twenty-Two Vertices (\texorpdfstring{$v = 22$}{v = 22})}\label{sec:m5-v22}
+
+At $v=22$, $\delta \ge \ceil{21/4} = 6$, excesses at degrees $6,7,8$ are $3,7,11$, and if $r,t$ count vertices of degrees $6$ and $7$, then $6r + 7t + 8(22-r-t) \le 170$ yields $2r + t \ge 6$.
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{$r = 0$ ($t \ge 6$):} Pair and triple profiles exclude codegrees $\ge 3$ among degree-$7$ vertices. On five degree-$7$ locks, $29$ of the $34$ unlabeled $5$-vertex conflict graphs ($974$ labeled graphs, $1{,}601$ trace orbits) are directly strict, leaving only $K_2+3K_1$, $K_3+2K_1$, $2K_2+K_1$, $K_4+K_1$, and $K_3+K_2$. Filtering all $2^{15}$ six-vertex graphs so that every $5$-vertex induced subgraph lies among these five shapes leaves $180$ labeled graphs across $7$ isomorphism types ($K_3+3K_1, 2K_2+2K_1, K_4+2K_1, K_3+K_2+K_1, 3K_2, K_4+K_2, 2K_3$) generating $845$ trace orbits: $832$ are directly strict, $2$ close by avoiding quotas, and $11$ close by shared-layout weak duality (maximum $42{,}788{,}681{,}939 / 42{,}900{,}004{,}290 < 1$).
+\item \emph{$r \ge 3$:} Four degree-$6$ locks generate $169$ orbits, all strict, so $r = 3$. If $t \ge 1$, three lows plus one seven generate $687$ orbits, all strict. If $t = 0$, the remaining $19$ vertices have degree $8$ and at least $19 - 9 = 10$ of them ($U$) are unit to all three lows. Adding $u \in U$ leaves $4$ of $53$ orbits; adding $w \in U \setminus \{u\}$ leaves $2$ of $90$ orbits, in which $\lambda(u,w)=2$ and no edge contains $\{x_i,u,w\}$, so $6$ edges on $x_1$ cover at most $6 < 10$ vertices of $U$.
+\item \emph{$r = 2$ ($t \ge 2$):} Two lows plus two sevens leave $9$ of $1{,}302$ orbits. If $t \ge 4$, adding a third seven leaves $2$ of $24$ orbits, and a fourth seven gives $3$ strict six-lock profiles ($129/130$). If $t=3$, the seventeen remaining degrees sum to $137$,
+so sixteen are eight and one is nine. The two lows exclude at most
+six eights from their common unit pool, leaving at least ten.
+Adding one to the two five-lock residues, without constraining
+its codegrees to the three sevens, gives $765$ strict orbits. If $t = 2$, adding one of the $\ge 12$ unit degree-$8$ vertices ($U$) leaves $1$ of $1{,}267$ orbits, which has both low--low and seven--seven codegree two,
+all other selected pairs unit and no trace of size at least three.
+The low--low pair uses one of the three excess at each low,
+so at most four of the eighteen eights are excluded from their
+common unit pool and $|U|\ge14$; choosing $w \in U$ unit to $u$ ($13 > 11$ excess) gives $12$ strict six-lock orbits.
+\item \emph{$r = 1$ ($t \ge 4$):} One low plus three sevens leaves $10$ of $1{,}260$ orbits; adding a fourth seven leaves $2$ of $8$ orbits. If $t \ge 5$, a fifth seven gives $2$ strict six-lock profiles; if $t=4$, the seventeen remaining degrees sum to $136$,
+so all are eight. At most three are non-unit to the low.
+Adding any of the at least fourteen unit eights to the two
+five-lock residues, with its other codegrees unrestricted except
+by actual excess, gives $1060$ strict orbits. This closes $v=22$.
+\end{itemize}
+
+\subsubsection{Twenty-Three Vertices (\texorpdfstring{$v = 23$}{v = 23})}\label{sec:m5-v23}
+
+At $v=23$, $\delta \ge 6$, excesses at degrees $6,7$ are $2,6$, and $2r + t \ge 14$.
+
+\paragraph{Case 1: $r = 0$ ($h = t \ge 14$ degree-seven vertices).}
+Pair and triple tables restrict codegrees among degree-$7$ vertices to $\{1,2,3\}$, so conflict weights $w(x,y) = \lambda(x,y)-1 \in \{0,1,2\}$ satisfy $\sum_{y \ne x} w(x,y) = 6$. Choose a $6$-subset $S$ of degree-$7$ vertices minimizing internal weight $W = \sum_{\{x,y\} \subseteq S} w(x,y)$. For $x \in S$ with internal weight degree $d_S(x)$ and cut weight $c_x$ to the $h-6$ other sevens, exchanging $x$ with any seven $y \notin S$ gives $d_S(y) \ge d_S(x) + w(x,y)$. Summing over the $h-6$ outside sevens gives total cut weight $B = \sum_{y \notin S} d_S(y) \ge (h-6)d_S(x) + c_x$, while $B-c_x\le30-(2W-d_S(x))$, because the other five selected vertices have total weight at most thirty; hence $B\le30+d_S(x)+c_x-2W$, hence
+\[
+(h - 7)d_S(x) + 2W \le 30.
+\]
+Since $h \ge 14$ and $W \ge d_S(x)$, we have $\max_{x \in S} d_S(x) \le 3$; if $\max d_S = 3$ then $W \le 4$ ($66$ trace orbits, all strict), and if $\max d_S \le 2$ then $W \le 6$. For $\max d_S \le 2$, four-, five-, and six-lock filtering reduces $725$ six-lock orbits (via $530$ direct and $117$ shared-layout certificates) to $78$ residuals across five graphs: $2K_2+2K_1$ ($W=2$, $8$ residuals), $K_3+3K_1$ ($W=3$, $4$), $3K_2$ ($W=3$, $28$), $K_3+K_2+K_1$ ($W=4$, $21$), and $2K_3$ ($W=6$, $17$). When $W=6$, every $y \notin S$ has $d_S(y) \ge 3$, so $3(h-6) \le B \le 24$ forces $h=14, B=24$, saturating all excess of $S$ inside the $14$ sevens; adjoining any of the $9$ outside degree-$8$ vertices yields $209$ strict seven-lock profiles. When $W\in\{2,3,4\}$, choose an outside seven $y$ minimizing
+$T=d_S(y)$. Since $B\le36-2W$ and $h-6\ge8$, we have $T\le4$ for
+$W=2$ and $T\le3$ for $W=3,4$. Its vector $a_i=w(s_i,y)$ has
+entries in $\{0,1,2\}$ and satisfies
+\[
+ \sum_i a_i=T,\qquad T\ge d_S(s_i)+a_i\quad(1\le i\le6).
+\]
+Every replacement six-set still has weight at least $W$. If it has
+maximum weight degree three and total weight at most four it is
+already strict; otherwise a maximum-degree-two replacement must
+belong to the stated residual list. These conditions give the
+complete added-weight vectors, using the displayed standard labels:
+\[
+\begin{array}{c|l}
+\text{old unit-weight edges}&(a_1,\ldots,a_6)\\
+\hline
+12,34&000001,\ 000010,\ 001100,\ 110000\\
+123\text{ triangle}&111000\\
+12,34,56&000011,\ 001100,\ 110000\\
+123\text{ triangle},45&000021,\ 000110,\ 000201,\ 001110,\ 010110,\ 100110,\ 111000
+\end{array}
+\]
+They generate $20949$ trace extensions; strict-projection filtering
+leaves $1125$ labels, of which $1124$ have direct certificates and
+one has the shared-layout bound $904545552/910000091<1$.
+
+\paragraph{Cases 2--5: $r\ge1$.}
+The following domains use the actual low vertices and then actual common
+unit neighbors, with all prior residual projections imposed.
+\begin{itemize}[leftmargin=*]
+\item \emph{$r=1$ or $2$.} Let $U$ be the seven-vertices unit to every
+low. Each low has excess two, so
+$|U|\ge t-2r\ge14-4r$: at least ten for $r=1$, six for $r=2$.
+Strong seven-pair/triple certificates reduce codegrees within $U$ to at
+most three. Start with one low and two $U$-vertices, or two lows and one
+$U$-vertex; low--high codegrees are one and low--low codegrees range
+over $1,2,3$. The complete successive domains have the following
+role-preserving orbit and residual counts:
+\[
+\begin{array}{c|c|l}
+r&\text{number of selected highs}&\text{orbit count / residual count}\\
+\hline
+1&2,3,4,5&6/6,\ 73/22,\ 311/40,\ 160/26\\
+2&1,2,3,4,5&6/6,\ 48/19,\ 160/19,\ 42/2,\ 1/0
+\end{array}
+\]
+For $r=2$, five actual vertices of $U$ therefore suffice; the last
+seven-lock profile has bound $1741/2002<1$.
+
+For $r=1$, the $26$ residues say that every five-set of $U$ has
+non-unit graph $2K_2+K_1$, $K_3+2K_1$, or $K_3+K_2$, with all
+codegrees one or two. An induced $P_3$ would extend to a forbidden
+five-set, so every component is a clique: a shortest path between
+nonadjacent connected vertices would otherwise supply an induced $P_3$.
+No component can have four vertices, and there cannot be four
+components, since a four-clique or four component representatives can
+again be extended to a forbidden five-set. Thus $|U|\le3\cdot3=9$,
+contradicting $|U|\ge10$.
+
+\item \emph{$r=3$.} The twenty outside degrees sum to $152$ and are at
+least seven. At most six are at least nine, so at least fourteen have
+degree seven or eight; at least eight have degree seven by
+$2r+t\ge14$. Removing at most six exceptional neighbors of the lows
+leaves a common unit set $U$ with at least eight vertices, including
+two sevens. Choose four of them including two sevens, and order these
+four by degree.
+
+For the three low--low codegrees $a,b,c\in\{1,2,3\}$, excess two
+imposes $a+b,a+c,b+c\le4$. Adding one actual high gives $166$ labels,
+$58$ orbits and $35$ residues. A second high is added with its full
+actual codegree range to the first, giving $1385$ orbits and $90$
+residues; only now do these residues force high--high codegrees at
+most two. Adding a third with all two-high projections residual gives
+$652$ orbits and $31$ residues, whose high degree patterns are
+$777$ (five), $778$ (one), $788$ (four), $888$ (twenty-one).
+The first three of our degree-sorted four highs contain two sevens,
+so only the six $777/778$ parents are needed. The fourth-high
+extension has $8470$ raw labels, $45$ after projection filtering,
+and ten orbits, all strict (maximum $11381/11440$). Every mixed-eight
+case disappears through a strict projection, rather than an assumed
+degree restriction.
+
+\item \emph{$r=4$ or $5$.} Fix any four lows. Among the outsiders there
+are at least thirteen degree-seven/eight vertices for $r=4$, and eleven
+for $r=5$: their degree sums are $146$ on nineteen vertices and $140$
+on eighteen, so at most six have degree at least nine in either case.
+Removing at most eight low-neighbor exceptions leaves a common unit
+set $U$ of size at least five or three.
+
+The complete four-low domain has $56$ labelled pair budgets, $464$
+traces and $50$ orbits; $42$ are strict. Adding one high of degree
+seven or eight to the eight residues gives $32$ orbits in each case
+with five or six residues. Every residue forces all six pairs among
+the four lows to be unit. Since any four lows can be selected, all five are mutually
+unit when $r=5$. Add a second actual $U$-vertex, without presuming
+its codegree to the first: $543$ orbits leave $31$ residues, with
+high--high codegree two for an $88$ pair and one otherwise. Add a
+third using these now-proved pair rules. The $241$ resulting orbits
+leave one residue, whose high degrees are $788$. It has every
+low--low and low--high pair once, the two $7$--$8$ pairs once,
+the $8$--$8$ pair twice, each high singleton once, empty trace nine,
+and no larger trace.
+
+For $r=4$, choose four distinct $U$-vertices. Each triple must have
+exactly one seven. Counting seven appearances in their four triples
+gives $3k=4$, impossible. For $r=5$, add the fifth actual low to the
+unique residue. It is unit to the other four lows; its codegrees
+to the highs are constrained only by its actual excess two.
+All $876$ labelled extensions, $63$ role-preserving orbits, are
+strict, with maximum $4707/5005$.
+
+\item \emph{$r\ge6$.} Add fifth and sixth lows to the four-low residues,
+retaining only residual projections. At five lows twelve orbits
+leave two residues; the sixth extension gives $780$ labels,
+thirteen after projection filtering and three orbits, of which two
+are strict. The sole residue partitions the six lows into triples
+$A,B$: exact traces $A,B$ each occur once, all nine cross-pairs once,
+each singleton twice and the empty trace eleven times. The sum is
+$2+9+12+11=34$; all six degrees are six and every low pair is unit.
+
+If $r\ge7$, select seven lows $S$. Any edge meets $S$ in at most
+three vertices; a larger trace would persist in some six-view.
+Every six-view has exactly two triple traces, so the seven deletions
+give fourteen occurrences. Each actual triple trace survives exactly
+four deletions, while smaller traces contribute none. Hence
+$14=4b$, an impossibility.
+
+If $r=6$, the seventeen outside degrees sum to $134$. At most seven
+are at least nine, leaving at least ten degree-seven/eight vertices.
+The lows have total remaining excess twelve. If each of those
+ten vertices consumed at least two excess into the lows, this would
+require twenty. Choose an actual degree-seven/eight vertex with
+total excess at most one into the six lows. Its codegrees are all
+one except possibly one two. Each new degree gives $331$ labels
+and eighteen orbits, all $36$ strict, with maximum
+$171377549549/171599931360<1$.
+\end{itemize}
+This closes $v=23$.
+
+\subsubsection{Twenty-Four Vertices (\texorpdfstring{$v=24$}{v=24})}\label{sec:m5-v24}
+
+Here every degree is at least six, six- and seven-vertices have
+excesses one and five, and $2r+t\ge22$. A six-vertex has exactly one
+codegree-two partner and is unit to everyone else. The two edges
+through that partner form its unique unordered bad incident-edge
+pair; low--low non-unit pairs form a matching.
+
+\paragraph{No low vertices ($r=0$).}
+The degree sequence is $7^{23}9$ or $7^{22}8^2$. In the former case
+the sevens have total excess $115$, of which thirteen meets the nine,
+so their internal unordered excess is $51$. The non-unit graph on
+the sevens has at most $51$ edges and independent number at least
+$23^2/(23+2\cdot51)=529/125>4$. In the latter case, if $c$ is the
+eight--eight codegree, the internal unordered excess on the
+twenty-two sevens is $46+(c-1)$. For $c\le4$, the independent
+number is at least $22^2/(22+2\cdot49)=121/30>4$. For $c=5,6,7,8$,
+the two-eight profiles themselves are strict (positions $(1,14)$,
+maximum $48031/49742$).
+
+Thus five pairwise-unit sevens can be selected. They have total
+outside excess twenty-five and there are at least seventeen further
+sevens. Some such vertex has excess at most one into the selected
+five. Six locks therefore have all pair-codegrees one except
+possibly one two. Their $352/467$ labelled clique decompositions
+give $9/37$ orbits, all $46$ strict, maximum $15907/15912$.
+One profile requires a nonconsecutive witness at positions
+$(12,20,21,22,23,24)$, giving $24387/24752$.
+
+\paragraph{One through four lows: actual matching selection.}
+On the sevens weight each pair by $\lambda-1$, so every vertex has
+total weight at most five. Partition them into three classes
+minimizing total internal weight. A vertex with internal weight
+at least two would, by minimality under moving it, have weight at
+least two to each other class, contradicting total weight at most
+five. Hence within each class the non-unit pairs form a
+codegree-two matching. Add every low to each class not containing its
+exceptional partner of degree seven, if it has one. At least two
+classes are available to each low. Low--high pairs there
+are unit, and all low--low and high--high conflicts are matching
+edges. The expanded class sizes sum to at least $t+2r\ge22$;
+choose eight actual vertices in a class of size at least eight.
+Their non-unit matching is degree-homogeneous.
+
+Reserve an actual low as the eighth vertex if one is selected,
+otherwise reserve any of the eight. The other seven then have at
+most three lows. Delete an isolated vertex of their matching,
+enumerate the six-vertex zero-/one-/two-/three-edge matching domains
+($352,467,611,787$ labelled decompositions), and restore the seventh
+by the positive-trace partition rule. Degree restoration must be
+completed before testing the empty trace: lowering a restored
+seven-degree role to six subtracts one singleton and adds one
+empty trace. Among $4912$ promotions, $56$ have temporarily negative
+empty counts, down to $-3$, but become valid after this adjustment;
+their $207$ mixed orbits are retained.
+
+The complete seven-lock domain has $16006$ degree-labelled orbits,
+of which $15619$ are directly strict. The residuals are $375$
+with a low and twelve with all-seven degrees. To the former add
+the reserved actual low, unit to the old locks or paired with an
+isolated old low. The complete $63686$ labelled extensions give
+$22837$ orbits: $22615$ have a strict seven-lock projection,
+$220$ have a direct eight-lock bound, and two have shared-layout
+bounds $786493556973/800799759760$ and
+$1018686915523/1029600000000$.
+
+Three of the twelve all-seven residues have shared-layout bounds,
+leaving nine. Add the reserved degree-six/seven vertex with its
+permitted same-degree isolated partner. The $3212$ extensions give
+$882$ orbits, $881$ directly strict and one with shared-layout
+bound $5002501389/5005000000$. This finishes $1\le r\le4$.
+
+\paragraph{At least six lows with a non-unit low pair.}
+Select six lows containing that pair. The domains with one, two
+or three matching edges give $37,90,54$ orbits, respectively;
+all $181$ are strict, maximum $48617/48620$.
+Hence for the remaining $r\ge6$ cases all lows are mutually unit.
+
+Six unit lows have $352$ clique partitions, nine orbits. Five are
+strict: no block larger than a pair; one four-block; a four-block
+and a triple intersecting once; three linear triples with three
+distinct intersection points; one five-block. The four residual
+systems are a single triple, two triples intersecting once,
+two disjoint triples, and a Pasch system of four triples.
+
+\paragraph{Exactly six lows: the common high-vertex constraints.}
+There are at least ten sevens, since
+$170\ge6\cdot6+7t+8(18-t)=180-t$. Excluding the at most six low
+partners leaves a set $Q$ of at least four sevens unit to every low.
+Adding an actual $x\in Q$ to the four residual systems gives $131$
+labels. Direct bounds and seventeen shared-vector certificates
+leave five orbits, with these two possible behaviors:
+\begin{itemize}[leftmargin=*,nosep]
+\item Type A: $x$ appears once in each low's singleton-trace edge and
+has one edge avoiding all six lows.
+\item Type B: available only in the single-triple low system, $x$
+promotes one pair outside the triple, meets the remaining four lows
+through singleton traces, and has two edges avoiding the lows.
+\end{itemize}
+Add a second actual high $y$ with its full codegree $c=\lambda(x,y)$.
+The complete $c=2,3,4$ domains are strict after any strict projection
+is removed. Codegrees $c\ge5$ are strict by the two-seven profiles.
+Thus every pair in $Q$ is unit. For $c=1$ the remaining four
+orbits imply: in the single-triple system every high pair has one
+A and one B; in either two-triple system every high is A; the
+Pasch system leaves no residue.
+
+Choose three distinct highs in $Q$. In the single-triple system
+three binary types cannot be pairwise different. For two triples
+meeting once, choose a low $a$ outside their union. Its unique
+singleton edge contains all three highs. A low $b$ in just one
+triple has two singleton edges, but the three highs must use
+different such edges: otherwise a high pair would share its
+$a$-edge and $b$-edge, contradicting unit codegree. Three distinct
+edges cannot fit into two slots. For disjoint triples, every low
+has two singleton edges, so at each of the six lows some high
+pair shares one. This gives at least six sharing occurrences,
+whereas the three unit high pairs allow at most three. These
+contradictions close $r=6$.
+
+\paragraph{At least seven lows.}
+Take seven unit lows $S$. If an edge meets $S$ in at least four
+vertices, choose four of those and two vertices of $S$ outside the
+edge, possible since edges have size five. This strict six-view
+has either a four-block or a four-block with one intersecting
+triple. Otherwise every larger trace on $S$ is a triple, and the
+triple system is linear. Complete recursion gives $5596$ labels
+and fourteen orbits. Twelve have a strict six-projection or saved
+average. The remaining Pasch-plus-isolate and three-triple-chain
+systems have bounds $219195871/220993370$ and
+$482859401/486200000$. The isolate here is in the local triple
+system, not an isolated vertex of $H$.
+
+\paragraph{Exactly five lows.}
+The degree budget gives $t\ge12$, so at least seven sevens $Q$
+are unit to all five lows after excluding their unique partners.
+If the lows have a non-unit pair, their one-/two-matching-edge
+domains with a high have $84/142$ degree-labelled orbits.
+Direct and shared-vector bounds leave only three residues in the
+one-matching case. Choose a second high unit to the first:
+of at least six other $Q$-vertices at most five are non-unit.
+The three parents extend to $42+37+23=102$ labels; $94$ have the
+other strict high projection, and eight are directly strict,
+maximum $4779/4862$. Thus the five lows may be assumed mutually unit.
+
+Five unit lows and one high have seventeen degree-labelled orbits.
+Two direct certificates and one shared-vector certificate leave
+fourteen residues. If two $Q$-vertices are non-unit, codegree at
+least five is strict by pairs; the $c=2,3,4$ extensions give $1697$
+labels, twenty-six with a strict alternate high projection,
+and $377$ remaining orbits, $371$ direct and six shared-vector
+strict. Thus $Q$ is pairwise unit. Choose four highs with the five
+lows, giving nine unit locks of degrees $6^5 7^4$. The following
+conditional lemma applies without global pair coverage, so adding
+one isolated vertex to reach twenty-five is legitimate. This
+closes $v=24$.
+
+\subsubsection{Twenty-Five Vertices (\texorpdfstring{$v = 25$}{v = 25}) and the Nine-Lock Universal Lemma}\label{sec:m5-v25}
+
+At $v=25$, degree-$6$ vertices have excess $4\cdot 6 - 24 = 0$ (globally unit to all vertices), degree-$7$ vertices have excess $4$, and $2r + t \ge 30$ with $r \ge 5$. Since the conflict graph on the $t$ sevens has maximum degree $\le 4$, greedy deletion yields an independent set of $\ceil{t/5}$ pairwise-unit sevens, supplying $9$ pairwise-unit locks of degrees $6^5 7^4$ (for $r \in \{5,6,7\}$, where $t \ge 20,18,16$), $6^8 7$ (for $r=8$), or $6^9$ (for $r \ge 9$).
+
+\begin{lemma}[Nine-lock universal lemma and tenth-lock completion]\label{lem:nine-lock-universal}
+Every finite simple $5$-uniform hypergraph with $34$ edges on $v \le 25$ vertices containing $9$ pairwise unit-codegree vertices of degrees $6^5 7^4$ has Property~B (without assuming global pair coverage). For the pair-covering counterexample branches selected above at $v=25$, the complete $9$-lock clique-partition catalogues for $6^5 7^4$, $6^8 7$, and $6^9$ contain $11{,}692$, $840$, and $147$ degree-labeled orbits; all $11{,}692$ orbits for $6^5 7^4$ are strict (maximum $12{,}869/12{,}870$), while the $2$ residual orbits for $6^8 7$ (IDs $0,10$) and $3$ residual orbits for $6^9$ (IDs $0,3,6$) are closed by adjoining a tenth unit-codegree lock of degree $6$ or $7$ across $20 + 25 = 45$ ten-lock orbits (maximum $2056/2145 < 1$).
+\end{lemma}
+
+\begin{proof}
+If $v < 25$, adjoin $25 - v$ isolated vertices; the $9$ locks retain degrees $6^5 7^4$ and pairwise codegree $1$, and \cref{lem:avoiding-quota} requires only upper bounds $24$ (for $R=\emptyset$) and $16$ (for $R = [9]\setminus\{j\}$) on the link support size. For pairwise-unit locks, high traces are clique partitions.
+Starting with the nine six-point types, add a new point by choosing
+disjoint old blocks of size at most four to promote, and create a
+pair with each uncovered old point. Deleting the new point from
+an actual partition gives exactly these disjoint old blocks and
+pairs, proving the extension complete. The seven-, eight-, and
+nine-point orbit counts are $22,65,374$. Degree restoration is
+tested only after degrees six/seven are assigned. Thus, by
+\cref{lem:trace-recurrence}(1), the $374$ unlabeled $K_9$ clique partitions expand to $11{,}692$ degree-labeled orbits for $6^5 7^4$ ($11{,}334$ strict via five fixed zero-deduction layouts and $358$ via per-input quota certificates), proving the $6^5 7^4$ claim (and closing $v=24, r=5$). At $v=25$, for $6^8 7$ ($r=8, t \ge 14$), at least $13 - 4 = 9$ other sevens are unit to the chosen seven and all $8$ lows; adjoining one expands residuals $0$ and $10$ into $4 + 16 = 20$ ten-lock orbits, all strict (maxima $4618/5005$ and $925/1001$). For $6^9$ ($r \ge 9$), either $r \ge 10$ supplies a tenth degree-$6$ vertex or $r=9, t \ge 12$ supplies a tenth unit degree-$7$ vertex; expanding residuals $0,3,6$ ($12,9,6$ triple blocks) gives
+the following complete degree-preserving extension domains:
+\[
+\begin{array}{c|c|r|r|c}
+\text{parent}&d_{\rm new}&\text{labelled}&\text{orbits}&\text{maximum}\\
+\hline
+0&6&16&2&5671/6435\\
+0&7&28&3&6014/6435\\
+3&6&102&7&2056/2145\\
+3&7&138&9&2056/2145\\
+6&6&14&2&1981/2145\\
+6&7&14&2&662/715
+\end{array}
+\]
+All $25$ orbits are strict. This completes $v=25$ and the proof of \cref{thm:smallk}.
+\end{proof}
+
